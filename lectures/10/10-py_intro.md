@@ -276,10 +276,10 @@ We can compare objects using comparison operators, and we'll get back a Boolean 
 
 Boolean operators test the truth value of their operands:
 
-| Operator  | Result                                  |
-|-----------|-----------------------------------------|
-| `x and y` | `x` if `x` is falsey, otherwise `y`      |
-| `x or y`  | `x` if `x` is truthy, otherwise `y`      |
+| Operator  | Result                                     |
+|-----------|--------------------------------------------|
+| `x and y` | `x` if `x` is falsey, otherwise `y`        |
+| `x or y`  | `x` if `x` is truthy, otherwise `y`        |
 | `not x`   | `True` if `x` is falsey, otherwise `False` |
 
 `and` and `or` return an operand and evaluate `y` only when needed.
