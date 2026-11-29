@@ -90,9 +90,9 @@ Unless otherwise specified, all content here is licensed under a
 | Tue 24 Nov 2026 | 14:00 - 16:00 | 005 | Libraries: principles, building, and use. [[Markdown][lecture-08-md]] [[HTML][lecture-08-html]] [[PDF][lecture-08-pdf]] [[Recording][lecture-08-rec]] |
 | Wed 25 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session: Introduction to CMake. [[Markdown][exercise-07-md]] [[HTML][exercise-07-html]] [[PDF][exercise-07-pdf]] [[Recording][exercise-07-rec]] |
 | Tue 01 Dec 2026 | 14:00 - 16:00 | 005 | Optimization, debugging, profiling, testing. [[Markdown][lecture-09-md]] [[HTML][lecture-09-html]] [[PDF][lecture-09-pdf]] [[Recording][lecture-09-rec]]<br> Exercise session. [[Markdown][exercise-08-md]] [[HTML][exercise-08-html]] [[PDF][exercise-08-pdf]] |
-| Wed 02 Dec 2026 | 11:00 - 13:00 | 005 | Introduction to Python.[[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]]<br>Object-oriented programming in Python. Modules and packages. [[Markdown][lecture-11-md]] [[HTML][lecture-11-html]] [[PDF][lecture-11-pdf]] [[Recording][lecture-11-rec]] |
-| Wed 09 Dec 2026 | 11:00 - 13:00 | 005 | Integrating C++ and Python codes. |
-| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session. |
+| Wed 02 Dec 2026 | 11:00 - 13:00 | 005 | Introduction to Python. [[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]]<br>Object-oriented programming in Python. Modules and packages. [[Markdown][lecture-11-md]] [[HTML][lecture-11-html]] [[PDF][lecture-11-pdf]] [[Recording][lecture-11-rec]] |
+| Wed 09 Dec 2026 | 11:00 - 13:00 | 005 | Integrating C++ and Python codes. [[Markdown][lecture-12-md]] [[HTML][lecture-12-html]] [[PDF][lecture-12-pdf]] [[Recording][lecture-12-rec]] |
+| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session. [[Markdown][exercise-09-md]] [[HTML][exercise-09-html]] [[PDF][exercise-09-pdf]] |
 | Wed 16 Dec 2026 | 11:00 - 13:00 | 004 | Project session. |
 | Tue 22 Dec 2026 | 14:00 - 16:00 | 005 | Project presentations (groups 1-6). |
 | Wed 23 Dec 2026 | 11:00 - 13:00 | 005 | Project presentations (groups 7-11). |
@@ -189,3 +189,12 @@ Unless otherwise specified, all content here is licensed under a
 [lecture-11-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_classes_modules.html
 [lecture-11-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_classes_modules.pdf
 [lecture-11-rec]: ...
+
+[lecture-12-md]: lectures/12/12-py_c++.md
+[lecture-12-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-py_c++.html
+[lecture-12-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-py_c++.pdf
+[lecture-12-rec]: ...
+
+[exercise-09-md]: exercises/09/09-py_c++.md
+[exercise-09-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-py_c++.html
+[exercise-09-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-py_c++.pdf
