@@ -1,22 +1,28 @@
 #include <iostream>
+#include <string>
 
-class Engine {
+class Professor {
 public:
-    void start() { std::cout << "Engine started\n"; }
-};
-class Car {
-public:
-    Car(Engine& e) : engine(&e) {}
-    void drive() { engine->start(); }
+    Professor(std::string n) : name(n) {}
+    std::string get_name() const { return name; }
+    void teach() const { std::cout << name << " is teaching.\n"; }
 private:
-    Engine* engine; // Borrowed; supplied through a non-null reference.
+    std::string name;
+};
+class Department {
+public:
+    Department(Professor& p) : professor(&p) {}
+    void hold_class() const { professor->teach(); }
+private:
+    Professor* professor; // Borrowed; Department does not delete it.
 };
 int main() {
-    Engine engine;
+    Professor alice{"Alice"}; // Exists independently of the department.
     {
-        Car car{engine};
-        car.drive();
-    } // Car is destroyed, but does not delete engine.
-    engine.start(); // The independently managed Engine still exists.
+        Department compSci{alice};
+        compSci.hold_class();
+    } // Department is destroyed, but does not destroy Alice.
+    std::cout << alice.get_name()
+              << " is still alive after the department closed.\n";
     return 0;
 }
