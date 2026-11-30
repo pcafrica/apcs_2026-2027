@@ -33,19 +33,21 @@ Unless otherwise specified, all content here is licensed under a
 
 ---
 
-## :warning: Project: infos and deadlines
+## :warning: Projects: information and deadlines
 
-- Project tracks are available in the [projects](projects/) folder.
-- Form your group by **Friday 23 October 2026**. Groups normally consist of **two students**. Exceptions may be approved if properly justified.
-- Once your group is formed, choose **one representative** to reply to the Google Classroom post with the **full name and institutional email address of every member**, along with the **chosen project**.
-- If you have a project idea that differs from the assigned tracks, feel free to propose it to me and we can discuss it.
-- If you cannot find a group, reply to the Google Classroom post individually with the project tracks ranked in order of preference. I will try to match you with other students.
+- **Project briefs** [[projects/](projects/)] | **Projects overview** [[Markdown][projects-overview-md]] [[HTML][projects-overview-html]] [[PDF][projects-overview-pdf]]
+- Deadline for submitting your work: **Wed 16 December 2026, 23:59:59**.
+- Project presentations: **Tue 22-Wed 23 December 2026**, during class hours.
+- Presentations will be held in person. For justified reasons, online attendance may be approved. In that case, please send the instructor a message requesting online participation.
+- For any information, please refer to the [project](project_rules.md) and [exam rules](exam_rules.md).
 
 ---
 
 ## :calendar: Exam dates
 
-To be defined.
+:warning: **Fri 15 Jan 2027, 09:00** (written + computer-based exam). Room 005 @ SISSA.
+
+:warning: **Fri 12 Feb 2027, 09:00** (written + computer-based exam). Room 005 @ SISSA.
 
 :information_source: Students from UniTS: please register on [Esse3](https://esse3.units.it/Root.do).
 
@@ -76,24 +78,28 @@ To be defined.
 | Wed 07 Oct 2026 | 11:00 - 13:00 | 128 | Exercise session. [[Markdown][exercise-02-md]] [[HTML][exercise-02-html]] [[PDF][exercise-02-pdf]] [[Recording][exercise-02-rec]] |
 | Tue 13 Oct 2026 | 14:00 - 16:00 | 005 | Object oriented programming. Classes and access control in C++. Operators. [[Markdown][lecture-03-md]] [[HTML][lecture-03-html]] [[PDF][lecture-03-pdf]] [[Recording][lecture-03-rec]] |
 | Wed 14 Oct 2026 | 11:00 - 13:00 | 004 | Exercise session. [[Markdown][exercise-03-md]] [[HTML][exercise-03-html]] [[PDF][exercise-03-pdf]] [[Recording][exercise-03-rec]] |
-| Tue 20 Oct 2026 | 14:00 - 16:00 | 005 | Inheritance and polymorphism. [[HTML][lecture-03-html]] [[PDF][lecture-03-pdf]] [[Recording][lecture-03-rec]] |
-| Wed 21 Oct 2026 | 11:00 - 13:00 | 004 | Exercise session [[Markdown][exercise-03-md]] [[HTML][exercise-03-html]] [[PDF][exercise-03-pdf]] [[Recording][exercise-03-rec]] |
-| Tue 27 Oct 2026 | 14:00 - 16:00 | 005 |  |
-| Wed 28 Oct 2026 | 11:00 - 13:00 | 004 |  |
-| Wed 04 Nov 2026 | 11:00 - 13:00 | 005 |  |
-| Tue 10 Nov 2026 | 14:00 - 16:00 | 005 |  |
-| Wed 11 Nov 2026 | 11:00 - 13:00 | 005 |  |
-| Tue 17 Nov 2026 | 14:00 - 16:00 | 005 |  |
-| Wed 18 Nov 2026 | 11:00 - 13:00 | 005 |  |
-| Tue 24 Nov 2026 | 14:00 - 16:00 | 005 |  |
-| Wed 25 Nov 2026 | 11:00 - 13:00 | 005 |  |
-| Tue 01 Dec 2026 | 14:00 - 16:00 | 005 |  |
-| Wed 02 Dec 2026 | 11:00 - 13:00 | 005 |  |
-| Wed 09 Dec 2026 | 11:00 - 13:00 | 005 |  |
-| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 |  |
-| Wed 16 Dec 2026 | 11:00 - 13:00 | 004 |  |
-| Tue 22 Dec 2026 | 14:00 - 16:00 | 005 | Project presentations (?) |
-| Wed 23 Dec 2026 | 11:00 - 13:00 | 005 | Project presentations (?) |
+| Tue 20 Oct 2026 | 14:00 - 16:00 | 005 | Inheritance and polymorphism. [[Markdown][lecture-04-md]] [[HTML][lecture-04-html]] [[PDF][lecture-04-pdf]] [[Recording][lecture-04-rec]] |
+| Wed 21 Oct 2026 | 11:00 - 13:00 | 004 | Exercise session. [[Markdown][exercise-04-md]] [[HTML][exercise-04-html]] [[PDF][exercise-04-pdf]] |
+| Tue 27 Oct 2026 | 14:00 - 16:00 | 005 | Functions. Templates and generic programming in C++. [[Markdown][lecture-05-md]] [[HTML][lecture-05-html]] [[PDF][lecture-05-pdf]] [[Recording][lecture-05-rec]] |
+| Wed 28 Oct 2026 | 11:00 - 13:00 | 004 | Project session. |
+| Wed 04 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session. [[Markdown][exercise-05-md]] [[HTML][exercise-05-html]] [[PDF][exercise-05-pdf]] |
+| Tue 10 Nov 2026 | 14:00 - 16:00 | 005 | The Standard Template Library. [[Markdown][lecture-06-md]] [[HTML][lecture-06-html]] [[PDF][lecture-06-pdf]] [[Recording][lecture-06-rec]] |
+| Wed 11 Nov 2026 | 11:00 - 13:00 | 005 | Move semantics, smart pointers, exceptions, STL utilities. [[Markdown][lecture-07-md]] [[HTML][lecture-07-html]] [[PDF][lecture-07-pdf]] [[Recording][lecture-07-rec]] |
+| Tue 17 Nov 2026 | 14:00 - 16:00 | 005 | Project session. |
+| Wed 18 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session. [[Markdown][exercise-06-md]] [[HTML][exercise-06-html]] [[PDF][exercise-06-pdf]] |
+| Tue 24 Nov 2026 | 14:00 - 16:00 | 005 | Libraries: principles, building, and use. [[Markdown][lecture-08-md]] [[HTML][lecture-08-html]] [[PDF][lecture-08-pdf]] [[Recording][lecture-08-rec]] |
+| Wed 25 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session: Introduction to CMake. [[Markdown][exercise-07-md]] [[HTML][exercise-07-html]] [[PDF][exercise-07-pdf]] [[Recording][exercise-07-rec]] |
+| Tue 01 Dec 2026 | 14:00 - 16:00 | 005 | Optimization, debugging, profiling, testing. [[Markdown][lecture-09-md]] [[HTML][lecture-09-html]] [[PDF][lecture-09-pdf]] [[Recording][lecture-09-rec]]<br> Exercise session. [[Markdown][exercise-08-md]] [[HTML][exercise-08-html]] [[PDF][exercise-08-pdf]] |
+| Wed 02 Dec 2026 | 11:00 - 13:00 | 005 | Introduction to Python. [[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]]<br>Object-oriented programming in Python. Modules and packages. [[Markdown][lecture-11-md]] [[HTML][lecture-11-html]] [[PDF][lecture-11-pdf]] [[Recording][lecture-11-rec]] |
+| Wed 09 Dec 2026 | 11:00 - 13:00 | 005 | Integrating C++ and Python codes. [[Markdown][lecture-12-md]] [[HTML][lecture-12-html]] [[PDF][lecture-12-pdf]] [[Recording][lecture-12-rec]] |
+| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session. [[Markdown][exercise-09-md]] [[HTML][exercise-09-html]] [[PDF][exercise-09-pdf]] |
+| Wed 16 Dec 2026 | 11:00 - 13:00 | 004 | Project session. |
+| Tue 22 Dec 2026 | 14:00 - 16:00 | 005 | Project presentations (groups 1-6). |
+| Wed 23 Dec 2026 | 11:00 - 13:00 | 005 | Project presentations (groups 7-11). |
+
+[projects-overview-md]: projects/projects_overview.md
+[projects-overview-html]: https://pcafrica.github.io/apcs_2026-2027/projects/projects_overview.html
+[projects-overview-pdf]: https://pcafrica.github.io/apcs_2026-2027/projects/projects_overview.pdf
 
 [lecture-01-md]: lectures/01/01-intro_unix.md
 [lecture-01-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/01/01-intro_unix.html
@@ -109,7 +115,7 @@ To be defined.
 [lecture-02-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/02/02-c++_intro.pdf
 [lecture-02-rec]: https://sissa-my.sharepoint.com/:v:/g/personal/pafrica_sissa_it/IQCwpoLUlVM3RaN8eOALW1RRAZKw09JO7By9loaC-4lkOWA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=K4gles
 
-[exercise-02-md]: exercises/01/01-intro_unix.md
+[exercise-02-md]: exercises/02/02-c++_intro.md
 [exercise-02-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/02/02-c++_intro.html
 [exercise-02-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/02/02-c++_intro.pdf
 [exercise-02-rec]: https://sissa-my.sharepoint.com/:v:/g/personal/pafrica_sissa_it/IQBFfhMfDkTGTpAwALZhpXJFAV8_77KzL6zHYV0CpRa3j48?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3lMwqB
@@ -122,14 +128,73 @@ To be defined.
 [exercise-03-md]: exercises/03/03-c++_classes.md
 [exercise-03-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/03/03-c++_classes.html
 [exercise-03-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/03/03-c++_classes.pdf
-[exercise-03-rec]: ...
+[exercise-03-rec]: https://sissa-my.sharepoint.com/:v:/g/personal/pafrica_sissa_it/IQBfySeyaQrwRZfP1CgeUXWoAUp0tq2b9xCJkFZw1IJPDro?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=rDKN1z
 
 [lecture-04-md]: lectures/04/04-c++_inheritance_polymorphism.md
 [lecture-04-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/04/04-c++_inheritance_polymorphism.html
 [lecture-04-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/04/04-c++_inheritance_polymorphism.pdf
-[lecture-04-rec]: ...
+[lecture-04-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261020_142544-Meeting%20Recording.mp4&share=cQpci950CGE6TInEPSfzdt-5EgUCXDjZd9ctn1PD8xZDcTAlnQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 [exercise-04-md]: exercises/04/04-c++_inheritance_polymorphism.md
 [exercise-04-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/04/04-c++_inheritance_polymorphism.html
 [exercise-04-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/04/04-c++_inheritance_polymorphism.pdf
-[exercise-04-rec]: ...
+
+[lecture-05-md]: lectures/05/05-c++_functions_templates.md
+[lecture-05-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/05/05-c++_functions_templates.html
+[lecture-05-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/05/05-c++_functions_templates.pdf
+[lecture-05-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261027_142950-Meeting%20Recording.mp4&share=cQoVmIWbNCyEQZOuNZd0XJa6EgUCkg_ZBDsXGo3w1UUqiBiQdQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+
+[exercise-05-md]: exercises/05/05-c++_functions_templates.md
+[exercise-05-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/05/05-c++_functions_templates.html
+[exercise-05-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/05/05-c++_functions_templates.pdf
+
+[lecture-06-md]: lectures/06/06-c++_stl.md
+[lecture-06-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/06/06-c++_stl.html
+[lecture-06-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/06/06-c++_stl.pdf
+[lecture-06-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261110_141509-Meeting%20Recording.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&share=cQqx3HBpT6NPTqVtaxM3CDgREgUDzhchoCpoDU38uAUtVXdkPQ
+
+[lecture-07-md]: lectures/07/07-c++_stl2_move.md
+[lecture-07-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/07/07-c++_stl2_move.html
+[lecture-07-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/07/07-c++_stl2_move.pdf
+[lecture-07-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261111_111503-Meeting%20Recording.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&share=cQq_Nh7nSemZSKnYqcGsKsN8EgUDchXOiOg6eCBXCUz1snCFwg
+
+[exercise-06-md]: exercises/06/06-c++_stl_move.md
+[exercise-06-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/06/06-c++_stl_move.html
+[exercise-06-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/06/06-c++_stl_move.pdf
+
+[lecture-08-md]: lectures/08/08-c++_libraries.md
+[lecture-08-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/08/08-c++_libraries.html
+[lecture-08-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/08/08-c++_libraries.pdf
+[lecture-08-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261124_141459-Meeting%20Recording.mp4&share=cQrKXOQ0mh5VQJ-Y69PcvZcnEgUDEyMgXFCDAYSkiD2rCb7fXA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+
+[exercise-07-md]: exercises/07/07-c++_cmake.md
+[exercise-07-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/07/07-c++_cmake.html
+[exercise-07-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/07/07-c++_cmake.pdf
+[exercise-07-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261125_111443-Meeting%20Recording.mp4&share=cQpPiDi8LTWIQY3mtw7kNaYGEgUDQLD6DskZZn9nAKQGSDn3LA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+
+[lecture-09-md]: lectures/09/09-c++_optimization_debugging_testing.md
+[lecture-09-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/09/09-c++_optimization_debugging_testing.html
+[lecture-09-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/09/09-c++_optimization_debugging_testing.pdf
+[lecture-09-rec]: ...
+
+[exercise-08-md]: exercises/08/08-c++_optimization_debugging_testing.md
+[exercise-08-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/08/08-c++_optimization_debugging_testing.html
+[exercise-08-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/08/08-c++_optimization_debugging_testing.pdf
+
+[lecture-10-md]: lectures/10/10-py_intro.md
+[lecture-10-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/10/10-py_intro.html
+[lecture-10-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/10/10-py_intro.pdf
+
+[lecture-11-md]: lectures/11/11-py_classes_modules.md
+[lecture-11-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_classes_modules.html
+[lecture-11-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_classes_modules.pdf
+[lecture-11-rec]: ...
+
+[lecture-12-md]: lectures/12/12-py_c++.md
+[lecture-12-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-py_c++.html
+[lecture-12-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-py_c++.pdf
+[lecture-12-rec]: ...
+
+[exercise-09-md]: exercises/09/09-py_c++.md
+[exercise-09-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-py_c++.html
+[exercise-09-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-py_c++.pdf

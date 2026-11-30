@@ -11,7 +11,7 @@ _class: titlepage
 ## Inheritance and polymorphism in C++.
 <br>
 
-#### Advanced Programming for Computational Science - SISSA, UniTS, 2026-2027
+#### Advanced Programming for Computational Science<br>SISSA, UniTS, 2026-2027
 
 ###### Valentin Nkana Ngan
 
@@ -380,7 +380,7 @@ Follow the construction column downward, then the destruction column downward. M
 From `lectures/04/examples`:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 02_lifetime.cpp -o /tmp/lifetime
+c++ -std=c++17 -Wall -Wextra 02_lifetime.cpp -o /tmp/lifetime
 /tmp/lifetime
 ```
 
@@ -408,7 +408,7 @@ Demo reference:
 **Live command and expected trace**
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 02_lifetime.cpp -o /tmp/lifetime
+c++ -std=c++17 -Wall -Wextra 02_lifetime.cpp -o /tmp/lifetime
 /tmp/lifetime
 ```
 
@@ -639,7 +639,7 @@ dog.Animal::speak();   // Animal sound: qualified call
 ```
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 05_dispatch.cpp -o /tmp/dispatch
+c++ -std=c++17 -Wall -Wextra 05_dispatch.cpp -o /tmp/dispatch
 /tmp/dispatch
 ```
 
@@ -663,7 +663,7 @@ Demo reference:
 **Live commands**
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 05_dispatch.cpp -o /tmp/dispatch
+c++ -std=c++17 -Wall -Wextra 05_dispatch.cpp -o /tmp/dispatch
 /tmp/dispatch
 cp 05_dispatch.cpp /tmp/05_dispatch_edit.cpp
 ```
@@ -671,7 +671,7 @@ cp 05_dispatch.cpp /tmp/05_dispatch_edit.cpp
 In the temporary copy, remove `const` only from `Dog::speak()`; leave `override` and the base method unchanged. Compile to observe the expected rejection:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra /tmp/05_dispatch_edit.cpp -o /tmp/dispatch_edit
+c++ -std=c++17 -Wall -Wextra /tmp/05_dispatch_edit.cpp -o /tmp/dispatch_edit
 ```
 
 Restore `const`, rerun that compilation, and then run `/tmp/dispatch_edit`. The repaired output is:
@@ -752,7 +752,7 @@ void by_value(Animal animal) { animal.speak(); }
 ```
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 06_slicing.cpp -o /tmp/slicing
+c++ -std=c++17 -Wall -Wextra 06_slicing.cpp -o /tmp/slicing
 /tmp/slicing
 ```
 
@@ -777,7 +777,7 @@ Demo reference:
 **Live command and expected output**
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 06_slicing.cpp -o /tmp/slicing
+c++ -std=c++17 -Wall -Wextra 06_slicing.cpp -o /tmp/slicing
 /tmp/slicing
 ```
 
@@ -951,7 +951,7 @@ delete shape;
 ```
 
 For this deletion to be valid, `Shape` must have a **virtual destructor**.
-Then destruction runs `~Square`, the `Polygon` destructor, and `~Shape`.
+Then destruction runs `~Square`, `~Polygon`, and `~Shape`.
 
 Without a virtual base destructor, deletion has **undefined behavior**, even if the derived class adds no fields.
 
@@ -1045,7 +1045,7 @@ Show a success case and a failure case in the upcoming demo. Contrast a checked 
 # Live demo 4 · choose, call, inspect, delete
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 07_shapes.cpp -o /tmp/shapes
+c++ -std=c++17 -Wall -Wextra 07_shapes.cpp -o /tmp/shapes
 /tmp/shapes
 ```
 
@@ -1076,7 +1076,7 @@ Demo reference:
 **Live command**
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 07_shapes.cpp -o /tmp/shapes
+c++ -std=c++17 -Wall -Wextra 07_shapes.cpp -o /tmp/shapes
 /tmp/shapes
 ```
 
