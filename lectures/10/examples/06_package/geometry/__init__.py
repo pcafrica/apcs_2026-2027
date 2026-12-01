@@ -1,7 +1,8 @@
-"""A tiny package: run 'python main.py' from the 06_package folder."""
+"""Geometry utilities; run python3 test.py from the example directory."""
+
 print(f"Initializing package {__name__}")
 
-from .vectors import norm          # Re-export: 'geometry.norm' works directly.
+from .vectors import norm  # Re-export norm as geometry.norm.
 
 __version__ = "1.0"
 __all__ = ["norm", "shapes"]

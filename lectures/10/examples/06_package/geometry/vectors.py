@@ -1,4 +1,5 @@
-"""Module geometry.vectors."""
+"""Vector utilities for the geometry package."""
+
 import math
 
 
@@ -6,10 +7,10 @@ def norm(x, y):
     return math.hypot(x, y)
 
 
-def _helper():  # Leading underscore: private by convention.
+def _helper():  # Private by convention.
     return "not part of the public interface"
 
 
 if __name__ == "__main__":
-    # Runs with 'python -m geometry.vectors', not on import.
+    # Execute the demonstration when this module is run as a script.
     print("Self-test:", norm(3, 4))

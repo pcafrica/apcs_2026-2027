@@ -1,4 +1,4 @@
-"""Demo 2: magic (dunder) methods."""
+"""Addition, equality and string representations through special methods."""
 
 
 class Point:
@@ -21,11 +21,12 @@ class Point:
         return f"Point({self.x}, {self.y})"
 
 
-p = Point(1, 2)
-q = Point(3, 4)
+if __name__ == "__main__":
+    p = Point(1, 2)
+    q = Point(3, 4)
 
-print(p + q)           # (4, 6)        -> p.__add__(q), then __str__
-print(repr(p + q))     # Point(4, 6)   -> __repr__
-print([p, q])          # [Point(1, 2), Point(3, 4)]  containers use __repr__
-print(p == Point(1, 2), p is Point(1, 2))  # True False
-print(p == "hello")    # False (NotImplemented -> Python falls back to identity)
+    print(p + q)  # (4, 6): addition followed by __str__.
+    print(repr(p + q))  # Point(4, 6): __repr__.
+    print([p, q])  # [Point(1, 2), Point(3, 4)]: containers use __repr__.
+    print(p == Point(1, 2), p is Point(1, 2))  # True False
+    print(p == "hello")  # False: neither type implements this equality comparison.

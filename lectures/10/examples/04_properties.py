@@ -1,6 +1,4 @@
-"""
-Demo 4: computed attributes with @property, setters and deleters.
-"""
+"""Computed properties, setters and deleters."""
 
 
 class AdvProgMember:
@@ -9,7 +7,7 @@ class AdvProgMember:
         self.last = last
 
     @property
-    def email(self):  # Computed on every access: never out of date.
+    def email(self):  # Computed from the current instance attributes.
         return f"{self.first.lower()}.{self.last.lower()}@sissa.it"
 
     @property
@@ -29,18 +27,20 @@ class AdvProgMember:
         self.last = None
 
 
-m = AdvProgMember("Grcae", "Hopper")  # Typo!
-print(m.email)              # grcae.hopper@sissa.it
-m.first = "Grace"
-print(m.email)              # grace.hopper@sissa.it  (no parentheses)
+if __name__ == "__main__":
+    m = AdvProgMember("Grcae", "Hopper")  # Start with a misspelled first name.
+    print(m.email)  # grcae.hopper@sissa.it
 
-m.full_name = "Ada Lovelace"   # Calls the setter.
-print(m.first, m.last, m.email)
+    m.first = "Grace"
+    print(m.email)  # grace.hopper@sissa.it
 
-try:
-    m.email = "x@y.z"       # No setter defined for email.
-except AttributeError as err:
-    print("AttributeError:", err)
+    m.full_name = "Ada Lovelace"  # Call the setter.
+    print(m.first, m.last, m.email)
 
-del m.full_name             # Calls the deleter.
-print(m.first, m.last)      # None None
+    try:
+        m.email = "x@y.z"  # email has no setter.
+    except AttributeError as err:
+        print("AttributeError:", err)
+
+    del m.full_name  # Call the deleter.
+    print(m.first, m.last)  # None None

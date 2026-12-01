@@ -207,10 +207,10 @@ advprog1.full_name()
 class AdvProgMember:
     @staticmethod
     def is_exam_date(date):
-        return date in ["Jan 16th", "Feb 13th"]
+        return date in ["2027-01-15", "2027-02-12"]
 
-print(f"Is Dec 2nd an exam date? {AdvProgMember.is_exam_date('Dec 2nd')}")
-print(f"Is Feb 13th an exam date? {AdvProgMember.is_exam_date('Feb 13th')}")
+print(AdvProgMember.is_exam_date("2026-12-02")) # False
+print(AdvProgMember.is_exam_date("2027-02-12")) # True
 ```
 
 ---
@@ -300,8 +300,8 @@ print(container[2]) # Output: 10
 
 ```bash
 cd lectures/10/examples
-python 01_classes.py
-python 02_point.py
+python3 01_classes.py
+python3 02_point.py
 ```
 
 **Predict before running:**
@@ -609,7 +609,7 @@ except SolverError as err:                 # Also catches ConvergenceError: it *
 # Live demo 2 · inheritance and polymorphism
 
 ```bash
-python 03_inheritance.py
+python3 03_inheritance.py
 ```
 
 **Predict before running:**
@@ -872,8 +872,8 @@ Note: `range(1e7)` would fail: `1e7` is a `float`, while `range` requires intege
 # Live demo 3 · properties and decorators
 
 ```bash
-python 04_properties.py
-python 05_decorators.py
+python3 04_properties.py
+python3 05_decorators.py
 ```
 
 **Predict before running:**
@@ -1128,8 +1128,8 @@ By specifying `__all__`, you explicitly control what is imported when using `fro
 
 ```bash
 cd 06_package
-python main.py
-python geometry/vectors.py
+python3 main.py
+python3 geometry/vectors.py
 ```
 
 **Predict:** how many times is `Initializing package geometry` printed? What is `Circle.__module__`?

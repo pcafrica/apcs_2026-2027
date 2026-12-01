@@ -1,6 +1,4 @@
-"""
-Demo 3: inheritance, super(), overriding, polymorphism and the MRO.
-"""
+"""Inheritance, overriding, polymorphism and method resolution order."""
 
 
 class AdvProgMember:
@@ -21,7 +19,7 @@ class AdvProgStudent(AdvProgMember):
     role = "AdvProg student"
 
     def __init__(self, first, last, grade):
-        super().__init__(first, last)  # Initialize the base-class part. PS: very important to remember
+        super().__init__(first, last)  # Initialize the base-class attributes.
         self.grade = grade
 
 
@@ -35,20 +33,8 @@ class AdvProgInstructor(AdvProgMember):
     def add_student(self, student):
         self.students.append(student)
 
-    def describe(self):  # Override, then extend the base behavior.
+    def describe(self):  # Override and extend the base behavior.
         return super().describe() + f", {len(self.students)} student(s)"
-
-
-s1 = AdvProgStudent("Craig", "Smith", 28)
-s2 = AdvProgStudent("Megan", "Scott", 30)
-t = AdvProgInstructor("Grace", "Hopper")
-t.add_student(s1)
-t.add_student(s2)
-
-for member in [s1, s2, t]:   # One loop, the right describe() for each object.
-    print(member.describe())
-
-print(isinstance(s1, AdvProgMember), issubclass(AdvProgInstructor, AdvProgStudent))
 
 
 class A:
@@ -66,9 +52,21 @@ class C(A):
         return "C"
 
 
-class D(B,C):
+class D(B, C):
     pass
 
 
-print(D().method())                       # B: left-to-right as D(B,C)
-print([k.__name__ for k in D.__mro__])    # ['D', 'B', 'C', 'A', 'object']
+if __name__ == "__main__":
+    s1 = AdvProgStudent("Craig", "Smith", 28)
+    s2 = AdvProgStudent("Megan", "Scott", 30)
+    t = AdvProgInstructor("Grace", "Hopper")
+    t.add_student(s1)
+    t.add_student(s2)
+
+    for member in [s1, s2, t]:  # Dispatch to each object's describe method.
+        print(member.describe())
+
+    print(isinstance(s1, AdvProgMember), issubclass(AdvProgInstructor, AdvProgStudent))
+
+    print(D().method())  # B: found before C in D.__mro__.
+    print([k.__name__ for k in D.__mro__])  # ['D', 'B', 'C', 'A', 'object']
