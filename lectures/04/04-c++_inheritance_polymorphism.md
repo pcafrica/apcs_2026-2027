@@ -117,10 +117,10 @@ A `Dog` includes an `Animal` base subobject and can use its public interface.
 # Access control · what is accessible?
 
 | Inheritance | Base public members become | Base protected members become |
-|---|---|---|
-| `public` | public | protected |
-| `protected` | protected | protected |
-| `private` | private | private |
+|-------------|----------------------------|-------------------------------|
+| `public`    | public                     | protected                     |
+| `protected` | protected                  | protected                     |
+| `private`   | private                    | private                       |
 
 - Base **private** members exist but are not directly accessible to derived code.
 - Public inheritance allows a `Dog*` to be used as an `Animal*`, and a `Dog&` as an `Animal&`.

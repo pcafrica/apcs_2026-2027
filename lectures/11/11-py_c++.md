@@ -18,21 +18,16 @@ _class: titlepage
 ###### 02 Dec 2026
 
 ---
-
 # Outline
 
-1. Integrating C++ and Python
+1. A working C++ project and Python package
+2. Binding functions, arguments and classes
+3. Conversions, ownership and inheritance
+4. Exceptions and a numerical benchmark
 
-2. pybind11
-   - Installation
-   - Basics
-   - Binding object-oriented code
+**Appendix:** alternative tools, additional binding syntax, dynamic attributes, enums and detailed build/packaging recipes.
 
-3. How to build and import pybind11 modules
-
-4. Examples
-
-Part of these lecture notes is re-adapted from [the official pybind11 documentation](https://github.com/pybind/pybind11/tree/master/docs) ([license](LICENSE_pybind11.md)).
+Part of these lecture notes is adapted from [the official pybind11 documentation](https://github.com/pybind/pybind11/tree/master/docs) ([license](LICENSE_pybind11.md)).
 
 ---
 
@@ -59,118 +54,17 @@ _class: titlepage
 **Example scenario**: A data science pipeline where Python handles data loading and visualization, while C++ processes millions of records efficiently.
 
 ---
+# Ways to connect C++ and Python
 
-# Common libraries for C++ and Python integration (1/5)
+| Tool         | Interface                  | Typical use                             |
+|--------------|----------------------------|-----------------------------------------|
+| pybind11     | C++ binding code           | Expose C++ functions and classes        |
+| Cython       | Typed Python-like wrappers | Compile numerical code; wrap C/C++ APIs |
+| ctypes       | C-compatible ABI           | Call exported C functions               |
+| SWIG         | Generated wrappers         | Expose APIs to several languages        |
+| Boost.Python | C++ and Boost              | Bind C++ in Boost-based projects        |
 
-Several libraries are available for integrating C++ and Python codes, each with its own set of advantages and drawbacks. Here are some of the most commonly used libraries:
-
-1. [**Boost.Python**](https://www.boost.org/doc/libs/1_84_0/libs/python/doc/html/index.html)
-   - Pros:
-     - Well-documented, widely used.
-     - Seamless interoperability between C++ and Python.
-     - Exposes C++ classes to Python and vice versa.
-   - Cons:
-     - Complex setup for beginners.
-     - Larger binary size.
-     - Slower compile times.
-
----
-
-# Common libraries for C++ and Python integration (2/5)
-
-2. [**SWIG**](https://www.swig.org/) (Simplified Wrapper and Interface Generator)
-   - Pros:
-     - Generates bindings for multiple languages.
-     - Relatively easy for simple tasks.
-     - Useful for multi-language projects.
-   - Cons:
-     - Less efficient, less *Pythonic* interface code.
-     - Difficult to debug.
-     - Complex for advanced use cases.
-
----
-
-# Common libraries for C++ and Python integration (3/5)
-
-3. [**Cython**](https://cython.org/)
-   - Pros:
-     - C extensions in Python-like syntax.
-     - Significant performance improvements.
-     - Good integration with Python ecosystem.
-   - Cons:
-     - Requires learning new syntax.
-     - Not for exposing existing C++ codebases.
-     - Variable performance gains.
-
----
-
-# Common libraries for C++ and Python integration (4/5)
-
-4. [**ctypes**](https://docs.python.org/3/library/ctypes.html)
-   - Pros:
-     - Part of Python standard library.
-     - Simple for basic tasks.
-     - Good for calling C functions from Python.
-   - Cons:
-     - Limited to C functions, not C++.
-     - Manual type conversions.
-     - Complex error handling.
-
----
-
-# Common libraries for C++ and Python integration (5/5)
-
-5. [**pybind11**](https://pybind11.readthedocs.io/)
-   - Pros:
-     - Modern, lightweight, easy to use.
-     - Header-only library.
-     - More *Pythonic* bindings.
-     - Good documentation, community support.
-   - Cons:
-     - Less advanced features than Boost.Python.
-     - More manual work for complex bindings.
-
----
-
-# Quick comparison of C++/Python integration tools
-
-| Library      | Ease of use | Performance | Best for                          |
-|--------------|-------------|-------------|-----------------------------------|
-| Boost.Python | ⭐⭐⭐      | ⭐⭐⭐⭐    | Complex C++ features              |
-| SWIG         | ⭐⭐⭐⭐    | ⭐⭐⭐      | Multi-language bindings           |
-| Cython       | ⭐⭐⭐      | ⭐⭐⭐⭐⭐  | New code from scratch             |
-| ctypes       | ⭐⭐⭐⭐    | ⭐⭐⭐      | Simple C function calls           |
-| pybind11     | ⭐⭐⭐⭐⭐  | ⭐⭐⭐⭐    | Modern C++ projects, new bindings |
-
----
-
-# PyPy and Numba overview
-
-- [**PyPy**](https://www.pypy.org/)
-  - Alternative Python implementation focusing on speed.
-  - JIT compiler for runtime compilation.
-  - Less memory usage, compatible with CPython.
-  - Faster for long-running processes.
-  - **Limitations**: Library support, JIT warm-up time.
-- [**Numba**](https://numba.pydata.org/)
-  - JIT compiler for Python and NumPy code.
-  - Easy to use, significant performance improvements.
-  - Integrates with Python scientific stack.
-  - Supports CUDA GPU programming.
-  - **Limitations**: Focused on numerical computing, learning curve for parallel programming, debugging challenges.
-
----
-
-# Why pybind11?
-
-- Modern, relevant, and practical for industry demands.
-- Header-only library, which simplifies the build process.
-- Lightweight, and easy to use.
-- Balances ease of use with powerful features.
-- Generates more *Pythonic* bindings compared to alternatives.
-- Suitable for a range of projects, enhancing problem-solving skills.
-
-:warning: **Note**: pybind11 may require more manual work for complex bindings.
+Performance depends on the work done, conversions and frequency of calls across the boundary.
 
 ---
 
@@ -184,23 +78,21 @@ _class: titlepage
 
 # pybind11 overview
 
-pybind11 is a lightweight, header-only library that connects C++ types with Python. This tool is crucial for creating Python bindings of existing C++ code.
+[pybind11](https://pybind11.readthedocs.io/en/stable/index.html) is a header-only library connecting C++ types and functions to Python.
 
 **Key features:**
 - **Header-only**: No separate compilation needed for pybind11 itself.
 - **Modern C++**: Leverages C++11/14/17 features for cleaner syntax.
 - **Automatic conversions**: STL containers, smart pointers, exceptions.
-- **NumPy integration**: Efficient zero-copy array passing (with `pybind11/numpy.h`).
+- **NumPy integration**: Array interfaces with explicit dtype, layout and lifetime requirements (`pybind11/numpy.h`).
 - **Minimal boilerplate**: Compared to Boost.Python or SWIG.
 
-**Supported C++ standards:** C++11, C++14, C++17.
-**Supported Python versions:** 3.9+ for pybind11 3.1.
+The examples use C++17 and pybind11 3.1, which requires Python 3.9 or newer.
 
-[Documentation link](https://pybind11.readthedocs.io/en/stable/index.html).
 
 ---
 
-# How to install (1/3)
+# Install in the selected Python environment
 
 There are multiple methods to acquire the pybind11 source, available on [GitHub](https://github.com/pybind/pybind11). The recommended approaches include via PyPI, through Conda, building from source, or importing it as a Git submodule.
 
@@ -222,50 +114,6 @@ conda install -c conda-forge pybind11
 
 ---
 
-# How to install (2/3)
-
-## Global install with brew
-
-For macOS and Linux users, the brew package manager offers pybind11. Install it using:
-
-```bash
-brew install pybind11
-```
-
-## Build from source
-
-If you prefer to build from source, use the following commands:
-
-```bash
-wget https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz
-tar xzvf v3.1.0.tar.gz
-
-cd pybind11-3.1.0/
-mkdir build && cd build
-
-cmake .. -DCMAKE_INSTALL_PREFIX=/opt/pybind11
-[sudo] make -j<N> install
-```
-
----
-
-# How to install (3/3)
-
-## Include as a submodule
-
-For Git-based projects, pybind11 can be incorporated as a submodule. In your Git repository, execute the following commands:
-
-```bash
-git submodule add -b stable https://github.com/pybind/pybind11 extern/pybind11
-git submodule update --init
-```
-
-This method assumes dependency placement in `extern/`. Remember, some servers might require the `.git` extension.
-
-After setup, include `extern/pybind11/include` in your project, or employ pybind11's integration tools.
-
----
-
 <!--
 _class: titlepage
 -->
@@ -276,10 +124,12 @@ _class: titlepage
 
 # Header and namespace conventions
 
-For brevity, all code examples assume that the following two lines are present:
+Code fragments use these common includes and namespace alias:
 
 ```cpp
 #include <pybind11/pybind11.h>
+#include <memory>
+#include <string>
 
 namespace py = pybind11;
 ```
@@ -320,30 +170,6 @@ The method `module_::def` generates binding code that exposes the `add()` functi
 
 ---
 
-# Note (1/2)
-
-The compiler deduces the function's parameter and return types from its C++ declaration using templates.
-
-pybind11 itself is header-only. Compile the binding code into a Python extension with:
-
-```bash
-c++ -O3 -Wall -shared -std=c++17 -fPIC \
-    $(python3 -m pybind11 --includes) \
-    example.cpp -o example$(python3-config --extension-suffix)
-```
-
-If you included pybind11 as a Git submodule, then use `$(python3-config --includes) -Iextern/pybind11/include` instead of `$(python3 -m pybind11 --includes)` in the above compilation.
-
----
-
-# Note (2/2)
-
-The `python3 -m pybind11 --includes` command fetches the include paths for both pybind11 and Python headers. This assumes that pybind11 has been installed using `pip` or `conda`. If it hasn't, you can also manually specify `-I <path-to-pybind11>/include` together with the Python includes path `python3-config --includes`.
-
-On macOS: the build command is almost the same but it also requires passing the `-undefined dynamic_lookup` flag so as to ignore missing symbols when building the module.
-
----
-
 # How to import a C++ bound module
 
 Building the above C++ code will produce a binary module file that can be imported to Python. Assuming that the compiled module is located in the current directory, the following interactive Python session shows how to load and execute the example:
@@ -354,19 +180,23 @@ example.add(1, 2) # Output: 3
 ```
 
 ---
-
 # A complete project (1/5)
 
-[projects/example_pybind11](../../projects/example_pybind11/) contains a working C++ library interface and Python package.
+[projects/example_pybind11](../../projects/example_pybind11/) separates the C++ library, bindings and Python package:
 
-- `cpp/signals.hpp`: abstract `Signal`, derived classes and the `scale<T>` template.
-- `cpp/signals.cpp`: constant and exponential signals; `sample` calls a virtual method through `const Signal&`.
-- `cpp/bindings.cpp`: bindings for every class, `sample`, `scale<int>` and `scale<double>`.
-- `src/signal_model/__init__.py`: exposes the compiled extension's names in the Python package.
-- `CMakeLists.txt` and `pyproject.toml`: build and install the package.
-- `demo.py` and `tests/`: exercise the Python interface.
+```text
+include/signal_model/signals.hpp  # Classes and template definition.
+src/signals.cpp                  # C++ implementation.
+bindings/module.cpp              # pybind11 interface.
+python/signal_model/__init__.py   # Python package interface.
+CMakeLists.txt                   # signal_core library and _core module.
+pyproject.toml                   # CMake/scikit-build-core packaging.
+setup.py                         # Alternative setuptools configuration.
+demo.py                          # Python usage.
+tests/test_signal_model.py       # Python interface tests.
+```
 
-A **module** can be a Python file or a compiled extension. A **package** groups modules; here, `signal_model` contains the compiled `_core` module.
+A **module** can be a Python file or a compiled extension. A **package** groups modules; `signal_model` contains `_core`.
 
 ---
 
@@ -442,7 +272,7 @@ python3 demo.py
 python3 -m pytest tests
 ```
 
-`setup.py` lists `cpp/bindings.cpp` and `cpp/signals.cpp` in a `Pybind11Extension`. `pyproject.setuptools.toml` selects setuptools as the build backend.
+`setup.py` lists `bindings/module.cpp` and `src/signals.cpp` in a `Pybind11Extension`. `pyproject.setuptools.toml` selects setuptools as the build backend.
 
 Both routes expose the same `signal_model` interface. Use the default CMake/scikit-build-core route when continuing a CMake project.
 
@@ -461,7 +291,7 @@ m.def("add", &add, "A function which adds two numbers",
 
 ```python
 import example
-example.add(i=1, j=2) # Output: 3L
+example.add(i=1, j=2) # Output: 3
 ```
 
 ---
@@ -484,73 +314,81 @@ help(example)
 
 ---
 
-# Shorthand for keyword arguments
-
-A shorter notation for named arguments is also available:
-
-```cpp
-// Regular notation.
-m.def("add1", &add, py::arg("i"), py::arg("j"));
-
-// Shorthand.
-using namespace py::literals;
-m.def("add2", &add, "i"_a, "j"_a);
-```
-
-The `_a` suffix forms a C++11 literal which is equivalent to `py::arg`. Note that the literal operator must first be made visible with the directive `using namespace py::literals`. This does not bring in anything else from the `pybind11` namespace except for literals.
-
----
-
 # Default arguments
 
-Suppose now that the function to be bound has default arguments, e.g.:
+C++ defaults are not part of the function type. Specify Python defaults with `py::arg`:
 
 ```cpp
 int add(int i = 1, int j = 2) {
     return i + j;
 }
-```
 
-Unfortunately, pybind11 cannot automatically extract these parameters, since they are not part of the function's type information. However, they are simple to specify using an extension of `arg`:
-```cpp
-// Regular notation.
-m.def("add", &add, "A function which adds two numbers", py::arg("i") = 1, py::arg("j") = 2);
-
-// Shorthand.
-m.def("add2", &add, "i"_a = 1, "j"_a = 2);
-```
-
-The default values also appear within the documentation.
-
----
-
-# Exporting variables
-
-To expose a value from C++, use the `attr` function to register it in a module as shown below. Built-in types and general objects (more on that later) are automatically converted when assigned as attributes, and can be explicitly converted using the function `py::cast<type>`.
-
-```cpp
 PYBIND11_MODULE(example, m) {
-    m.attr("the_answer") = 42;
-    py::object world = py::cast("World");
-    m.attr("what") = world;
+    m.def("add", &add,
+          py::arg("i") = 1, py::arg("j") = 2);
 }
 ```
 
-These are then accessible from Python:
-
 ```python
-import example
-example.the_answer # Output: 42
-example.what # Output: 'World'
+example.add()    # 3
+example.add(j=5) # 6
 ```
 
 ---
+# Data crossing the language boundary
 
-# Supported data types
+| C++ type                            | Python representation | Header                |
+|-------------------------------------|-----------------------|-----------------------|
+| `int`, `double`                     | `int`, `float`        | `pybind11/pybind11.h` |
+| `std::string`                       | `str`                 | `pybind11/pybind11.h` |
+| `std::vector<T>`, `std::array<T,N>` | `list`                | `pybind11/stl.h`      |
+| `std::map<K,V>`                     | `dict`                | `pybind11/stl.h`      |
+| `py::array_t<T>`                    | NumPy array           | `pybind11/numpy.h`    |
+| `Eigen::MatrixXd`                   | NumPy array           | `pybind11/eigen.h`    |
 
-A large number of data types are supported out of the box and can be used seamlessly as functions arguments, return values or with `py::cast` in general.
+STL containers are copied during conversion. NumPy interfaces can also require copies.
 
-For a full overview, see the [official documentation](https://pybind11.readthedocs.io/en/stable/advanced/cast/index.html).
+---
+# Conversions copy STL containers
+
+```cpp
+#include <vector>
+#include <pybind11/stl.h>
+
+void append_one(std::vector<int> &values) {
+    values.push_back(1);
+}
+
+PYBIND11_MODULE(example, m) {
+    m.def("append_one", &append_one);
+}
+```
+
+```python
+import example
+values = [5, 6]
+example.append_one(values)
+print(values) # [5, 6]
+```
+
+The binding converts the list to a temporary C++ vector. Return a result explicitly when Python needs the updated values.
+
+---
+# NumPy: conversion and shared data
+
+NumPy arrays have a dtype, shape and strides. They may be non-contiguous.
+
+```cpp
+py::array_t<double, py::array::c_style | py::array::forcecast>
+```
+
+This requests contiguous C-order `double` data. A different dtype or layout may require a copy. The `forcecast` option allows conversion to satisfy these requirements.
+
+- Check dimensions and sizes before indexing data.
+- An owned output array manages its own memory.
+- A view over C++ memory must retain an owner that outlives every use.
+
+See the [array examples](examples/README.md) for copies and Eigen conversions.
 
 ---
 
@@ -602,21 +440,9 @@ p.get_name() # Output: 'Charlie'
 
 ---
 
-# Binding lambda functions (1/2)
+# A readable representation with a lambda
 
-Note how `print(p)` produced a rather useless summary of our data structure in the example above:
-
-```python
-print(p) # Output: <example.Pet object at 0x10cd98060>
-```
-
-To address this, we could bind a utility function that returns a human-readable summary to the special method slot named `__repr__`. Unfortunately, there is no suitable functionality in the `Pet` data structure, and it would be nice if we did not have to change it.
-
----
-
-# Binding lambda functions (2/2)
-
-This can easily be accomplished by binding a lambda function instead:
+Bind `__repr__` to a lambda when the C++ class has no suitable formatting method:
 
 ```cpp
 py::class_<Pet>(m, "Pet")
@@ -633,6 +459,7 @@ py::class_<Pet>(m, "Pet")
 With the above change, the same Python code now produces the following output:
 
 ```python
+p = example.Pet("Molly")
 print(p) # Output: <example.Pet named 'Molly'>
 ```
 
@@ -640,7 +467,7 @@ print(p) # Output: <example.Pet named 'Molly'>
 
 # Instance and static fields
 
-We can also directly expose the `name` field using the `class_::def_readwrite` method. A similar `class_::def_readonly` method also exists for `const` fields.
+Bind `name` with `def_readwrite`; use `def_readonly` for read-only access from Python. Static methods use `def_static`.
 
 ```cpp
 py::class_<Pet>(m, "Pet")
@@ -658,7 +485,6 @@ p.name = "Charlie"
 p.name # Output: 'Charlie'
 ```
 
-Static member functions can be bound in the same way using `class_::def_static`.
 
 ---
 
@@ -696,69 +522,30 @@ Write only properties can be defined by passing `nullptr` as the input for the r
 **Note**: Similar functions `class_::def_readwrite_static`, `class_::def_readonly_static` `class_::def_property_static`, and `class_::def_property_readonly_static` are provided for binding static variables and properties.
 
 ---
+# Ownership and object lifetime
 
-# Dynamic attributes (1/3)
-
-Native Python classes can pick up new attributes dynamically:
-
-```python
-class Pet:
-    name = "Molly"
-
-p = Pet()
-p.name = "Charlie" # Overwrite existing.
-p.age = 2 # Dynamically add a new attribute.
-```
-
----
-
-# Dynamic attributes (2/3)
-
-By default, classes exported from C++ do not support this and the only writable
-attributes are the ones explicitly defined using `class_::def_readwrite`
-or `class_::def_property`.
+A returned value is a simple choice for an independently owned result:
 
 ```cpp
-py::class_<Pet>(m, "Pet")
-    .def(py::init<>())
-    .def_readwrite("name", &Pet::name);
+#include <vector>
+#include <pybind11/stl.h>
+
+std::vector<int> get_values() {
+    return std::vector<int>(100, 0);
+}
+
+PYBIND11_MODULE(example, m) {
+    m.def("get_values", &get_values);
+}
 ```
 
-Trying to set any other attribute results in an error:
+Python receives a new list; both languages manage their own objects.
 
-```python
-p = example.Pet()
-p.name = "Charlie" # Ok: attribute defined in C++.
-p.age = 2
-```
-> AttributeError: 'Pet' object has no attribute 'age'
+For a **borrowed pointer**, use an explicit policy such as `py::return_value_policy::reference`: C++ owns the object and must keep it alive while Python uses it.
 
 ---
 
-# Dynamic attributes (3/3)
-
-The `py::dynamic_attr` tag enables dynamic attributes for C++ classes:
-
-```cpp
-py::class_<Pet>(m, "Pet", py::dynamic_attr())
-    .def(py::init<>())
-    .def_readwrite("name", &Pet::name);
-```
-
-Now everything works as expected:
-
-```python
-p = example.Pet()
-p.name = "Charlie" # Ok: overwrite value in C++.
-p.age = 2 # Ok: dynamically add a new attribute.
-p.__dict__  # Output: {'age': 2}
-```
-
-Note that there is a small runtime cost for a class with dynamic attributes. Not only because of the addition of a `__dict__`, but also because of more expensive garbage collection tracking which must be activated to resolve possible circular references. Native Python classes incur this same cost by default, anyway.
-
----
-
-# Inheritance, downcasting and polymorphism (1/6)
+# Inheritance, downcasting and polymorphism (1/5)
 
 Suppose now that the example consists of two data structures with an inheritance relationship:
 
@@ -776,7 +563,7 @@ struct Dog : public Pet {
 
 ---
 
-# Inheritance, downcasting and polymorphism (2/6)
+# Inheritance, downcasting and polymorphism (2/5)
 
 There are two different ways of indicating a hierarchical relationship to pybind11: the first specifies the C++ base class as an extra template parameter of the `class_`:
 
@@ -792,28 +579,9 @@ py::class_<Dog, Pet /* C++ parent type. */>(m, "Dog")
 ```
 
 ---
+# Inheritance, downcasting and polymorphism (3/5)
 
-# Inheritance, downcasting and polymorphism (3/6)
-
-Alternatively, we can also assign a name to the previously bound `Pet`
-`class_` object and reference it when binding the `Dog` class:
-
-```cpp
-py::class_<Pet> pet(m, "Pet");
-pet.def(py::init<const std::string &>())
-   .def_readwrite("name", &Pet::name);
-
-// Method 2: pass parent class_ object.
-py::class_<Dog>(m, "Dog", pet /* <- Specify Python parent instance. */)
-    .def(py::init<const std::string &>())
-    .def("bark", &Dog::bark);
-```
-
----
-
-# Inheritance, downcasting and polymorphism (4/6)
-
-Functionality-wise, both approaches are equivalent.
+Python exposes the inherited fields and methods:
 
 ```python
 p = example.Dog("Molly")
@@ -821,11 +589,14 @@ p.name # Output: 'Molly'
 p.bark() # Output: 'woof!'
 ```
 
-The C++ classes defined above are regular non-polymorphic types with an inheritance relationship. This is reflected in Python:
+Here C++ owns a static `Dog`, which remains alive while Python borrows a base pointer. The base is non-polymorphic:
 
 ```cpp
 // Return a base pointer to a derived instance.
-m.def("pet_store", [](){ return std::unique_ptr<Pet>(new Dog("Molly")); });
+m.def("pet_store", []() -> Pet* {
+    static Dog pet("Molly");
+    return &pet;
+}, py::return_value_policy::reference);
 ```
 
 ```python
@@ -837,7 +608,7 @@ p.bark() # Output: AttributeError: 'Pet' object has no attribute 'bark'
 
 ---
 
-# Inheritance, downcasting and polymorphism (5/6)
+# Inheritance, downcasting and polymorphism (4/5)
 
 The function returned a `Dog` instance, but because it's a non-polymorphic type behind a base pointer, Python only sees a `Pet`. In C++, a type is only considered polymorphic if it has at least one virtual function and pybind11 will automatically recognize this:
 
@@ -861,7 +632,7 @@ m.def("pet_store2", []() { return std::unique_ptr<PolymorphicPet>(new Polymorphi
 
 ---
 
-# Inheritance, downcasting and polymorphism (6/6)
+# Inheritance, downcasting and polymorphism (5/5)
 
 ```python
 p = example.pet_store2()
@@ -892,30 +663,375 @@ struct Pet {
 Attempting to bind `Pet::set` will cause an error since the compiler does not know which method the user intended to select.
 
 ---
-
 # Overloaded methods (2/2)
 
-We can disambiguate by casting them to function pointers. Binding multiple functions to the same Python name automatically creates a chain of function overloads that will be tried in sequence.
+Select each C++ overload with `py::overload_cast`, then bind both to the same Python name:
 
 ```cpp
 py::class_<Pet>(m, "Pet")
     .def(py::init<const std::string &, int>())
-    .def("set", static_cast<void (Pet::*)(int)>(&Pet::set), "Set the pet's age")
-    .def("set", static_cast<void (Pet::*)(const std::string &)>(&Pet::set), "Set the pet's name");
+    .def("set", py::overload_cast<int>(&Pet::set))
+    .def("set", py::overload_cast<const std::string &>(&Pet::set));
 ```
 
-The overload signatures are also visible in the method's docstring. If you have a C++14 compatible compiler, you can use an alternative syntax to cast the overloaded function:
+pybind11 first tries overloads **without conversions**. If none matches, it tries again **allowing conversions**.
+
+Registration order breaks ties among overloads accepted in the same pass. The return type and class are deduced from the selected C++ method.
+
+---
+# Exceptions cross the boundary
+
+pybind11 translates standard C++ exceptions into Python exceptions:
 
 ```cpp
-py::class_<Pet>(m, "Pet")
-    .def("set", py::overload_cast<int>(&Pet::set), "Set the pet's age")
-    .def("set", py::overload_cast<const std::string &>(&Pet::set), "Set the pet's name");
+#include <stdexcept>
+
+void risky_function() {
+    throw std::runtime_error("Calculation failed");
+}
+
+PYBIND11_MODULE(example, m) {
+    m.def("risky_function", &risky_function);
+}
 ```
 
-Here, `py::overload_cast` only requires the parameter types to be specified. The return type and class are deduced.
+```python
+import example
+try:
+    example.risky_function()
+except RuntimeError as error:
+    print(error) # Calculation failed
+```
+
 
 ---
 
+<!--
+_class: titlepage
+-->
+
+# Examples
+
+---
+# Matrix multiplication benchmark (1/2)
+
+From `c++_vs_py`, build the extension and run `python3 main.py`. Inputs must be non-empty, rectangular and compatible; invalid shapes raise `ValueError`.
+
+The code can be compiled with:
+```bash
+c++ -O3 -Wall -shared -std=c++17 -fPIC \
+    $(python3 -m pybind11 --includes) \
+    matrix_multiplication.cpp -o matrix_ops$(python3-config --extension-suffix)
+```
+
+---
+# Matrix multiplication benchmark (2/2)
+
+The script compares:
+
+- **C++ call:** nested Python lists copied into C++ vectors, multiplication, and result conversion back to a list.
+- **Python loops:** multiplication of the same nested lists.
+- **NumPy `@`:** multiplication of arrays containing the same values.
+
+It checks both loop implementations against NumPy before timing. Each reported time is the median of three runs measured with `perf_counter`.
+
+The comparison measures these complete operations, including the C++ binding's conversions. It does not isolate the C++ kernel or compare equally optimized implementations.
+
+---
+# Interpreting the measurements
+
+- Results depend on matrix size, data representation, compiler options and hardware.
+- NumPy can use optimized BLAS kernels and multiple threads; a handwritten C++ loop has no guaranteed advantage.
+- Frequent calls on small inputs can spend more time on conversion and dispatch than on computation.
+- Bind sufficiently substantial operations and choose an interface appropriate to their data.
+
+Use the benchmark to identify where time is spent. It does not establish a general ranking of C++, Python and NumPy.
+
+---
+
+# Other examples
+
+The examples provided in the `examples/` folder are adapted and extended versions from [this GitHub repository](https://github.com/tdegeus/pybind11_examples). They demonstrate the use of pybind11 in various scenarios.
+
+# Further readings
+
+- [pybind11 documentation](https://pybind11.readthedocs.io/en/stable/)
+- [pybind11 testsuite](https://github.com/pybind/pybind11/tree/master/tests)
+- [Using pybind11](https://people.duke.edu/~ccc14/sta-663-2016/18G_C++_Python_pybind11.html)
+
+---
+<!--
+_class: titlepage
+-->
+
+# Appendix<br>Optional details
+
+---
+
+# Note (1/2)
+
+The compiler deduces the function's parameter and return types from its C++ declaration using templates.
+
+pybind11 itself is header-only. Compile the binding code into a Python extension with:
+
+```bash
+c++ -O3 -Wall -shared -std=c++17 -fPIC \
+    $(python3 -m pybind11 --includes) \
+    example.cpp -o example$(python3-config --extension-suffix)
+```
+
+If you included pybind11 as a Git submodule, then use `$(python3-config --includes) -Iextern/pybind11/include` instead of `$(python3 -m pybind11 --includes)` in the above compilation.
+
+---
+
+# Note (2/2)
+
+The `python3 -m pybind11 --includes` command fetches the include paths for both pybind11 and Python headers. This assumes that pybind11 has been installed using `pip` or `conda`. If it hasn't, you can also manually specify `-I <path-to-pybind11>/include` together with the Python includes path `python3-config --includes`.
+
+On macOS: the build command is almost the same but it also requires passing the `-undefined dynamic_lookup` flag so as to ignore missing symbols when building the module.
+
+---
+
+# Exporting variables
+
+To expose a value from C++, use the `attr` function to register it in a module as shown below. Built-in types and general objects (more on that later) are automatically converted when assigned as attributes, and can be explicitly converted using the function `py::cast<type>`.
+
+```cpp
+PYBIND11_MODULE(example, m) {
+    m.attr("the_answer") = 42;
+    py::object world = py::cast("World");
+    m.attr("what") = world;
+}
+```
+
+These are then accessible from Python:
+
+```python
+import example
+example.the_answer # Output: 42
+example.what # Output: 'World'
+```
+
+---
+
+# Common libraries for C++ and Python integration (1/5)
+
+Several libraries are available for integrating C++ and Python codes, each with its own set of advantages and drawbacks. Here are some of the most commonly used libraries:
+
+1. [**Boost.Python**](https://www.boost.org/doc/libs/1_84_0/libs/python/doc/html/index.html)
+   - Pros:
+     - Well-documented, widely used.
+     - Seamless interoperability between C++ and Python.
+     - Exposes C++ classes to Python and vice versa.
+   - Cons:
+     - Complex setup for beginners.
+     - Larger binary size.
+     - Slower compile times.
+
+---
+
+# Common libraries for C++ and Python integration (2/5)
+
+2. [**SWIG**](https://www.swig.org/) (Simplified Wrapper and Interface Generator)
+   - Pros:
+     - Generates bindings for multiple languages.
+     - Relatively easy for simple tasks.
+     - Useful for multi-language projects.
+   - Cons:
+     - Less efficient, less *Pythonic* interface code.
+     - Difficult to debug.
+     - Complex for advanced use cases.
+
+---
+
+# Common libraries for C++ and Python integration (3/5)
+
+3. [**Cython**](https://cython.org/)
+   - Pros:
+     - C extensions in Python-like syntax.
+     - Significant performance improvements.
+     - Good integration with Python ecosystem.
+   - Cons:
+     - Requires learning new syntax.
+     - Requires declarations and wrapper code for existing C++ interfaces.
+     - Variable performance gains.
+
+---
+
+# Common libraries for C++ and Python integration (4/5)
+
+4. [**ctypes**](https://docs.python.org/3/library/ctypes.html)
+   - Pros:
+     - Part of Python standard library.
+     - Simple for basic tasks.
+     - Good for calling C functions from Python.
+   - Cons:
+     - Limited to C functions, not C++.
+     - Manual type conversions.
+     - Complex error handling.
+
+---
+
+# Common libraries for C++ and Python integration (5/5)
+
+5. [**pybind11**](https://pybind11.readthedocs.io/)
+   - Pros:
+     - Modern, lightweight, easy to use.
+     - Header-only library.
+     - More *Pythonic* bindings.
+     - Good documentation, community support.
+   - Cons:
+     - Complex ownership and lifetime relationships need explicit bindings.
+     - More manual work for complex bindings.
+
+---
+# PyPy and Numba overview
+
+**[PyPy](https://www.pypy.org/)**
+- Alternative Python implementation with a JIT compiler.
+- Performance and memory use depend on workload and JIT warm-up.
+- C-extension compatibility and performance depend on the extension.
+
+**[Numba](https://numba.pydata.org/)**
+- JIT compilation of supported Python and NumPy operations.
+- Useful for numerical kernels that fit its supported types and operations.
+- Parallel and GPU execution require appropriate code and configuration.
+
+These tools offer different ways to execute Python workloads. pybind11 exposes an existing C++ implementation.
+
+---
+
+# Alternative installation methods (1/2)
+
+## Global install with brew
+
+For macOS and Linux users, the brew package manager offers pybind11. Install it using:
+
+```bash
+brew install pybind11
+```
+
+## Build from source
+
+If you prefer to build from source, use the following commands:
+
+```bash
+wget https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz
+tar xzvf v3.1.0.tar.gz
+
+cd pybind11-3.1.0/
+mkdir build && cd build
+
+cmake .. -DCMAKE_INSTALL_PREFIX=/opt/pybind11
+[sudo] make -j<N> install
+```
+
+---
+
+# Alternative installation methods (2/2)
+
+## Include as a submodule
+
+For Git-based projects, pybind11 can be incorporated as a submodule. In your Git repository, execute the following commands:
+
+```bash
+git submodule add -b stable https://github.com/pybind/pybind11 extern/pybind11
+git submodule update --init
+```
+
+This method assumes dependency placement in `extern/`. Remember, some servers might require the `.git` extension.
+
+After setup, include `extern/pybind11/include` in your project, or employ pybind11's integration tools.
+
+---
+
+# Shorthand for keyword arguments
+
+A shorter notation for named arguments is also available:
+
+```cpp
+// Regular notation.
+m.def("add1", &add, py::arg("i"), py::arg("j"));
+
+// Shorthand.
+using namespace py::literals;
+m.def("add2", &add, "i"_a, "j"_a);
+```
+
+The `_a` suffix forms a C++11 literal which is equivalent to `py::arg`. Note that the literal operator must first be made visible with the directive `using namespace py::literals`. This does not bring in anything else from the `pybind11` namespace except for literals.
+
+---
+
+# Dynamic attributes (1/3)
+
+Native Python classes can pick up new attributes dynamically:
+
+```python
+class Pet:
+    name = "Molly"
+
+p = Pet()
+p.name = "Charlie" # Overwrite existing.
+p.age = 2 # Dynamically add a new attribute.
+```
+
+---
+# Dynamic attributes (2/3)
+
+Use the public-field `Pet` definition. Bound classes accept attributes registered in the binding:
+
+```cpp
+py::class_<Pet>(m, "Pet")
+    .def(py::init<const std::string &>())
+    .def_readwrite("name", &Pet::name);
+```
+
+```python
+p = example.Pet("Molly")
+p.name = "Charlie" # Ok: attribute defined in C++.
+p.age = 2
+```
+> AttributeError: 'Pet' object has no attribute 'age'
+
+---
+# Dynamic attributes (3/3)
+
+The `py::dynamic_attr` tag enables dynamic attributes for C++ classes:
+
+```cpp
+py::class_<Pet>(m, "Pet", py::dynamic_attr())
+    .def(py::init<const std::string &>())
+    .def_readwrite("name", &Pet::name);
+```
+
+```python
+p = example.Pet("Molly")
+p.name = "Charlie" # Ok: overwrite value in C++.
+p.age = 2 # Ok: dynamically add a new attribute.
+p.__dict__  # Output: {'age': 2}
+```
+
+Dynamic attributes add a `__dict__` and garbage-collection tracking, both with a runtime cost.
+
+---
+
+# Alternative syntax for registering a base class
+
+Alternatively, we can also assign a name to the previously bound `Pet`
+`class_` object and reference it when binding the `Dog` class:
+
+```cpp
+py::class_<Pet> pet(m, "Pet");
+pet.def(py::init<const std::string &>())
+   .def_readwrite("name", &Pet::name);
+
+// Method 2: pass parent class_ object.
+py::class_<Dog>(m, "Dog", pet /* <- Specify Python parent instance. */)
+    .def(py::init<const std::string &>())
+    .def("bark", &Dog::bark);
+```
+
+---
 # Overloaded `const` methods
 
 If a function is overloaded based on constness, the `py::const_` tag should be used:
@@ -931,7 +1047,7 @@ py::class_<Widget>(m, "Widget")
     .def("foo_const",   py::overload_cast<int, float>(&Widget::foo, py::const_));
 ```
 
-**Note**: this approach also works for multiple overloaded constructors.
+Constructor overloads use separate `py::init<...>()` registrations, each matching an actual constructor.
 
 ---
 
@@ -983,32 +1099,22 @@ py::class_<Pet::Attributes>(pet, "Attributes")
 ```
 
 ---
-
 # Nesting and scoping
 
-To ensure that the nested types `Kind` and `Attributes` are created within the scope of `Pet`, the `pet` `class_` instance must be supplied to the `enum_` and `class_` constructor. The `enum_::export_values` function exports the enum entries into the parent scope, which should be skipped for newer C++11-style enum classes.
+Passing `pet` as the scope places `Kind` and `Attributes` inside `Pet`.
+`export_values()` also exposes the enum members directly as `Pet.Dog` and `Pet.Cat`.
 
 ```python
+from example import Pet
+
 p = Pet("Lucy", Pet.Cat)
-p.type # Output: Kind.Cat
-int(p.type) # Output: 1L
+p.type.name                 # 'Cat'
+int(p.type)                 # 1
+list(Pet.Kind.__members__)   # ['Dog', 'Cat']
+p.type == Pet.Kind.Cat       # True
 ```
 
-The entries defined by the enumeration type are exposed in the `__members__` property:
-
-```python
-Pet.Kind.__members__ # Output: {'Dog': Kind.Dog, 'Cat': Kind.Cat}
-```
-
-The `__name__` property returns the name of the enum value as a string. Contrary to Python customs, enum values from the wrappers should not be compared using `is`, but with `==`.
-
----
-
-<!--
-_class: titlepage
--->
-
-# How to build and import pybind11 modules
+Use `==` to compare enum values. To access members only through `Pet.Kind`, omit `export_values()` when defining the binding.
 
 ---
 
@@ -1042,7 +1148,6 @@ c++ -std=c++17 -O3 -shared -fPIC \
 c++ -std=c++17 -O3 -shared -fPIC \
     -Iextern/pybind11/include $(python3-config --includes) \
     example.cpp -o example$(python3-config --extension-suffix)
-
 ```
 
 On macOS: add the `-undefined dynamic_lookup` flag so as to ignore missing symbols when building the module.
@@ -1102,18 +1207,19 @@ With `extern/pybind11`, omit `-Dpybind11_DIR`. See the [CMake example](https://g
 my_project/
 ├── CMakeLists.txt
 ├── pyproject.toml
-├── cpp/
-│   ├── example.hpp      # Declares add(int, int).
-│   ├── example.cpp      # Implements add(int, int).
-│   └── bindings.cpp     # Includes example.hpp and pybind11.h.
-├── src/example_package/
+├── include/example_package/
+│   └── example.hpp      # Declares add(int, int).
+├── src/
+│   └── example.cpp      # Implements add(int, int).
+├── bindings/
+│   └── module.cpp       # Includes the public C++ header.
+├── python/example_package/
 │   └── __init__.py      # from ._core import add
 └── tests/
     └── test_python.py
 ```
 
-In `cpp/bindings.cpp`, use `PYBIND11_MODULE(_core, m)` and `m.def("add", &add)`.
-The compiled extension is `example_package._core`; `__init__.py` exposes `example_package.add`.
+`bindings/module.cpp` uses `PYBIND11_MODULE(_core, m)`; `__init__.py` exposes `example_package.add`.
 
 ---
 
@@ -1138,6 +1244,7 @@ test = ["pytest>=7.0"]
 [tool.scikit-build]
 cmake.version = ">=3.15"
 cmake.build-type = "Release"
+wheel.packages = ["python/example_package"]
 ```
 
 ---
@@ -1152,7 +1259,8 @@ project(example_package LANGUAGES CXX)
 set(PYBIND11_FINDPYTHON ON)
 find_package(pybind11 CONFIG REQUIRED)
 
-pybind11_add_module(_core cpp/bindings.cpp cpp/example.cpp)
+pybind11_add_module(_core bindings/module.cpp src/example.cpp)
+target_include_directories(_core PRIVATE include)
 target_compile_features(_core PRIVATE cxx_std_17)
 install(TARGETS _core DESTINATION example_package)
 ```
@@ -1182,126 +1290,57 @@ requires-python = ">=3.8"
 dependencies = []
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["python"]
 ```
 
 ---
 
 # How to build using modern Python packaging (4/4)
 
-`setup.py` (simplified for setuptools):
+`setup.py` selects the extension sources and binding helper:
+
 ```python
 from setuptools import setup
 from pybind11.setup_helpers import Pybind11Extension, build_ext
 
-ext_modules = [Pybind11Extension(
-                   "example_package._core",
-                   ["cpp/bindings.cpp", "cpp/example.cpp"],
-                   cxx_std=17,
-                   extra_compile_args=["-O3"],
-               )]
-           
-setup(cmdclass={"build_ext": build_ext},
-      ext_modules=ext_modules)
+setup(
+    ext_modules=[Pybind11Extension(
+        "example_package._core",
+        ["bindings/module.cpp", "src/example.cpp"],
+        include_dirs=["include"], cxx_std=17,
+    )],
+    cmdclass={"build_ext": build_ext},
+)
 ```
 
-`setup.py` remains a valid setuptools configuration file. Invoke the build through `python3 -m pip install .`; setuptools includes the compiled extension automatically.
+`setup.py` is a valid configuration file. Build with `python3 -m pip install .`; setuptools includes the compiled extension automatically.
 
-**Further reading:**
-- [Python packaging guide](https://packaging.python.org/)
-- [scikit-build-core docs](https://scikit-build-core.readthedocs.io/)
+[Packaging guide](https://packaging.python.org/), [scikit-build-core docs](https://scikit-build-core.readthedocs.io/).
 
 ---
+# Registering a custom exception
 
-# Type conversions and performance tips
+Define a C++ type when Python callers need to distinguish a specific failure:
 
-**Automatic type conversions:**
-
-| C++ type                | Python type     | Header required       |
-|-------------------------|-----------------|-----------------------|
-| `int`, `long`, `double` | `int`, `float`  | `pybind11/pybind11.h` |
-| `std::string`, `char*`  | `str`           | `pybind11/pybind11.h` |
-| `std::vector<T>`        | `list`          | `pybind11/stl.h`      |
-| `std::map<K,V>`         | `dict`          | `pybind11/stl.h`      |
-| `std::array<T,N>`       | `tuple`         | `pybind11/stl.h`      |
-| Raw arrays              | `numpy.ndarray` | `pybind11/numpy.h`    |
-| `Eigen::Matrix`         | `numpy.ndarray` | `pybind11/eigen.h`    |
-
----
-
-# Two recommendations
-
-#### Memory management
 ```cpp
-// ❌ Python won't manage this memory.
-m.def("get_array", []() { return new int[100]; });
+#include <stdexcept>
 
-// ✅ Use smart pointers, instead!
-m.def("get_array", []() { return std::make_shared<std::vector<int>>(100); });
+class SolverError : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+void solve() { throw SolverError("Solver failed"); }
+
+PYBIND11_MODULE(example, m) {
+    py::register_exception<SolverError>(m, "SolverError");
+    m.def("solve", &solve);
+}
 ```
 
-#### Exception handling
-```cpp
-// ❌ C++ exceptions don't propagate to Python.
-void risky_function() { throw std::runtime_error("Error!"); }
-
-// ✅ But you can wrap them!
-py::register_exception<MyException>(m, "PyMyException");
-```
+Python can catch `example.SolverError`. Standard mappings also include `std::invalid_argument` to `ValueError` and `std::out_of_range` to `IndexError`.
 
 ---
-
-<!--
-_class: titlepage
--->
-
-# Examples
-
----
-
-# C++ vs. native Python benchmark (1/2)
-
-The example provided in the `c++_vs_py` folder showcases a performance comparison test between bound C++ code and native Python code on a simple linear algebra operation, such as a matrix-matrix product.
-
-The code can be compiled with:
-```bash
-c++ -O3 -Wall -shared -std=c++17 -fPIC \
-    $(python3 -m pybind11 --includes) \
-    matrix_multiplication.cpp -o matrix_ops$(python3-config --extension-suffix)
-```
-
----
-
-# C++ vs. native Python benchmark (2/2)
-
-Typically, the C++ implementation should be significantly faster than the pure Python implementation for several reasons:
-- **Execution speed**: C++ is a compiled language and is generally faster than Python, an interpreted language, especially for computation-intensive tasks.
-- **Optimization**: Compilers for C++ can optimize the code for performance, whereas Python's flexibility and dynamic typing can introduce overhead.
-- **Handling of loops**: C++ is more efficient in handling loops and arithmetic operations compared to Python.
-
----
-
-# Notes
-
-- The actual performance gain can vary depending on the system, the size of the matrices, and compiler optimizations.
-- For matrix operations, libraries like NumPy in Python are highly optimized (uses BLAS/LAPACK underneath) and can offer performance close to C++, but in this comparison, we are using a pure Python implementation to illustrate the difference more clearly.
-- For custom algorithms not available in NumPy, C++ bindings are invaluable.
-- Remember that developing and maintaining C++ code requires more effort compared to Python, so the decision to use C++ should consider both performance benefits and development costs.
-
----
-
-# Other examples
-
-The examples provided in the `examples/` folder are adapted and extended versions from [this GitHub repository](https://github.com/tdegeus/pybind11_examples). They demonstrate the use of pybind11 in various scenarios.
-
-# Further readings
-
-- [pybind11 documentation](https://pybind11.readthedocs.io/en/stable/)
-- [pybind11 testsuite](https://github.com/pybind/pybind11/tree/master/tests)
-- [Using pybind11](https://people.duke.edu/~ccc14/sta-663-2016/18G_C++_Python_pybind11.html)
-
----
-
 <!--
 _class: titlepage
 -->

@@ -28,8 +28,8 @@ namespace py = pybind11;
 PYBIND11_MODULE(example, m) {
   m.doc() = "pybind11 example plugin";
 
-  // N.B. the order here is crucial, in the reversed order every "int" is
-  // converted to a "double"
+  // Exact matches are tried first. If conversion is needed, registration
+  // order breaks ties between compatible overloads.
   m.def("multiply", py::overload_cast<const Eigen::MatrixXi &, int>(&multiply));
   m.def("multiply",
         py::overload_cast<const Eigen::MatrixXd &, double>(&multiply));

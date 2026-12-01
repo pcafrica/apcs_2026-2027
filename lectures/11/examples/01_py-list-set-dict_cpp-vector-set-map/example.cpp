@@ -1,6 +1,11 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 
+#include <algorithm>
+#include <iterator>
+#include <map>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 // ----------------
@@ -17,12 +22,14 @@ std::vector<double> modify(const std::vector<double> &input) {
   return output;
 }
 
-// Create a map given a set of keys and the corresponding values.
+// Create a map from equally sized lists of keys and values.
+// Repeated keys retain their last supplied value.
 // Keys and value types are specified as template parameters.
 template <class KeyType, class ValueType>
-std::map<KeyType, ValueType> create_map(const std::set<KeyType> &keys,
+std::map<KeyType, ValueType> create_map(const std::vector<KeyType> &keys,
                                         const std::vector<ValueType> &values) {
-  assert(keys.size() == values.size());
+  if (keys.size() != values.size())
+    throw std::invalid_argument("Keys and values must have the same length");
 
   std::map<KeyType, ValueType> output;
 
@@ -54,9 +61,10 @@ PYBIND11_MODULE(example, m) {
 
   // Binding templates requires explicit instantiation!
   // A std::map is bound into a Python dictionary.
-  // A std::set is bound into a Python set.
   m.def("create_map", &create_map<int, double>,
-        "Create a map of double numbers from a list of integer keys");
+        "Create a map from paired integer keys and double values; last "
+        "duplicate wins");
   m.def("create_map", &create_map<std::string, int>,
-        "Create a map of integer numbers from a list of string keys");
+        "Create a map from paired string keys and integer values; last "
+        "duplicate wins");
 }

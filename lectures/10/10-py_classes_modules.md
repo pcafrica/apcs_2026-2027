@@ -421,8 +421,8 @@ instructor1.add_student(student2)
 - **Subclass without `__init__`:** the base `__init__` is inherited and runs automatically.
 - **Subclass with its own `__init__`:** it *replaces* the base one, so the base part is **not** initialized unless you call it.
 
-| C++ | Python |
-|---|---|
+| C++                                               | Python                                                   |
+|---------------------------------------------------|----------------------------------------------------------|
 | Base constructor always runs first, automatically | `__init__` is an ordinary method, found by normal lookup |
 
 #### :warning: Define `__init__` in a subclass → call `super().__init__(...)`.
@@ -431,11 +431,11 @@ instructor1.add_student(student2)
 
 # Inheritance or composition?
 
-| | Inheritance: **is-a** | Composition: **has-a** |
-|---|---|---|
-| Example | `AdvProgStudent(AdvProgMember)` | `AdvProgInstructor` *has* a list of students |
-| Code | `class B(A):` | store an object as an attribute: `self.part = A(...)` |
-| You get | all of `A`'s interface, like it or not | only what you choose to delegate |
+|         | Inheritance: **is-a**                  | Composition: **has-a**                                |
+|---------|----------------------------------------|-------------------------------------------------------|
+| Example | `AdvProgStudent(AdvProgMember)`        | `AdvProgInstructor` *has* a list of students          |
+| Code    | `class B(A):`                          | store an object as an attribute: `self.part = A(...)` |
+| You get | all of `A`'s interface, like it or not | only what you choose to delegate                      |
 
 ```python
 class Simulation:                       # A simulation *has* a mesh and a solver;
@@ -623,13 +623,13 @@ python 03_inheritance.py
 
 # OOP: C++ vs. Python
 
-| Aspect | C++ | Python |
-|---|---|---|
-| **The object** | implicit `this`; `int` is primitive | explicit `self`; even `int` is an object |
-| **Access** | enforced keywords | conventions: `_x`; `__x` → `_Cls__x` |
-| **Constructors** | overloading | one `__init__` + `@classmethod` |
-| **Destructors** | `~C()`, deterministic (RAII) | `__del__` unreliable: use `with` |
-| **Operators** | `operator+`, `operator<<` | `__add__`, `__str__`, ... |
+| Aspect           | C++                                                   | Python                                                |
+|------------------|-------------------------------------------------------|-------------------------------------------------------|
+| **The object**   | implicit `this`; `int` is primitive                   | explicit `self`; even `int` is an object              |
+| **Access**       | enforced keywords                                     | conventions: `_x`; `__x` → `_Cls__x`                  |
+| **Constructors** | overloading                                           | one `__init__` + `@classmethod`                       |
+| **Destructors**  | `~C()`, deterministic (RAII)                          | `__del__` unreliable: use `with`                      |
+| **Operators**    | `operator+`, `operator<<`                             | `__add__`, `__str__`, ...                             |
 | **Polymorphism** | `virtual` + base pointer/ref; checked at compile time | every method "virtual" (MRO); duck typing at run time |
 
 **Key philosophical difference:** C++ enforces encapsulation and type safety at **compile time**; Python trusts developers to follow conventions (*"we're all consenting adults here"*).
@@ -911,11 +911,11 @@ print(p == Particle(1.0, 2.0))   # True
 
 # Built-in decorators
 
-| Where | Decorators |
-|---|---|
-| Built-in (implemented in C) | `@classmethod`, `@staticmethod`, `@property` |
-| Standard library | `@functools.cache`, `@functools.lru_cache`, `@functools.wraps`, `@dataclasses.dataclass`, `@abc.abstractmethod` |
-| Third-party | e.g. `@numba.jit` (compile to machine code), `@pytest.fixture` (testing) |
+| Where                       | Decorators                                                                                                      |
+|-----------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Built-in (implemented in C) | `@classmethod`, `@staticmethod`, `@property`                                                                    |
+| Standard library            | `@functools.cache`, `@functools.lru_cache`, `@functools.wraps`, `@dataclasses.dataclass`, `@abc.abstractmethod` |
+| Third-party                 | e.g. `@numba.jit` (compile to machine code), `@pytest.fixture` (testing)                                        |
 
 **Typical uses:** logging, timing/profiling, input validation, output cleanup, caching (store results for inputs already seen).
 
@@ -938,8 +938,8 @@ _class: titlepage
 - **Only once:** later imports reuse the module object cached in `sys.modules`.
 - **Bytecode cache:** Python stores compiled bytecode in `__pycache__/mymodule.cpython-312.pyc` to skip recompiling next time. Safe to delete; keep it out of git.
 
-| C++ | Python |
-|---|---|
+| C++                                              | Python                                          |
+|--------------------------------------------------|-------------------------------------------------|
 | `#include` header + link a library at build time | `import` at **runtime**, no separate build step |
 
 ---
@@ -1209,12 +1209,12 @@ python -m pip install -r requirements.txt
 
 # Modules as scripts vs. compiled extensions
 
-| Type | Extension | What | Use |
-|---|---|---|---|
-| **Script** | `.py` | readable source | development, teaching |
-| **Bytecode** | `.pyc` | cached in `__pycache__/` | faster *loading* only |
+| Type          | Extension      | What                           | Use                     |
+|---------------|----------------|--------------------------------|-------------------------|
+| **Script**    | `.py`          | readable source                | development, teaching   |
+| **Bytecode**  | `.pyc`         | cached in `__pycache__/`       | faster *loading* only   |
 | **Extension** | `.so` / `.pyd` | machine code from C/C++/Cython | speed; hides the source |
-| **Wheel** | `.whl` | zip archive for distribution | `pip install` from PyPI |
+| **Wheel**     | `.whl`         | zip archive for distribution   | `pip install` from PyPI |
 
 - `.py` and `.so` modules are imported with the **same** `import` statement.
 - Build extensions with `Cython` or `pybind11` (Lecture 11); `PyInstaller` / `cx_Freeze` bundle standalone executables.
@@ -1288,25 +1288,25 @@ _class: titlepage
 
 # Summary of common magic methods (1/2)
 
-| Purpose | Methods | Triggered by |
-|---|---|---|
-| **Lifecycle** | `__init__`, `__del__` | `Cls(...)`, garbage collection |
-| **Representation** | `__str__`, `__repr__`, `__format__` | `str()`/`print()`, `repr()`, `format()`/f-strings |
-| **Attribute access** | `__getattr__`, `__setattr__`, `__delattr__` | failed lookup, `obj.x = v`, `del obj.x` |
-| **Containers** | `__len__`, `__getitem__`, `__setitem__`, `__delitem__`, `__contains__` | `len()`, `obj[k]`, `obj[k] = v`, `del obj[k]`, `in` |
-| **Iteration** | `__iter__`, `__next__` | `for`, `iter()`, `next()` |
+| Purpose              | Methods                                                                | Triggered by                                        |
+|----------------------|------------------------------------------------------------------------|-----------------------------------------------------|
+| **Lifecycle**        | `__init__`, `__del__`                                                  | `Cls(...)`, garbage collection                      |
+| **Representation**   | `__str__`, `__repr__`, `__format__`                                    | `str()`/`print()`, `repr()`, `format()`/f-strings   |
+| **Attribute access** | `__getattr__`, `__setattr__`, `__delattr__`                            | failed lookup, `obj.x = v`, `del obj.x`             |
+| **Containers**       | `__len__`, `__getitem__`, `__setitem__`, `__delitem__`, `__contains__` | `len()`, `obj[k]`, `obj[k] = v`, `del obj[k]`, `in` |
+| **Iteration**        | `__iter__`, `__next__`                                                 | `for`, `iter()`, `next()`                           |
 
 ---
 
 # Summary of common magic methods (2/2)
 
-| Purpose | Methods | Triggered by |
-|---|---|---|
-| **Comparison** | `__eq__`, `__ne__`, `__lt__`, `__le__`, `__gt__`, `__ge__` | `==`, `!=`, `<`, `<=`, `>`, `>=` |
-| **Truthiness** | `__bool__` | `bool()`, `if obj:` |
-| **Arithmetic** | `__add__`, `__sub__`, `__mul__`, `__truediv__`, `__floordiv__`, `__mod__`, `__pow__` | `+`, `-`, `*`, `/`, `//`, `%`, `**` |
-| **Callable** | `__call__` | `obj(...)` |
-| **Context manager** | `__enter__`, `__exit__` | `with` statement |
+| Purpose             | Methods                                                                              | Triggered by                        |
+|---------------------|--------------------------------------------------------------------------------------|-------------------------------------|
+| **Comparison**      | `__eq__`, `__ne__`, `__lt__`, `__le__`, `__gt__`, `__ge__`                           | `==`, `!=`, `<`, `<=`, `>`, `>=`    |
+| **Truthiness**      | `__bool__`                                                                           | `bool()`, `if obj:`                 |
+| **Arithmetic**      | `__add__`, `__sub__`, `__mul__`, `__truediv__`, `__floordiv__`, `__mod__`, `__pow__` | `+`, `-`, `*`, `/`, `//`, `%`, `**` |
+| **Callable**        | `__call__`                                                                           | `obj(...)`                          |
+| **Context manager** | `__enter__`, `__exit__`                                                              | `with` statement                    |
 
 ```python
 with open("example.txt", "r") as file: # file.__enter__()

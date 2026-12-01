@@ -10,6 +10,7 @@
 // Parent class.
 class Animal {
 public:
+  virtual ~Animal() = default;
   virtual std::string talk(int n_times) const = 0;
 };
 

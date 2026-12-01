@@ -74,12 +74,12 @@ Start from a correct, readable implementation. Profile it, change one relevant p
 
 # Optimization and debugging options
 
-| Option | Purpose |
-|--------|---------|
-| `-O0` | Disable most optimizations; straightforward source-level debugging |
-| `-Og` | Optimize while retaining useful debugging information |
-| `-O2`, `-O3` | Enable different sets of performance optimizations |
-| `-Os` | Optimize for code size |
+| Option       | Purpose                                                            |
+|--------------|--------------------------------------------------------------------|
+| `-O0`        | Disable most optimizations; straightforward source-level debugging |
+| `-Og`        | Optimize while retaining useful debugging information              |
+| `-O2`, `-O3` | Enable different sets of performance optimizations                 |
+| `-Os`        | Optimize for code size                                             |
 
 `-g` adds debug information independently of the optimization level. Use `-g -O0` or `-g -Og` for development; `-O2 -g` is useful for profiling.
 
@@ -185,11 +185,11 @@ _class: titlepage
 
 # Static analysis and debugging
 
-| Approach | How it examines the program |
-|----------|-----------------------------|
-| Static analysis | Inspects source code without executing it |
-| Live debugging | Runs the program and pauses to inspect state |
-| Post-mortem debugging | Examines a saved core dump after a failure |
+| Approach              | How it examines the program                  |
+|-----------------------|----------------------------------------------|
+| Static analysis       | Inspects source code without executing it    |
+| Live debugging        | Runs the program and pauses to inspect state |
+| Post-mortem debugging | Examines a saved core dump after a failure   |
 
 Compiler warnings and tools such as `cppcheck` or `clang-tidy` can identify suspicious code. GDB and LLDB inspect execution state.
 
@@ -218,15 +218,15 @@ A normal process exit does not establish numerical correctness. Check results as
 
 # Main GDB commands
 
-| Command | Action |
-|---------|--------|
-| `run` / `continue` | Start / resume execution |
-| `break function` | Pause when the function is reached |
-| `print expression` / `list` | Inspect a value / show source |
-| `next` | Execute the current source line, stepping over calls |
-| `step` | Enter a call with available source |
-| `backtrace` | Show the chain of active calls |
-| `finish` / `quit` | Run until the function returns / leave GDB |
+| Command                     | Action                                               |
+|-----------------------------|------------------------------------------------------|
+| `run` / `continue`          | Start / resume execution                             |
+| `break function`            | Pause when the function is reached                   |
+| `print expression` / `list` | Inspect a value / show source                        |
+| `next`                      | Execute the current source line, stepping over calls |
+| `step`                      | Enter a call with available source                   |
+| `backtrace`                 | Show the chain of active calls                       |
+| `finish` / `quit`           | Run until the function returns / leave GDB           |
 
 `where` is an alias for `backtrace`; `list` shows source and `help` explains commands. [Worked tutorial](examples/debug/README.md).
 
@@ -634,12 +634,12 @@ Warnings may need investigation; the absence of warnings does not establish corr
 
 `-g` selects the normal level of debug information, usually level 2.
 
-| Option | Information |
-|--------|-------------|
-| `-g0` | No debug information |
-| `-g1` | Minimal information, useful for backtraces |
-| `-g2` | Normal source and variable information |
-| `-g3` | Extra information, including macro definitions |
+| Option | Information                                    |
+|--------|------------------------------------------------|
+| `-g0`  | No debug information                           |
+| `-g1`  | Minimal information, useful for backtraces     |
+| `-g2`  | Normal source and variable information         |
+| `-g3`  | Extra information, including macro definitions |
 
 These levels are independent of `-O0`, `-Og` or `-O2`.
 Optimized builds may omit variables, inline functions or rearrange statements. [GCC debugging options](https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html).

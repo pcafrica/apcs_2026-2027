@@ -4,11 +4,11 @@ The content of this folder was inspired by [this repository](https://github.com/
 
 This example features one function `modify` that takes a list (read-only), multiplies all entries by two, and returns it as a list of doubles (see [`example.cpp`](01_py-list-set-dict_cpp-vector-set-map/example.cpp)).
 
-Also a template function creating a `std::map` given the lists of keys and values is shown.
+Also a template function creating a `std::map` given equally sized lists of keys and values is shown. The lists preserve the pairing; repeated keys keep the last supplied value. Mismatched lengths raise `ValueError` in Python.
 
 From Python these functions are contained in a simple module `example` (see [`test.py`](01_py-list-set-dict_cpp-vector-set-map/test.py)).
 
-The purpose of this example is to show how to make a function accept a list/set, how to convert this to the standard C++ `std::vector`/`std::set`, and how to return a new `std::vector` or `std::map`. Note that the actual operation is not very important, it is the interface that is illustrated.
+The purpose of this example is to show how to make a function accept a list, how to convert this to the standard C++ `std::vector`, and how to return a new `std::vector` or `std::map`. Note that the actual operation is not very important, it is the interface that is illustrated.
 
 From the chosen example directory, compile using its `CMakeLists.txt`:
 
