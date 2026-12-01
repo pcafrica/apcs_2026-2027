@@ -8,10 +8,10 @@ _class: titlepage
 # Lecture 10
 <br>
 
-## Object-oriented programming in Python. Classes, inheritance and polymorphism. Modules and packages.
+## Object oriented programming in Python. Modules and packages.
 <br>
 
-#### Advanced Programming for Computational Science - SISSA, UniTS, 2026-2027
+#### Advanced Programming for Computational Science<br>SISSA, UniTS, 2026-2027
 
 ###### Valentin Nkana Ngan
 
