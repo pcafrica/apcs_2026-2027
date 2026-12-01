@@ -14,5 +14,5 @@ test = ["pytest>=7"]
 [tool.scikit-build]
 cmake.version = ">=3.18"
 cmake.build-type = "Release"
-wheel.packages = ["src/signal_model"]
-sdist.include = ["cpp/**", "src/**", "tests/**", "CMakeLists.txt", "pyproject.toml", "pyproject.setuptools.toml", "setup.py", "demo.py"]
+wheel.packages = ["python/signal_model"]
+sdist.include = ["include/**", "src/**", "bindings/**", "python/**", "tests/**", "CMakeLists.txt", "pyproject.toml", "pyproject.setuptools.toml", "setup.py", "demo.py"]

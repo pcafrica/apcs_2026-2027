@@ -1,4 +1,4 @@
-#include "signals.hpp"
+#include "signal_model/signals.hpp"
 
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
@@ -9,8 +9,7 @@ PYBIND11_MODULE(_core, m) {
   using namespace signal_model;
   m.doc() = "C++ signals, virtual dispatch and template instantiations";
 
-  py::class_<Signal>(m, "Signal")
-      .def("value", &Signal::value, py::arg("time"));
+  py::class_<Signal>(m, "Signal").def("value", &Signal::value, py::arg("time"));
 
   py::class_<ConstantSignal, Signal>(m, "ConstantSignal")
       .def(py::init<double>(), py::arg("level"))

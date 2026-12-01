@@ -1,4 +1,4 @@
-#include "signals.hpp"
+#include "signal_model/signals.hpp"
 
 #include <cmath>
 

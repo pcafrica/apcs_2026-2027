@@ -5,8 +5,9 @@ setup(
     ext_modules=[
         Pybind11Extension(
             "signal_model._core",
-            ["cpp/bindings.cpp", "cpp/signals.cpp"],
-            depends=["cpp/signals.hpp"],
+            ["bindings/module.cpp", "src/signals.cpp"],
+            include_dirs=["include"],
+            depends=["include/signal_model/signals.hpp"],
             cxx_std=17,
         )
     ],
