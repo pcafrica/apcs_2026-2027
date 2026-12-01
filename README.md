@@ -92,7 +92,7 @@ Unless otherwise specified, all content here is licensed under a
 | Tue 01 Dec 2026 | 14:00 - 16:00 | 005 | Introduction to Python. [[Markdown][lecture-09-md]] [[HTML][lecture-09-html]] [[PDF][lecture-09-pdf]]<br>Object oriented programming in Python. Modules and packages. [[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]] [[Recording][lecture-10-rec]] |
 | Wed 02 Dec 2026 | 11:00 - 13:00 | 005 | Integrating C++ and Python codes. [[Markdown][lecture-11-md]] [[HTML][lecture-11-html]] [[PDF][lecture-11-pdf]] [[Recording][lecture-11-rec]]<br>Exercise session: C++/Python integration. [[Markdown][exercise-08-md]] [[HTML][exercise-08-html]] [[PDF][exercise-08-pdf]] |
 | Wed 09 Dec 2026 | 11:00 - 13:00 | 005 | Optimization, debugging, profiling, testing. [[Markdown][lecture-12-md]] [[HTML][lecture-12-html]] [[PDF][lecture-12-pdf]] [[Recording][lecture-12-rec]] |
-| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session: optimization, debugging, profiling, testing. [[Markdown][exercise-09-md]] [[HTML][exercise-09-html]] [[PDF][exercise-09-pdf]] |
+| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session. [[Markdown][exercise-09-md]] [[HTML][exercise-09-html]] [[PDF][exercise-09-pdf]] |
 | Wed 16 Dec 2026 | 11:00 - 13:00 | 004 | Project session. |
 | Tue 22 Dec 2026 | 14:00 - 16:00 | 005 | Project presentations (groups 1-6). |
 | Wed 23 Dec 2026 | 11:00 - 13:00 | 005 | Project presentations (groups 7-11). |
