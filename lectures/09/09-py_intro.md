@@ -1,11 +1,11 @@
 <!--
-title: Lecture 10
+title: Lecture 09
 paginate: true
 
 _class: titlepage
 -->
 
-# Lecture 10
+# Lecture 09
 <br>
 
 ## Introduction to Python. Built-in data types. 
@@ -17,7 +17,7 @@ _class: titlepage
 
 ###### Pasquale Claudio Africa
 
-###### 02 Dec 2026
+###### 01 Dec 2026
 
 ---
 

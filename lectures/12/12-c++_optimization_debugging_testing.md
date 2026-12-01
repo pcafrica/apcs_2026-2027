@@ -1,11 +1,11 @@
 <!--
-title: Lecture 09
+title: Lecture 12
 paginate: true
 
 _class: titlepage
 -->
 
-# Lecture 09
+# Lecture 12
 <br>
 
 ## Optimization, debugging, profiling, testing.
@@ -15,7 +15,7 @@ _class: titlepage
 
 ###### Pasquale Claudio Africa
 
-###### 01 Dec 2026
+###### 09 Dec 2026
 
 ---
 
@@ -26,7 +26,7 @@ _class: titlepage
 3. Profiling: locate expensive parts of the computation
 4. Testing: check numerical results and detect regressions
 
-Apply the workflow in [Exercise session 08](../../exercises/08/08-c++_optimization_debugging_testing.md).
+Apply the workflow in [Exercise session 09](../../exercises/09/09-c++_optimization_debugging_testing.md).
 
 **Appendix:** detailed optimization examples, additional tools, TDD, CI and coverage commands.
 
@@ -306,7 +306,7 @@ Call graphs relate costs to functions and their callers. Choose the metric that 
 
 # A small Callgrind experiment
 
-From a completed `exercises/08/hints/ex3` project (or `solutions/ex3` on branch `sol`), build with optimization, symbols and a small dataset:
+From a completed `exercises/09/hints/ex3` project (or `solutions/ex3` on branch `sol`), build with optimization, symbols and a small dataset:
 
 ```bash
 cmake -S . -B build-profile -DCMAKE_CXX_COMPILER=c++ -DMATRIX_SIZE=20
@@ -826,4 +826,4 @@ Open `build-coverage/test_coverage/index.html` from the project directory. Inspe
 _class: titlepage
 -->
 
-# :arrow_right: Introduction to Python. Object-oriented programming in Python. Modules and packages.
+# :tada: That's all Folks!

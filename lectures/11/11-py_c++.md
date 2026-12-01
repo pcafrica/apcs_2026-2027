@@ -1,11 +1,11 @@
 <!--
-title: Lecture 12
+title: Lecture 11
 paginate: true
 
 _class: titlepage
 -->
 
-# Lecture 12
+# Lecture 11
 <br>
 
 ## Integrating C++ and Python codes.
@@ -15,7 +15,7 @@ _class: titlepage
 
 ###### Pasquale Claudio Africa
 
-###### 09 Dec 2026
+###### 02 Dec 2026
 
 ---
 
@@ -1306,4 +1306,4 @@ The examples provided in the `examples/` folder are adapted and extended version
 _class: titlepage
 -->
 
-# :tada: That's all Folks!
+# :arrow_right: Optimization, debugging, profiling and testing.

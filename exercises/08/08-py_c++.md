@@ -1,11 +1,11 @@
 <!--
-title: Exercise session 12
+title: Exercise session 08
 paginate: true
 
 _class: titlepage
 -->
 
-# Exercise session 12
+# Exercise session 08
 <br>
 
 ## Integrating C++ and Python codes.
@@ -15,7 +15,7 @@ _class: titlepage
 
 ###### Pasquale Claudio Africa
 
-###### 15 Dec 2026
+###### 02 Dec 2026
 
 ---
 

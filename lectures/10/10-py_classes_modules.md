@@ -1,11 +1,11 @@
 <!--
-title: Lecture 11
+title: Lecture 10
 paginate: true
 
 _class: titlepage
 -->
 
-# Lecture 11
+# Lecture 10
 <br>
 
 ## Object-oriented programming in Python. Classes, inheritance and polymorphism. Modules and packages.
@@ -299,7 +299,7 @@ print(container[2]) # Output: 10
 # Live demo 1 · classes and magic methods
 
 ```bash
-cd lectures/11/examples
+cd lectures/10/examples
 python 01_classes.py
 python 02_point.py
 ```
@@ -1217,7 +1217,7 @@ python -m pip install -r requirements.txt
 | **Wheel** | `.whl` | zip archive for distribution | `pip install` from PyPI |
 
 - `.py` and `.so` modules are imported with the **same** `import` statement.
-- Build extensions with `Cython` or `pybind11` (Lecture 12); `PyInstaller` / `cx_Freeze` bundle standalone executables.
+- Build extensions with `Cython` or `pybind11` (Lecture 11); `PyInstaller` / `cx_Freeze` bundle standalone executables.
 
 ---
 
