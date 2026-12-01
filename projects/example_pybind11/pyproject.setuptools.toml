@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64", "pybind11>=3.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signal_model"
+version = "0.1.0"
+description = "A minimal scientific C++ and Python project"
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
