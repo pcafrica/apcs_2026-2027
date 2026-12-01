@@ -11,7 +11,7 @@ _class: titlepage
 ## Inheritance and polymorphism in C++.
 <br>
 
-#### Advanced Programming for Computational Science - SISSA, UniTS, 2026-2027
+#### Advanced Programming for Computational Science<br>SISSA, UniTS, 2026-2027
 
 ###### Valentin Nkana Ngan
 
@@ -202,7 +202,7 @@ Write the initializer list **in the same order as initialization**: base first, 
 From `lectures/04/examples`:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 02_lifetime.cpp -o /tmp/lifetime
+c++ -std=c++17 -Wall -Wextra 02_lifetime.cpp -o /tmp/lifetime
 /tmp/lifetime
 ```
 
@@ -327,7 +327,7 @@ dog.Animal::speak();   // Animal sound: qualified call
 ```
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 05_dispatch.cpp -o /tmp/dispatch
+c++ -std=c++17 -Wall -Wextra 05_dispatch.cpp -o /tmp/dispatch
 /tmp/dispatch
 ```
 
@@ -371,7 +371,7 @@ void by_value(Animal animal) { animal.speak(); }
 ```
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 06_slicing.cpp -o /tmp/slicing
+c++ -std=c++17 -Wall -Wextra 06_slicing.cpp -o /tmp/slicing
 /tmp/slicing
 ```
 
@@ -470,7 +470,7 @@ delete shape;
 ```
 
 For this deletion to be valid, `Shape` must have a **virtual destructor**.
-Then destruction runs `~Square`, the `Polygon` destructor, and `~Shape`.
+Then destruction runs `~Square`, `~Polygon`, and `~Shape`.
 
 Without a virtual base destructor, deletion has **undefined behavior**, even if the derived class adds no fields.
 
@@ -519,7 +519,7 @@ Use this for operations specific to a derived type. For shared behavior, prefer 
 # Live demo 4 · choose, call, inspect, delete
 
 ```bash
-g++ -std=c++17 -Wall -Wextra 07_shapes.cpp -o /tmp/shapes
+c++ -std=c++17 -Wall -Wextra 07_shapes.cpp -o /tmp/shapes
 /tmp/shapes
 ```
 
