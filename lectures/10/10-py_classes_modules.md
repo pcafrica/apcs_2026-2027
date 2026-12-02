@@ -8,7 +8,7 @@ _class: titlepage
 # Lecture 10
 <br>
 
-## Object oriented programming in Python. Modules and packages.
+## Object-oriented programming in Python. Modules and packages.
 <br>
 
 #### Advanced Programming for Computational Science<br>SISSA, UniTS, 2026-2027
@@ -21,10 +21,10 @@ _class: titlepage
 
 # Outline
 
-1. **OOP in Python (00–25)**: classes, `self`, attributes, class/static methods, magic methods.
-2. **Inheritance and polymorphism (25–52)**: subclasses, `super()`, composition, overriding, MRO, duck typing, ABCs, exceptions.
-3. **Decorators and properties (52–70)**: properties, writing decorators, `@dataclass`.
-4. **Modules and packages (70–90)**: `import`, `__name__`, packages, `pip`, virtual environments.
+1. **OOP in Python**: classes, `self`, attributes, class/static methods, magic methods.
+2. **Inheritance and polymorphism**: subclasses, `super()`, composition, overriding, MRO, duck typing, ABCs, exceptions.
+3. **Decorators and properties**: properties, writing decorators, `@dataclass`.
+4. **Modules and packages**: `import`, `__name__`, packages, `pip`, virtual environments.
 
 Four short live demos: **predict → run → explain**. Reference slides for self-study are in the appendix.
 

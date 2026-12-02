@@ -76,7 +76,7 @@ Unless otherwise specified, all content here is licensed under a
 | Wed 30 Sep 2026 | 11:00 - 13:00 | 004 | Exercise session. [[Markdown][exercise-01-md]] [[HTML][exercise-01-html]] [[PDF][exercise-01-pdf]] |
 | Tue 06 Oct 2026 | 14:00 - 16:00 | 005 | Introduction to C++. [[Markdown][lecture-02-md]] [[HTML][lecture-02-html]] [[PDF][lecture-02-pdf]] [[Recording][lecture-02-rec]] |
 | Wed 07 Oct 2026 | 11:00 - 13:00 | 128 | Exercise session. [[Markdown][exercise-02-md]] [[HTML][exercise-02-html]] [[PDF][exercise-02-pdf]] [[Recording][exercise-02-rec]] |
-| Tue 13 Oct 2026 | 14:00 - 16:00 | 005 | Object oriented programming. Classes and access control in C++. Operators. [[Markdown][lecture-03-md]] [[HTML][lecture-03-html]] [[PDF][lecture-03-pdf]] [[Recording][lecture-03-rec]] |
+| Tue 13 Oct 2026 | 14:00 - 16:00 | 005 | Object-oriented programming. Classes and access control in C++. Operators. [[Markdown][lecture-03-md]] [[HTML][lecture-03-html]] [[PDF][lecture-03-pdf]] [[Recording][lecture-03-rec]] |
 | Wed 14 Oct 2026 | 11:00 - 13:00 | 004 | Exercise session. [[Markdown][exercise-03-md]] [[HTML][exercise-03-html]] [[PDF][exercise-03-pdf]] [[Recording][exercise-03-rec]] |
 | Tue 20 Oct 2026 | 14:00 - 16:00 | 005 | Inheritance and polymorphism. [[Markdown][lecture-04-md]] [[HTML][lecture-04-html]] [[PDF][lecture-04-pdf]] [[Recording][lecture-04-rec]] |
 | Wed 21 Oct 2026 | 11:00 - 13:00 | 004 | Exercise session. [[Markdown][exercise-04-md]] [[HTML][exercise-04-html]] [[PDF][exercise-04-pdf]] |
@@ -89,7 +89,7 @@ Unless otherwise specified, all content here is licensed under a
 | Wed 18 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session. [[Markdown][exercise-06-md]] [[HTML][exercise-06-html]] [[PDF][exercise-06-pdf]] |
 | Tue 24 Nov 2026 | 14:00 - 16:00 | 005 | Libraries: principles, building, and use. [[Markdown][lecture-08-md]] [[HTML][lecture-08-html]] [[PDF][lecture-08-pdf]] [[Recording][lecture-08-rec]] |
 | Wed 25 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session: Introduction to CMake. [[Markdown][exercise-07-md]] [[HTML][exercise-07-html]] [[PDF][exercise-07-pdf]] [[Recording][exercise-07-rec]] |
-| Tue 01 Dec 2026 | 14:00 - 16:00 | 005 | Introduction to Python. [[Markdown][lecture-09-md]] [[HTML][lecture-09-html]] [[PDF][lecture-09-pdf]]<br>Object oriented programming in Python. Modules and packages. [[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]] [[Recording][lecture-10-rec]] |
+| Tue 01 Dec 2026 | 14:00 - 16:00 | 005 | Introduction to Python. [[Markdown][lecture-09-md]] [[HTML][lecture-09-html]] [[PDF][lecture-09-pdf]]<br>Object-oriented programming in Python. Modules and packages. [[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]] [[Recording][lecture-10-rec]] |
 | Wed 02 Dec 2026 | 11:00 - 13:00 | 005 | Integrating C++ and Python codes. [[Markdown][lecture-11-md]] [[HTML][lecture-11-html]] [[PDF][lecture-11-pdf]] [[Recording][lecture-11-rec]]<br>Exercise session. [[Markdown][exercise-08-md]] [[HTML][exercise-08-html]] [[PDF][exercise-08-pdf]] |
 | Wed 09 Dec 2026 | 11:00 - 13:00 | 005 | Optimization, debugging, profiling, testing. [[Markdown][lecture-12-md]] [[HTML][lecture-12-html]] [[PDF][lecture-12-pdf]] [[Recording][lecture-12-rec]] |
 | Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session. [[Markdown][exercise-09-md]] [[HTML][exercise-09-html]] [[PDF][exercise-09-pdf]] |
