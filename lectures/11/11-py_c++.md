@@ -18,12 +18,14 @@ _class: titlepage
 ###### 02 Dec 2026
 
 ---
+
 # Outline
 
-1. A working C++ project and Python package
-2. Binding functions, arguments and classes
-3. Conversions, ownership and inheritance
-4. Exceptions and a numerical benchmark
+1. Binding functions, arguments and conversions
+2. A numerical benchmark: manual and CMake builds
+3. Classes, ownership and inheritance
+4. Exceptions
+5. A complete C++ project and Python package
 
 **Appendix:** alternative tools, additional binding syntax, dynamic attributes, enums and detailed build/packaging recipes.
 
@@ -54,6 +56,7 @@ _class: titlepage
 **Example scenario**: A data science pipeline where Python handles data loading and visualization, while C++ processes millions of records efficiently.
 
 ---
+
 # Ways to connect C++ and Python
 
 | Tool         | Interface                  | Typical use                             |
@@ -128,8 +131,6 @@ Code fragments use these common includes and namespace alias:
 
 ```cpp
 #include <pybind11/pybind11.h>
-#include <memory>
-#include <string>
 
 namespace py = pybind11;
 ```
@@ -148,7 +149,7 @@ int add(int i, int j) {
 }
 
 PYBIND11_MODULE(example, m) {
-    m.doc() = "pybind11 example plugin"; // Optional module docstring.
+    m.doc() = "pybind11 example plugin";  // Optional module docstring.
 
     m.def("add", &add, "A function that adds two numbers");
 }
@@ -176,105 +177,8 @@ Building the above C++ code will produce a binary module file that can be import
 
 ```python
 import example
-example.add(1, 2) # Output: 3
+example.add(1, 2)  # Output: 3
 ```
-
----
-# A complete project (1/5)
-
-[projects/example_pybind11](../../projects/example_pybind11/) separates the C++ library, bindings and Python package:
-
-```text
-include/signal_model/signals.hpp  # Classes and template definition.
-src/signals.cpp                  # C++ implementation.
-bindings/module.cpp              # pybind11 interface.
-python/signal_model/__init__.py   # Python package interface.
-CMakeLists.txt                   # signal_core library and _core module.
-pyproject.toml                   # CMake/scikit-build-core packaging.
-setup.py                         # Alternative setuptools configuration.
-demo.py                          # Python usage.
-tests/test_signal_model.py       # Python interface tests.
-```
-
-A **module** can be a Python file or a compiled extension. A **package** groups modules; `signal_model` contains `_core`.
-
----
-
-# A complete project (2/5)
-
-From the repository root, create an environment and install the example:
-
-```bash
-cd projects/example_pybind11
-python3 -m venv .venv
-source .venv/bin/activate
-CXX=c++ python3 -m pip install ".[test]"
-python3 demo.py
-python3 -m pytest tests
-```
-
-`pip` calls scikit-build-core, which runs CMake and the C++ compiler. It installs the compiled module together with the Python package.
-
-After changing C++ code, repeat the install command. Class binding syntax is explained later in this lecture.
-
----
-
-# A complete project (3/5)
-
-Construct the bound C++ classes and pass them to the same function:
-
-```python
-from signal_model import (
-    ConstantSignal, ExponentialDecay, Signal,
-    sample, scale_int, scale_double,
-)
-
-times = [0.0, 1.0, 2.0]
-for signal in [ConstantSignal(2.0), ExponentialDecay(4.0, 0.5)]:
-    print(isinstance(signal, Signal)) # True for both.
-    print(sample(signal, times))
-
-print(scale_int([1, 2, 3], 2))        # [2, 4, 6]
-print(scale_double([1, 2, 3], 0.5))   # [0.5, 1.0, 1.5]
-```
-
-`sample` uses C++ virtual dispatch. Python calls concrete template instantiations, exposed here with two distinct names. Lists are copied into and out of C++ vectors by `pybind11/stl.h`.
-
----
-
-# A complete project (4/5)
-
-To inspect a direct CMake build, from the same example directory and environment:
-
-```bash
-python3 -m pip install pybind11
-cmake -S . -B build -DCMAKE_CXX_COMPILER=c++ \
-    -Dpybind11_DIR="$(python3 -m pybind11 --cmakedir)" \
-    -DPython_EXECUTABLE="$(python3 -c 'import sys; print(sys.executable)')"
-cmake --build build --parallel 4
-(cd build && python3 -c 'import _core; print(_core.scale_int([1, 2], 3))')
-```
-
-CMake creates `_core` in `build/`. Packaging installs it inside `signal_model`, alongside `__init__.py`.
-
-The target name `_core` matches `PYBIND11_MODULE(_core, m)` in the binding file.
-
----
-
-# A complete project (5/5)
-
-**Alternative:** setuptools compiles the same sources directly. On a copy of the example directory, with the environment active:
-
-```bash
-cp pyproject.setuptools.toml pyproject.toml
-CXX=c++ python3 -m pip install --force-reinstall ".[test]"
-python3 demo.py
-python3 -m pytest tests
-```
-
-`setup.py` lists `bindings/module.cpp` and `src/signals.cpp` in a `Pybind11Extension`. `pyproject.setuptools.toml` selects setuptools as the build backend.
-
-Both routes expose the same `signal_model` interface. Use the default CMake/scikit-build-core route when continuing a CMake project.
 
 ---
 
@@ -291,7 +195,7 @@ m.def("add", &add, "A function which adds two numbers",
 
 ```python
 import example
-example.add(i=1, j=2) # Output: 3
+example.add(i=1, j=2)  # Output: 3
 ```
 
 ---
@@ -330,11 +234,12 @@ PYBIND11_MODULE(example, m) {
 ```
 
 ```python
-example.add()    # 3
-example.add(j=5) # 6
+example.add()     # 3
+example.add(j=5)  # 6
 ```
 
 ---
+
 # Data crossing the language boundary
 
 | C++ type                            | Python representation | Header                |
@@ -349,6 +254,7 @@ example.add(j=5) # 6
 STL containers are copied during conversion. NumPy interfaces can also require copies.
 
 ---
+
 # Conversions copy STL containers
 
 ```cpp
@@ -368,12 +274,73 @@ PYBIND11_MODULE(example, m) {
 import example
 values = [5, 6]
 example.append_one(values)
-print(values) # [5, 6]
+print(values)  # [5, 6]
 ```
 
 The binding converts the list to a temporary C++ vector. Return a result explicitly when Python needs the updated values.
 
 ---
+
+# Matrix multiplication benchmark (1/4)
+
+[cpp_vs_py_benchmark](cpp_vs_py_benchmark/) compares the same matrix product through three interfaces:
+
+- **C++ call:** Python lists converted to C++ vectors, multiplication, and result conversion back to a list.
+- **Python loops:** multiplication of the same nested lists.
+- **NumPy `@`:** multiplication of arrays containing the same values.
+
+The script validates both loop implementations against NumPy before timing. Each reported time is the median of three runs measured with `perf_counter`.
+
+Inputs must be non-empty, rectangular and compatible; invalid shapes raise `ValueError`.
+
+---
+
+# Matrix multiplication benchmark (2/4)
+
+**Manual compilation.** From the repository root, with the Python environment active:
+
+```bash
+cd lectures/11/cpp_vs_py_benchmark
+python3 -m pip install pybind11 numpy
+c++ -O3 -Wall -shared -std=c++17 -fPIC \
+    $(python3 -m pybind11 --includes) \
+    matrix_multiplication.cpp -o matrix_ops$(python3-config --extension-suffix)
+python3 main.py
+```
+
+The extension is placed beside `main.py` and imported as `matrix_ops`.
+Use `python3-config` from the same Python installation as `python3`.
+
+---
+
+# Matrix multiplication benchmark (3/4)
+
+**CMake alternative.** From the same benchmark directory, use the supplied `CMakeLists.txt`:
+
+```bash
+cmake -S . -B build -DCMAKE_CXX_COMPILER=c++ \
+    -DCMAKE_BUILD_TYPE=Release \
+    -Dpybind11_DIR="$(python3 -m pybind11 --cmakedir)" \
+    -DPython_EXECUTABLE="$(python3 -c 'import sys; print(sys.executable)')"
+cmake --build build --parallel 4
+PYTHONPATH=build python3 main.py
+```
+
+`Release` enables optimization. `PYTHONPATH=build` adds the directory containing the CMake-built extension to Python's import search path for this command.
+
+---
+
+# Matrix multiplication benchmark (4/4)
+
+- Times include the complete C++ call and its list/vector conversions.
+- Results depend on matrix size, data representation, compiler options and hardware.
+- NumPy can use optimized BLAS kernels and multiple threads; a handwritten C++ loop has no guaranteed advantage.
+- Frequent calls on small inputs can spend more time on conversion and dispatch than on computation.
+
+Use the measurements to identify where time is spent. The three variants do not compare equally optimized implementations.
+
+---
+
 # NumPy: conversion and shared data
 
 NumPy arrays have a dtype, shape and strides. They may be non-contiguous.
@@ -430,10 +397,10 @@ PYBIND11_MODULE(example, m) {
 ```python
 import example
 p = example.Pet("Molly")
-print(p) # Output: <example.Pet object at 0x10cd98060>
-p.get_name() # Output: 'Molly'
+print(p)      # Output: <example.Pet object at 0x10cd98060>
+p.get_name()  # Output: 'Molly'
 p.set_name("Charlie")
-p.get_name() # Output: 'Charlie'
+p.get_name()  # Output: 'Charlie'
 ```
 
 **Note**: It is possible to specify keyword and default arguments using the syntax discussed in the previous section.
@@ -460,7 +427,7 @@ With the above change, the same Python code now produces the following output:
 
 ```python
 p = example.Pet("Molly")
-print(p) # Output: <example.Pet named 'Molly'>
+print(p)  # Output: <example.Pet named 'Molly'>
 ```
 
 ---
@@ -480,9 +447,9 @@ This makes it possible to write
 
 ```python
 p = example.Pet("Molly")
-p.name # Output: 'Molly'
+p.name  # Output: 'Molly'
 p.name = "Charlie"
-p.name # Output: 'Charlie'
+p.name  # Output: 'Charlie'
 ```
 
 
@@ -522,6 +489,7 @@ Write only properties can be defined by passing `nullptr` as the input for the r
 **Note**: Similar functions `class_::def_readwrite_static`, `class_::def_readonly_static` `class_::def_property_static`, and `class_::def_property_readonly_static` are provided for binding static variables and properties.
 
 ---
+
 # Ownership and object lifetime
 
 A returned value is a simple choice for an independently owned result:
@@ -579,17 +547,16 @@ py::class_<Dog, Pet /* C++ parent type. */>(m, "Dog")
 ```
 
 ---
-# Inheritance, downcasting and polymorphism (3/5)
 
-Python exposes the inherited fields and methods:
+# Inheritance, downcasting and polymorphism (3/5)
 
 ```python
 p = example.Dog("Molly")
-p.name # Output: 'Molly'
-p.bark() # Output: 'woof!'
+p.name    # Output: 'Molly'
+p.bark()  # Output: 'woof!'
 ```
 
-Here C++ owns a static `Dog`, which remains alive while Python borrows a base pointer. The base is non-polymorphic:
+Here C++ owns a static `Dog`, which remains alive while Python borrows a base pointer.
 
 ```cpp
 // Return a base pointer to a derived instance.
@@ -601,9 +568,9 @@ m.def("pet_store", []() -> Pet* {
 
 ```python
 p = example.pet_store()
-type(p) # Output: Pet
+type(p)   # Output: Pet
 # No pointer downcasting for regular non-polymorphic types.
-p.bark() # Output: AttributeError: 'Pet' object has no attribute 'bark'
+p.bark()  # Output: AttributeError: 'Pet' object has no attribute 'bark'
 ```
 
 ---
@@ -636,8 +603,8 @@ m.def("pet_store2", []() { return std::unique_ptr<PolymorphicPet>(new Polymorphi
 
 ```python
 p = example.pet_store2()
-type(p) # Output: PolymorphicDog
-p.bark() # Output: 'woof!'
+type(p)   # Output: PolymorphicDog
+p.bark()  # Output: 'woof!'
 ```
 
 Given a pointer to a polymorphic base, pybind11 performs automatic downcasting to the actual derived type. Note that this goes beyond the usual situation in C++: we don't just get access to the virtual functions of the base, we get the concrete derived type including functions and attributes that the base type may not even be aware of.
@@ -663,6 +630,7 @@ struct Pet {
 Attempting to bind `Pet::set` will cause an error since the compiler does not know which method the user intended to select.
 
 ---
+
 # Overloaded methods (2/2)
 
 Select each C++ overload with `py::overload_cast`, then bind both to the same Python name:
@@ -679,6 +647,26 @@ pybind11 first tries overloads **without conversions**. If none matches, it trie
 Registration order breaks ties among overloads accepted in the same pass. The return type and class are deduced from the selected C++ method.
 
 ---
+
+# Overloaded `const` methods
+
+If a function is overloaded based on constness, the `py::const_` tag should be used:
+
+```cpp
+struct Widget {
+    int foo(int x, float y);
+    int foo(int x, float y) const;
+};
+
+py::class_<Widget>(m, "Widget")
+    .def("foo_mutable", py::overload_cast<int, float>(&Widget::foo))
+    .def("foo_const",   py::overload_cast<int, float>(&Widget::foo, py::const_));
+```
+
+Constructor overloads use separate `py::init<...>()` registrations, each matching an actual constructor.
+
+---
+
 # Exceptions cross the boundary
 
 pybind11 translates standard C++ exceptions into Python exceptions:
@@ -700,7 +688,7 @@ import example
 try:
     example.risky_function()
 except RuntimeError as error:
-    print(error) # Calculation failed
+    print(error)  # Calculation failed
 ```
 
 
@@ -711,41 +699,6 @@ _class: titlepage
 -->
 
 # Examples
-
----
-# Matrix multiplication benchmark (1/2)
-
-From `c++_vs_py`, build the extension and run `python3 main.py`. Inputs must be non-empty, rectangular and compatible; invalid shapes raise `ValueError`.
-
-The code can be compiled with:
-```bash
-c++ -O3 -Wall -shared -std=c++17 -fPIC \
-    $(python3 -m pybind11 --includes) \
-    matrix_multiplication.cpp -o matrix_ops$(python3-config --extension-suffix)
-```
-
----
-# Matrix multiplication benchmark (2/2)
-
-The script compares:
-
-- **C++ call:** nested Python lists copied into C++ vectors, multiplication, and result conversion back to a list.
-- **Python loops:** multiplication of the same nested lists.
-- **NumPy `@`:** multiplication of arrays containing the same values.
-
-It checks both loop implementations against NumPy before timing. Each reported time is the median of three runs measured with `perf_counter`.
-
-The comparison measures these complete operations, including the C++ binding's conversions. It does not isolate the C++ kernel or compare equally optimized implementations.
-
----
-# Interpreting the measurements
-
-- Results depend on matrix size, data representation, compiler options and hardware.
-- NumPy can use optimized BLAS kernels and multiple threads; a handwritten C++ loop has no guaranteed advantage.
-- Frequent calls on small inputs can spend more time on conversion and dispatch than on computation.
-- Bind sufficiently substantial operations and choose an interface appropriate to their data.
-
-Use the benchmark to identify where time is spent. It does not establish a general ranking of C++, Python and NumPy.
 
 ---
 
@@ -760,6 +713,105 @@ The examples provided in the `examples/` folder are adapted and extended version
 - [Using pybind11](https://people.duke.edu/~ccc14/sta-663-2016/18G_C++_Python_pybind11.html)
 
 ---
+
+# A complete project (1/5)
+
+[projects/example_pybind11](../../projects/example_pybind11/) separates the C++ library, bindings and Python package:
+
+```text
+include/signal_model/signals.hpp  # Classes and template definition.
+src/signals.cpp                   # C++ implementation.
+src/main.cpp                      # Native C++ demonstration.
+bindings/module.cpp               # pybind11 interface.
+python/signal_model/__init__.py   # Python package interface.
+CMakeLists.txt                    # C++ library, demo and Python module.
+pyproject.toml                    # CMake/scikit-build-core packaging.
+setup.py                          # Alternative setuptools configuration.
+demo.py                           # Python usage.
+tests/test_signal_model.py        # Python interface tests.
+```
+
+A **module** can be a Python file or a compiled extension. A **package** groups modules; `signal_model` contains `_core`.
+
+---
+
+# A complete project (2/5)
+
+From the repository root, create an environment and install the example:
+
+```bash
+cd projects/example_pybind11
+python3 -m venv .venv
+source .venv/bin/activate
+CXX=c++ python3 -m pip install ".[test]"
+python3 demo.py
+python3 -m pytest tests
+```
+
+`pip` calls scikit-build-core, which runs CMake and the C++ compiler. It installs the compiled module together with the Python package.
+
+After changing C++ code, repeat the install command.
+
+---
+
+# A complete project (3/5)
+
+Construct the bound C++ classes and pass them to the same function:
+
+```python
+from signal_model import (
+    ConstantSignal, ExponentialDecay, Signal,
+    sample, scale_int, scale_double,
+)
+
+times = [0.0, 1.0, 2.0]
+for signal in [ConstantSignal(2.0), ExponentialDecay(4.0, 0.5)]:
+    print(isinstance(signal, Signal))  # True for both.
+    print(sample(signal, times))
+
+print(scale_int([1, 2, 3], 2))         # [2, 4, 6]
+print(scale_double([1, 2, 3], 0.5))    # [0.5, 1.0, 1.5]
+```
+
+`sample` uses C++ virtual dispatch. Python calls concrete template instantiations, exposed here with two distinct names. Lists are copied into and out of C++ vectors by `pybind11/stl.h`.
+
+---
+
+# A complete project (4/5)
+
+To inspect a direct CMake build, from the same example directory and environment:
+
+```bash
+python3 -m pip install pybind11
+cmake -S . -B build -DCMAKE_CXX_COMPILER=c++ \
+    -Dpybind11_DIR="$(python3 -m pybind11 --cmakedir)" \
+    -DPython_EXECUTABLE="$(python3 -c 'import sys; print(sys.executable)')"
+cmake --build build --parallel 4
+./build/signal_demo
+(cd build && python3 -c 'import _core; print(_core.scale_int([1, 2], 3))')
+```
+
+`signal_demo` runs the C++ library directly. The `_core` target matches `PYBIND11_MODULE(_core, m)`; packaging installs it inside `signal_model`.
+
+---
+
+# A complete project (5/5)
+
+**Alternative:** setuptools compiles the same sources directly. On a copy of the example directory, with the environment active:
+
+```bash
+cp pyproject.setuptools.toml pyproject.toml
+CXX=c++ python3 -m pip install --force-reinstall ".[test]"
+python3 demo.py
+python3 -m pytest tests
+```
+
+`setup.py` lists `bindings/module.cpp` and `src/signals.cpp` in a `Pybind11Extension`. `pyproject.setuptools.toml` selects setuptools as the build backend.
+
+Both routes expose the same `signal_model` interface. Use the default CMake/scikit-build-core route when continuing a CMake project.
+
+---
+
 <!--
 _class: titlepage
 -->
@@ -808,8 +860,8 @@ These are then accessible from Python:
 
 ```python
 import example
-example.the_answer # Output: 42
-example.what # Output: 'World'
+example.the_answer  # Output: 42
+example.what        # Output: 'World'
 ```
 
 ---
@@ -885,6 +937,7 @@ Several libraries are available for integrating C++ and Python codes, each with 
      - More manual work for complex bindings.
 
 ---
+
 # PyPy and Numba overview
 
 **[PyPy](https://www.pypy.org/)**
@@ -903,17 +956,13 @@ These tools offer different ways to execute Python workloads. pybind11 exposes a
 
 # Alternative installation methods (1/2)
 
-## Global install with brew
-
-For macOS and Linux users, the brew package manager offers pybind11. Install it using:
+1. For macOS and Linux users, the brew package manager offers pybind11. Install it using:
 
 ```bash
 brew install pybind11
 ```
 
-## Build from source
-
-If you prefer to build from source, use the following commands:
+2. If you prefer to build from source, use the following commands:
 
 ```bash
 wget https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz
@@ -930,9 +979,7 @@ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/pybind11
 
 # Alternative installation methods (2/2)
 
-## Include as a submodule
-
-For Git-based projects, pybind11 can be incorporated as a submodule. In your Git repository, execute the following commands:
+3. For Git-based projects, pybind11 can be incorporated as a submodule. In your Git repository, execute the following commands:
 
 ```bash
 git submodule add -b stable https://github.com/pybind/pybind11 extern/pybind11
@@ -971,11 +1018,12 @@ class Pet:
     name = "Molly"
 
 p = Pet()
-p.name = "Charlie" # Overwrite existing.
-p.age = 2 # Dynamically add a new attribute.
+p.name = "Charlie"  # Overwrite existing.
+p.age = 2           # Dynamically add a new attribute.
 ```
 
 ---
+
 # Dynamic attributes (2/3)
 
 Use the public-field `Pet` definition. Bound classes accept attributes registered in the binding:
@@ -988,12 +1036,13 @@ py::class_<Pet>(m, "Pet")
 
 ```python
 p = example.Pet("Molly")
-p.name = "Charlie" # Ok: attribute defined in C++.
+p.name = "Charlie"  # Ok: attribute defined in C++.
 p.age = 2
 ```
 > AttributeError: 'Pet' object has no attribute 'age'
 
 ---
+
 # Dynamic attributes (3/3)
 
 The `py::dynamic_attr` tag enables dynamic attributes for C++ classes:
@@ -1006,9 +1055,9 @@ py::class_<Pet>(m, "Pet", py::dynamic_attr())
 
 ```python
 p = example.Pet("Molly")
-p.name = "Charlie" # Ok: overwrite value in C++.
-p.age = 2 # Ok: dynamically add a new attribute.
-p.__dict__  # Output: {'age': 2}
+p.name = "Charlie"  # Ok: overwrite value in C++.
+p.age = 2           # Ok: dynamically add a new attribute.
+p.__dict__          # Output: {'age': 2}
 ```
 
 Dynamic attributes add a `__dict__` and garbage-collection tracking, both with a runtime cost.
@@ -1030,24 +1079,6 @@ py::class_<Dog>(m, "Dog", pet /* <- Specify Python parent instance. */)
     .def(py::init<const std::string &>())
     .def("bark", &Dog::bark);
 ```
-
----
-# Overloaded `const` methods
-
-If a function is overloaded based on constness, the `py::const_` tag should be used:
-
-```cpp
-struct Widget {
-    int foo(int x, float y);
-    int foo(int x, float y) const;
-};
-
-py::class_<Widget>(m, "Widget")
-    .def("foo_mutable", py::overload_cast<int, float>(&Widget::foo))
-    .def("foo_const",   py::overload_cast<int, float>(&Widget::foo, py::const_));
-```
-
-Constructor overloads use separate `py::init<...>()` registrations, each matching an actual constructor.
 
 ---
 
@@ -1099,6 +1130,7 @@ py::class_<Pet::Attributes>(pet, "Attributes")
 ```
 
 ---
+
 # Nesting and scoping
 
 Passing `pet` as the scope places `Kind` and `Attributes` inside `Pet`.
@@ -1110,8 +1142,8 @@ from example import Pet
 p = Pet("Lucy", Pet.Cat)
 p.type.name                 # 'Cat'
 int(p.type)                 # 1
-list(Pet.Kind.__members__)   # ['Dog', 'Cat']
-p.type == Pet.Kind.Cat       # True
+list(Pet.Kind.__members__)  # ['Dog', 'Cat']
+p.type == Pet.Kind.Cat      # True
 ```
 
 Use `==` to compare enum values. To access members only through `Pet.Kind`, omit `export_values()` when defining the binding.
@@ -1154,9 +1186,9 @@ On macOS: add the `-undefined dynamic_lookup` flag so as to ignore missing symbo
 
 ---
 
-# How to compile using CMake (1/2)
+# How to compile using CMake (1/3)
 
-To compile and run your pybind11 code with CMake, create a `CMakeLists.txt` script as follows:
+To compile and run your pybind11 code with CMake, create a `CMakeLists.txt` script:
 
 ```cmake
 cmake_minimum_required(VERSION 3.15)
@@ -1169,7 +1201,11 @@ pybind11_add_module(example example.cpp)
 target_compile_features(example PRIVATE cxx_std_17)
 ```
 
-or, if pybind11 is included as a subfolder:
+---
+
+# How to compile using CMake (2/3)
+
+Or, if pybind11 is included as a subfolder:
 
 ```cmake
 cmake_minimum_required(VERSION 3.15)
@@ -1177,13 +1213,14 @@ project(example LANGUAGES CXX)
 
 set(PYBIND11_FINDPYTHON ON)
 add_subdirectory(extern/pybind11)
+
 pybind11_add_module(example example.cpp)
 target_compile_features(example PRIVATE cxx_std_17)
 ```
 
 ---
 
-# How to compile using CMake (2/2)
+# How to compile using CMake (3/3)
 
 Then:
 
@@ -1225,7 +1262,7 @@ my_project/
 
 # How to build using modern Python packaging (1/4)
 
-`pyproject.toml` declares the build dependencies and backend. Here, scikit-build-core connects Python packaging tools to our CMake project:
+`pyproject.toml` declares the build dependencies and backend:
 
 ```toml
 [build-system]
@@ -1266,8 +1303,8 @@ install(TARGETS _core DESTINATION example_package)
 ```
 
 ```bash
-python3 -m pip install .            # Build and install the package.
-python3 -m pip install -e ".[test]" # Editable install with test dependencies.
+python3 -m pip install .             # Build and install the package.
+python3 -m pip install -e ".[test]"  # Editable install with test dependencies.
 ```
 
 After changing C++ code, repeat the install command to rebuild the extension. Editable installation alone does not enable automatic C++ rebuilding.
@@ -1318,6 +1355,7 @@ setup(
 [Packaging guide](https://packaging.python.org/), [scikit-build-core docs](https://scikit-build-core.readthedocs.io/).
 
 ---
+
 # Registering a custom exception
 
 Define a C++ type when Python callers need to distinguish a specific failure:
@@ -1341,6 +1379,7 @@ PYBIND11_MODULE(example, m) {
 Python can catch `example.SolverError`. Standard mappings also include `std::invalid_argument` to `ValueError` and `std::out_of_range` to `IndexError`.
 
 ---
+
 <!--
 _class: titlepage
 -->
