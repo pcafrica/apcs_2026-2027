@@ -23,11 +23,11 @@ _class: titlepage
 
 # Outline
 
-1. **Part I: Inheritance (00–40)**
+1. **Inheritance**
    - Class relationships, aggregation and composition.
    - Access control, constructors and object lifetime.
    - Multiple inheritance and the diamond.
-2. **Part II: Polymorphism (40–90)**
+2. **Polymorphism**
    - Base pointers/references, virtual functions and slicing.
    - Abstract classes, virtual destructors and factories.
    - Checked downcasts with `dynamic_cast`.
@@ -40,7 +40,7 @@ _class: titlepage
 _class: titlepage
 -->
 
-# Part I<br>Inheritance
+# Inheritance
 
 ---
 
@@ -52,16 +52,18 @@ _class: titlepage
 
 ---
 
-# Aggregation · Department and Professor
+# Aggregation: `Department` and `Professor`
 
 ```cpp
 class Department {
 public:
     Department(Professor& p) : professor(&p) {}
     void hold_class() const { professor->teach(); }
+
 private:
-    Professor* professor; // Borrowed; not deleted by Department.
+    Professor* professor;  // Borrowed; not deleted by Department.
 };
+
 Professor alice{"Alice"};
 { Department compSci{alice}; compSci.hold_class(); }
 std::cout << alice.get_name()
@@ -69,20 +71,22 @@ std::cout << alice.get_name()
 ```
 
 The professor exists independently and must outlive the department's use.
-Complete example: `examples/01_aggregation.cpp`.
+Complete example: [examples/01_aggregation.cpp](examples/01_aggregation.cpp).
 
 ---
 
-# Composition · an apartment owns its rooms
+# Composition: an apartment owns its rooms
 
 ```cpp
 class Room {
 public:
     void clean() { /* ... */ }
 };
+
 class Apartment {
 public:
     void clean() { living.clean(); kitchen.clean(); }
+
 private:
     Room living;
     Room kitchen;
@@ -94,16 +98,18 @@ Other `Room` objects can still exist independently.
 
 ---
 
-# Public inheritance · a Dog is an Animal
+# Public inheritance: a `Dog` is an `Animal`
 
 ```cpp
 class Animal {
 public:
     Animal(int initial_age) : age(initial_age) {}
     int get_age() const { return age; }
+
 private:
     int age;
 };
+
 class Dog : public Animal {
 public:
     Dog(int age) : Animal(age) {}
@@ -114,7 +120,7 @@ A `Dog` includes an `Animal` base subobject and can use its public interface.
 
 ---
 
-# Access control · what is accessible?
+# Access control: what is accessible?
 
 | Inheritance | Base public members become | Base protected members become |
 |-------------|----------------------------|-------------------------------|
@@ -130,7 +136,7 @@ These conversions give access to the base interface of the same object.
 
 ---
 
-# Constructors · initialize the base first
+# Constructors: initialize the base first
 
 ```cpp
 class Dog : public Animal {
@@ -139,6 +145,7 @@ public:
         // Animal has already been constructed here.
     }
 };
+
 Dog dog{4};
 ```
 
@@ -148,27 +155,29 @@ Here `Animal` has no default constructor, so omitting it is an error.
 
 ---
 
-# Derived constructors · choose how to initialize
+# Derived constructors: choose how to initialize
 
 ```cpp
 class Dog : public Animal {
 public:
     Dog(int age) : Animal(age) {}
-    Dog() : Dog(1) {} // Delegate to another Dog constructor.
+    Dog() : Dog(1) {}  // Delegate to another Dog constructor.
 };
+
 class Cat : public Animal {
 public:
-    using Animal::Animal; // Inherit eligible base constructors.
+    using Animal::Animal;  // Inherit eligible base constructors.
 };
-Dog puppy;  // Dog() delegates to Dog(1), then initializes Animal.
-Cat cat{2}; // Uses the inherited constructor.
+
+Dog puppy;   // Dog() delegates to Dog(1), then initializes Animal.
+Cat cat{2};  // Uses the inherited constructor.
 ```
 
 **Base initialization**, **delegation**, and **inheriting constructors** are different mechanisms.
 
 ---
 
-# Lifetime example · code before the picture
+# Construction and destruction: example
 
 ```cpp
 class Tag {
@@ -176,16 +185,18 @@ public:
     Tag()  { std::cout << "Tag constructed\n"; }
     ~Tag() { std::cout << "Tag destroyed\n"; }
 };
+
 class Dog : public Animal {
 public:
     Dog(int age) : Animal(age), tag() { /* print Dog body */ }
     ~Dog() { /* print Dog destructor body */ }
+
 private:
-    Tag tag; // This dog's identification tag: a member object.
+    Tag tag;  // This dog's identification tag: a member object.
 };
 ```
 
-Complete tracing program: `examples/02_lifetime.cpp`.
+Complete tracing program: [examples/02_lifetime.cpp](examples/02_lifetime.cpp).
 
 ---
 
@@ -197,7 +208,7 @@ Write the initializer list **in the same order as initialization**: base first, 
 
 ---
 
-# Live demo 1 · compile, predict, run
+# Live demo 1: compile, predict, run
 
 From `lectures/04/examples`:
 
@@ -210,11 +221,11 @@ c++ -std=c++17 -Wall -Wextra 02_lifetime.cpp -o /tmp/lifetime
 - Predict whether `~Dog` runs before or after `~Tag`.
 - Explain why the derived constructor body runs last.
 
-`-std=c++17`: language version · `-Wall -Wextra`: warnings · `-o`: output file.
+`-std=c++17` selects the language version; `-Wall -Wextra` enable warnings; `-o` names the output file.
 
 ---
 
-# Multiple inheritance · two base classes
+# Multiple inheritance: two base classes
 
 ```cpp
 class Copier : public Printer, public Scanner {
@@ -230,11 +241,11 @@ A `Copier` contains a base subobject of each type.
 If both bases define `start()`, `copier.start()` is ambiguous.
 Qualification selects the intended base implementation.
 
-Runnable source: `examples/03_multiple.cpp`.
+Runnable source: [examples/03_multiple.cpp](examples/03_multiple.cpp).
 
 ---
 
-# The diamond · a shared ancestor
+# The diamond: a shared ancestor
 
 ![w:1000 Multiple paths to Animal through Horse and Bird](images/diamond.svg)
 
@@ -247,7 +258,7 @@ share one `Animal` base in `Pegasus`. **Pegasus initializes that shared base.**
 _class: titlepage
 -->
 
-# Part II<br>Polymorphism
+# Polymorphism
 
 ---
 
@@ -259,19 +270,22 @@ _class: titlepage
 void make_speak(const Animal& animal) {
     animal.speak();
 }
-// In main():
-Animal animal;
-Dog dog;
-make_speak(animal); // Animal sound
-make_speak(dog);    // Woof (speak is virtual)
+
+void compare_sounds() {
+    Animal animal;
+    Dog dog;
+
+    make_speak(animal);  // Animal sound.
+    make_speak(dog);     // Woof: speak is virtual.
+}
 ```
 
 Public inheritance permits the reference binding; virtual dispatch selects the behavior.
-Complete example: `examples/04_polymorphic_function.cpp`.
+Complete example: [examples/04_polymorphic_function.cpp](examples/04_polymorphic_function.cpp).
 
 ---
 
-# Pointer or reference · which should I use?
+# Pointer or reference: which should I use?
 
 ```cpp
 Dog dog;
@@ -293,10 +307,11 @@ if (pointer != nullptr) pointer->speak();
 ```cpp
 class Animal {
 public:
-    virtual ~Animal() = default; // Explained before factory ownership.
+    virtual ~Animal() = default;  // Explained before factory ownership.
     void label() const { std::cout << "Animal label\n"; }
     virtual void speak() const { std::cout << "Animal sound\n"; }
 };
+
 class Dog : public Animal {
 public:
     void label() const { std::cout << "Dog label\n"; }
@@ -315,15 +330,16 @@ Virtual `speak()` can select the derived object's implementation.
 
 ---
 
-# Live demo 2 · predict four calls
+# Live demo 2: predict four calls
 
 ```cpp
 Dog dog;
 const Animal& animal = dog;
-dog.label();           // Dog label
-animal.label();        // Animal label: non-virtual
-animal.speak();        // Woof: virtual
-dog.Animal::speak();   // Animal sound: qualified call
+
+dog.label();          // Dog label
+animal.label();       // Animal label: non-virtual
+animal.speak();       // Woof: virtual
+dog.Animal::speak();  // Animal sound: qualified call
 ```
 
 ```bash
@@ -343,8 +359,9 @@ Then remove `const` from **Dog::speak only**, keep `override`, and compile again
 
 ```cpp
 struct Base { void f(int) {} };
+
 struct Derived : Base {
-    void f() {}      // Hides Base::f during lookup in Derived.
+    void f() {}  // Hides Base::f during lookup in Derived.
 };
 // Derived d; d.f(1); // Error: Base::f is hidden in this scope.
 // d.Base::f(1);      // OK; or add using Base::f inside Derived.
@@ -363,7 +380,7 @@ The original Dog is unchanged. The new Animal copy has Animal behavior.
 
 ---
 
-# Live demo 3 · reference versus value
+# Live demo 3: reference versus value
 
 ```cpp
 void by_reference(const Animal& animal) { animal.speak(); }
@@ -380,14 +397,14 @@ Which function creates a new object?
 
 ---
 
-# Keep the objects · store pointers in an array
+# Keep the objects: store pointers in an array
 
 ```cpp
 Animal animal;
 Dog dog;
 Animal* animals[2] = {&animal, &dog};
 for (int i = 0; i < 2; ++i)
-    animals[i]->speak(); // Animal sound, then Woof.
+    animals[i]->speak();  // Animal sound, then Woof.
 ```
 
 A regular array of pointers preserves the existing objects.
@@ -398,7 +415,7 @@ In any program, restricting base copying can also prevent accidental slicing.
 
 ---
 
-# Abstract and concrete classes · definitions
+# Abstract and concrete classes: definitions
 
 ```cpp
 class Shape {
@@ -436,13 +453,13 @@ A subclass may implement only part of the interface and remain abstract.
 
 ---
 
-# Partial implementation · one hierarchy
+# Partial implementation: one hierarchy
 
 ![w:1000 Shape and Polygon are abstract; Square and Triangle implement the remaining operation](images/shape-interface.svg)
 
 ---
 
-# A concrete shape · constructor and override
+# A concrete shape: constructor and override
 
 ```cpp
 class Square : public Polygon {
@@ -450,6 +467,7 @@ public:
     Square(double s) : side(s) {}
     double area() const override { return side * side; }
     double get_side() const { return side; }
+
 private:
     double side;
 };
@@ -461,7 +479,7 @@ The factory demo supplies fixed positive dimensions.
 
 ---
 
-# Virtual destructors · safe deletion is essential
+# Virtual destructors: safe deletion is essential
 
 ```cpp
 Shape* shape = new Square{3.0};
@@ -486,6 +504,9 @@ Shape* make_shape(int choice) {
     if (choice == 2) return new Triangle{4.0, 2.0};
     return nullptr;
 }
+```
+
+```cpp
 Shape* shape = make_shape(choice);
 if (shape != nullptr) {
     std::cout << shape->area() << '\n';
@@ -499,7 +520,7 @@ The factory selects and constructs a type; the client uses `Shape`.
 
 ---
 
-# dynamic_cast · a checked downcast
+# `dynamic_cast`: a checked downcast
 
 ```cpp
 Square* square = dynamic_cast<Square*>(shape);
@@ -516,7 +537,7 @@ Use this for operations specific to a derived type. For shared behavior, prefer 
 
 ---
 
-# Live demo 4 · choose, call, inspect, delete
+# Live demo 4: choose, call, inspect, delete
 
 ```bash
 c++ -std=c++17 -Wall -Wextra 07_shapes.cpp -o /tmp/shapes
@@ -543,7 +564,7 @@ But consider a base `Rectangle` contract that promises **independent** valid upd
 
 ```cpp
 r.set_width(4);
-r.set_height(3); // Contract: both calls succeed, width=4 and height=3.
+r.set_height(3);  // Contract: both calls succeed, width=4 and height=3.
 ```
 
 A Square cannot keep equal sides and satisfy that particular contract.
@@ -552,7 +573,7 @@ Our shapes share a smaller contract: `area()` and `draw()`.
 
 ---
 
-# Two parts · exit questions
+# Review questions
 
 **Inheritance**
 1. How does aggregation differ from composition?
@@ -564,5 +585,5 @@ Our shapes share a smaller contract: `area()` and `draw()`.
 5. Why does a polymorphic owning base need a virtual destructor?
 6. What happens when a pointer `dynamic_cast` fails?
 
-**Take away:** model relationships, preserve objects through pointers/references,
+**Key points:** model relationships, preserve objects through pointers/references,
 and make ownership and destruction explicit.
