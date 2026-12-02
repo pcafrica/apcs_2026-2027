@@ -28,7 +28,7 @@ def median_seconds(operation, repetitions=3):
 
 # Reproducible values; both loop implementations receive the same nested lists.
 rng = np.random.default_rng(42)
-n = 150
+n = 300
 array1 = rng.random((n, n))
 array2 = rng.random((n, n))
 mat1 = array1.tolist()
@@ -41,10 +41,13 @@ if not np.allclose(result_cpp, expected) or not np.allclose(result_python, expec
     raise RuntimeError("Matrix product validation failed")
 
 cpp_seconds = median_seconds(lambda: matrix_ops.matrix_multiply(mat1, mat2))
-python_seconds = median_seconds(lambda: matrix_multiply_python(mat1, mat2))
-numpy_seconds = median_seconds(lambda: array1 @ array2)
-
 print(f"C++ call, including list/vector conversions: {cpp_seconds:.6f} seconds")
+
+python_seconds = median_seconds(lambda: matrix_multiply_python(mat1, mat2))
 print(f"Python loops over nested lists: {python_seconds:.6f} seconds")
-print(f"NumPy @ on arrays with the same values: {numpy_seconds:.6f} seconds")
 print(f"Python-loop time / C++ call time: {python_seconds / cpp_seconds:.2f}")
+
+numpy_seconds = median_seconds(lambda: array1 @ array2)
+print(f"\nNumPy @ on arrays with the same values: {numpy_seconds:.6f} seconds")
+print(f"Python-loop time / NumPy call time: {python_seconds / numpy_seconds:.2f}")
+print(f"C++-loop time / NumPy call time: {cpp_seconds / numpy_seconds:.2f}")
