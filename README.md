@@ -179,12 +179,12 @@ Unless otherwise specified, all content here is licensed under a
 [lecture-10-md]: lectures/10/10-py_classes_modules.md
 [lecture-10-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/10/10-py_classes_modules.html
 [lecture-10-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/10/10-py_classes_modules.pdf
-[lecture-10-rec]: ...
+[lecture-10-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261201_141708-Meeting%20Recording.mp4&share=cQoIOnz-L4SRQJ91fWak34vUEgUDU-S_JQBdCvXqbmn5EkK-jw&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 [lecture-11-md]: lectures/11/11-py_c++.md
 [lecture-11-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_c++.html
 [lecture-11-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_c++.pdf
-[lecture-11-rec]: ...
+[lecture-11-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261202_111641-Meeting%20Recording.mp4&share=cQr5oSJED1hWQZ0mkkDlQuT9EgUDjGZp54wATQsMlBM103y5Gw&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 [exercise-08-md]: exercises/08/08-py_c++.md
 [exercise-08-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/08/08-py_c++.html
