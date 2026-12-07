@@ -21,14 +21,14 @@ _class: titlepage
 
 # Outline
 
-1. Optimization: compiler options and memory access
-2. Debugging: inspect program state and resource ownership
-3. Profiling: locate expensive parts of the computation
-4. Testing: check numerical results and detect regressions
+1. Optimization: compiler options, memory access and Python timing
+2. Debugging: memory errors, sanitizers, GDB and Python debugging
+3. Profiling: locate expensive computation in C++ and Python
+4. Testing: numerical checks with GoogleTest and pytest
 
 Apply the workflow in [Exercise session 11](../../exercises/11/11-c++_optimization_debugging_testing.md).
 
-**Appendix:** detailed optimization examples, additional tools, TDD, CI and coverage commands.
+**Appendix:** detailed optimization examples, additional tools, Python memory diagnostics, TDD, CI and coverage commands.
 
 ---
 
@@ -92,21 +92,19 @@ More optimization does not always mean faster execution. [GCC options](https://g
 
 # Processor and memory performance
 
-![height:420px](images/cpu_memory_performance_gap.png)
+![width:1120px Qualitative historical CPU and DRAM access-speed trends over time](images/processor_memory_gap.svg)
 
-A schematic illustration of the processor–memory performance gap. The percentages are illustrative historical trends, not measurements of current hardware.
+Historical **memory-wall** trend: CPU performance versus DRAM **1 / access latency**. Curves are qualitative; memory bandwidth is a different quantity.
 
-[Source: original illustration](https://medium.com/@abruyns/memory-holds-the-keys-to-ai-adoption-5acd5e06508b)
+###### Source: [Wulf and McKee, Hitting the Memory Wall](https://www.cs.ucf.edu/~lboloni/Teaching/EEL5708_2006/slides/wulf94.pdf).
 
 ---
 
 # Memory hierarchy
 
-![width:850px](images/memory_layout.png)
+![width:1100px A typical hierarchy from registers through cache levels to RAM](images/memory_hierarchy.svg)
 
-Registers and caches hold smaller amounts of data close to the CPU. Main memory offers more storage, with greater access cost.
-
-Access patterns influence how effectively a numerical kernel uses this hierarchy.
+Toward RAM, capacity and access latency typically increase. Cache levels and sharing depend on the processor. Locality helps reuse copies of data near the CPU.
 
 ---
 
@@ -128,37 +126,30 @@ for (std::size_t i = 0; i < n_rows; ++i)
 
 The second traversal follows contiguous entries. Measure the difference for your matrix sizes; reordering floating-point additions can also change rounding.
 
-Exercise 08 uses **column-major** storage, so contiguous traversal follows the other index.
+Exercise 11 uses **column-major** storage, so contiguous traversal follows the other index.
 
 ---
 
 # Loop interchange for row-major storage
 
-A **stride** is the element spacing between accesses; the lower image uses pseudocode.
+A **stride** is the element spacing between accesses within the inner loop.
 
-![width:720px](images/access_patterns.png)
+![width:1120px Column and row traversals of a row-major matrix, with offsets and strides](images/row_major_access.svg)
 
-![width:720px](images/loop_interchange.png)
-
+The 4 × 8 grid labels **row-major offsets**, not visit numbers. The loops change which index varies fastest; contiguous access can improve locality. Measure the effect on your data.
 
 ---
 
 # Data structure alignment and padding
 
 ```cpp
-class MyClass {
-  char a;
-  short int b;
-  int c;
-  char d;
-};
+class Class1 { short s; int i; char c; };
+class Class2 { int i; short s; char c; };
 ```
 
-2-byte `short`; 4-byte `int` aligned to 4 bytes. Packed left, padded right.
+![width:1120px Class layouts drawn as consecutive four-byte rows with absolute byte offsets](images/structure_padding.svg)
 
-![height:180px](images/padding_pre.jpg) ![height:180px](images/padding_post.png)
-
-`sizeof` includes padding; `alignof` gives the required alignment. [Compare two member orders](examples/optimization/data_alignment.cpp) without allocating large vectors.
+Each row shows **4 consecutive bytes**; memory is linear. Grey cells are padding. Assumed ABI: 2-byte `short`, 4-byte `int`, alignment 4. [Check `sizeof` and `alignof`](examples/optimization/data_alignment.cpp).
 
 ---
 
@@ -194,6 +185,109 @@ _class: titlepage
 Compiler warnings and tools such as `cppcheck` or `clang-tidy` can identify suspicious code. GDB and LLDB inspect execution state.
 
 Use these techniques together: a warning can suggest a hypothesis, and a debugger can show how the relevant state changes.
+
+---
+
+# Undefined behavior, a crash, and a leak
+
+- **Undefined behavior (UB):** C++ imposes no requirements on the result of that execution. A crash is only one possible symptom.
+- A **segmentation fault** is an operating-system signal for certain invalid memory accesses. UB need not produce one.
+- A **memory leak** retains an allocation that the program can no longer release. A program can leak and still exit normally.
+
+```cpp
+double read_sample(const double* sample) {
+  return *sample;
+}
+```
+
+Passing `nullptr` causes UB. [Run the example](examples/debug/null_dereference.cpp): on Linux it commonly produces `SIGSEGV`; supplying `fixed` selects a live object.
+
+---
+
+# Bounds and object lifetime
+
+```cpp
+double sample_at(std::size_t index) {
+  double* values = new double[3]{1.0, 2.0, 3.0};
+  const double result = values[index];
+  delete[] values;
+  return result;
+}
+```
+
+Only indices **0–2** are valid. [out_of_bounds.cpp](examples/debug/out_of_bounds.cpp) requests index 3; `fixed` selects index 2.
+
+```cpp
+double released_sample() {
+  double* sample = new double(2.5);
+  delete sample;
+  return *sample;
+}
+```
+
+The last read is **use-after-free**. [use_after_free.cpp](examples/debug/use_after_free.cpp) also supplies the correction: read while the object is alive, then release it.
+
+---
+
+# Losing ownership can leak memory
+
+```cpp
+void process_chunk(bool fixed) {
+  double* scratch = new double[1024]{};
+  scratch[0] = 2.5;
+  std::cout << "Scratch buffer " << scratch << ": " << scratch[0] << '\n';
+  if (fixed) {
+    delete[] scratch;
+  }
+}
+```
+
+When `fixed` is false, returning loses the owning pointer. Repeated calls leave more allocations unreleased, even if the computed value looks correct.
+
+[memory_leak.cpp](examples/debug/memory_leak.cpp) calls this function three times. Its `fixed` path releases each buffer; in normal application code, a local `std::vector<double>` can own the scratch storage automatically.
+
+---
+
+# AddressSanitizer and UBSan
+
+A **sanitizer** adds runtime checks when compiling. From `examples/debug`:
+
+```bash
+c++ -std=c++17 -Wall -Wextra -Wpedantic -g -O1 \
+    -fsanitize=address,undefined -fno-omit-frame-pointer \
+    out_of_bounds.cpp -o out_of_bounds
+./out_of_bounds
+```
+
+- **AddressSanitizer (ASan):** detects errors such as heap-buffer overflows and use-after-free.
+- **UBSan:** detects selected kinds of UB, such as signed integer overflow and invalid null-pointer use.
+- These options must also be present when linking; the single command above does both.
+
+Memcheck also diagnoses uninitialized values. Checkers cover only supported errors.
+
+###### Sources: [ASan](https://clang.llvm.org/docs/AddressSanitizer.html), [UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html).
+
+---
+
+# Read a sanitizer report, then verify the fix
+
+Build the supplied targets with instrumentation:
+
+```bash
+cmake -S . -B build-asan -DCMAKE_CXX_COMPILER=c++ \
+    -DENABLE_SANITIZERS=ON
+cmake --build build-asan
+./build-asan/out_of_bounds
+./build-asan/out_of_bounds fixed
+```
+
+Read the **error kind**, **access location**, and **allocation stack**. A use-after-free report also identifies the earlier deallocation.
+
+- Run `use_after_free` and `null_dereference` similarly, with and without `fixed`.
+- For leaks: `ASAN_OPTIONS=detect_leaks=1 ./build-asan/memory_leak`.
+- Overflow demo: `./build-asan/undefined_behaviour overflow`.
+
+Run leak checks outside GDB, and run Valgrind separately. Time uninstrumented builds.
 
 ---
 
@@ -247,7 +341,7 @@ The supplied program sets an owning `Name*` to `nullptr`, then uses it in `get_n
 - Use `frame N` to select a frame from your backtrace and inspect `this` and its members.
 - Set a breakpoint in `Student::Student`, restart, and follow how `name` changes.
 
-Frame numbers and addresses depend on the build. The tutorial explains the same process; Exercise 08 applies it to a linked list.
+Frame numbers and addresses depend on the build. The tutorial explains the same process; Exercise 11 applies it to a linked list.
 
 ---
 
@@ -279,6 +373,32 @@ Re-run the debugger and Memcheck after each fix. Heap-usage profiling with Massi
 Print statements, assertions and debugger breakpoints answer different questions. Version control helps inspect and undo experiments; `git bisect` can locate a change associated with a regression.
 
 Check development and optimized builds. Undefined behavior can produce different symptoms under different compiler settings.
+
+---
+
+# Debug a wrong numerical result in Python
+
+From [examples/python](examples/python/statistics_demo.py), run `python3 -m pdb statistics_demo.py`:
+
+```python
+def mean_buggy(values):
+    return sum(values) / (len(values) - 1)
+```
+
+```text
+(Pdb) break mean_buggy
+(Pdb) continue
+(Pdb) next
+(Pdb) p values
+(Pdb) p len(values)
+(Pdb) where
+```
+
+For `[1.0, 3.0]`, the expected mean is **2**, but this function gives **4**. Inspect the denominator; the file also supplies the correct `mean`.
+
+Inspect values with `p` and the stack with `where`. Exceptions provide tracebacks.
+
+###### Source: [Python debugger](https://docs.python.org/3.14/library/pdb.html).
 
 ---
 
@@ -336,6 +456,31 @@ The appendix introduces `gprof`, additional tools and their limitations.
 
 ---
 
+# Profile and time Python code
+
+From `examples/python`, profile the supplied workload:
+
+```bash
+python3 -m cProfile -s cumulative statistics_demo.py
+```
+
+Read `tottime` (function only) and `cumtime` (including called functions).
+
+Compare the explicit loop and built-in `sum` using the same samples:
+
+```bash
+python3 -m timeit -s 'from statistics_demo import SAMPLES, mean_loop' \
+    'mean_loop(SAMPLES)'
+python3 -m timeit -s 'from statistics_demo import SAMPLES, mean' \
+    'mean(SAMPLES)'
+```
+
+`timeit` repeats measurements with setup excluded here. Check results before comparing these timings; profiling adds overhead, and speedups depend on the workload.
+
+###### Sources: [cProfile](https://docs.python.org/3.14/library/profile.html), [timeit](https://docs.python.org/3.14/library/timeit.html).
+
+---
+
 <!--
 _class: titlepage
 -->
@@ -353,7 +498,7 @@ For a heat-transfer simulation, an analytical temperature solution can help veri
 
 Both activities can occur throughout development. Unit tests are one tool within verification.
 
-[Source: NASA verification and validation glossary](https://www.grc.nasa.gov/www/wind/valid/tutorial/glossary.html).
+###### Source: [NASA verification and validation glossary](https://www.grc.nasa.gov/www/wind/valid/tutorial/glossary.html).
 
 ---
 
@@ -372,7 +517,7 @@ Tests detect errors covered by their checks and document expected behavior. A pa
 
 # Unit tests with GoogleTest
 
-Using the `Statistics` class from Exercise 08:
+Using the `Statistics` class from Exercise 11:
 
 ```cpp
 #include "statistics.hpp"
@@ -412,18 +557,30 @@ Choose tolerances from the numerical requirements. Exact checks are appropriate 
 
 ---
 
-# Test-driven development
+# Test the Python implementation
 
-TDD develops behavior through a short cycle:
+From `examples/python` ([test file](examples/python/test_statistics_demo.py)), with your environment active:
 
-1. Write a test describing the required behavior.
-2. Start from a declared function with a minimal stub and observe the failed check.
-3. Implement the behavior and run the test again.
-4. Refactor while keeping the test passing.
+```bash
+python3 -m pip install pytest
+python3 -m pytest -q
+```
 
-Thinking about how the function will be called can help design its interface. Test coverage still depends on the cases selected.
+```python
+import pytest
+from statistics_demo import mean
 
-The appendix shows a complete small dot-product implementation and a refactoring. A change of implementation still needs measurement before claiming a performance gain.
+def test_mean():
+    assert mean([0.1, 0.2]) == pytest.approx(0.15, rel=1e-10, abs=1e-12)
+
+def test_empty_input():
+    with pytest.raises(ValueError):
+        mean([])
+```
+
+`approx` checks tolerances; `raises` checks exceptions. Choose tolerances for the task.
+
+###### Source: [pytest assertions](https://docs.pytest.org/en/stable/how-to/assert.html).
 
 ---
 
@@ -448,7 +605,7 @@ The optional matrix exercise and appendix show how to generate `gcov` and HTML r
 3. Measure or profile the relevant workload.
 4. Change the code, then re-check correctness and performance.
 
-In **Exercise 08**, work first on debugging the list, then on tests for numerical statistics.
+In **Exercise 11**, work first on debugging the list, then on tests for numerical statistics.
 
 The matrix optimization exercise is an optional extension. It compares two correct implementations and includes profiling and coverage instructions.
 
@@ -474,91 +631,94 @@ cmake --build build
 Executables are placed in `build/`:
 
 - `data_alignment`: reports size, alignment and estimated element storage for two member orders.
-- `loop_unrolling`: compares sequential and order-preserving unrolled products; also demonstrates regrouped multiplication.
+- `loop_unrolling`: compares sequential and regrouped products, reports timing and speedup, and includes a short cancellation example.
 - `static`: compares rebuilding a lookup dataset with reusing an initialized static dataset.
 
 The programs use their results and report measurements for the current build. Timings depend on workload, compiler options and hardware.
 
 ---
 
-# Loop unrolling
+# Loop unrolling and regrouping (1/3)
 
-Unrolling repeats the loop body to reduce loop-control work. For separate arrays `a`, `b` and `c`:
-
-```cpp
-for (int i = 0; i < n; ++i)
-  for (int k = 0; k < 3; ++k)
-    a[k] += b[k] * c[i];
-```
-
-The inner loop can be written explicitly:
-
-```cpp
-for (int i = 0; i < n; ++i) {
-  a[0] += b[0] * c[i];
-  a[1] += b[1] * c[i];
-  a[2] += b[2] * c[i];
-}
-```
-
-A compiler may unroll automatically. Larger code can also increase instruction-cache pressure: compare measurements.
-
----
-
-# Multiply vector entries (1/2)
-
-Using `<vector>`, start from a sequential product:
+Start from a sequential product:
 
 ```cpp
 double multiply(const std::vector<double>& data) {
   double result = 1.0;
-  for (const auto value : data) result *= value;
+  for (const double value : data)
+    result *= value;
   return result;
 }
 ```
 
-The empty product is `1.0`. Each iteration depends on the preceding result.
+Each multiplication uses the previous `result`: the accumulator forms a **serial dependency chain**. The empty product is **1**.
 
-The next slide unrolls four iterations while retaining their multiplication order. The complete program is [loop_unrolling.cpp](examples/optimization/loop_unrolling.cpp).
+The next implementation processes four elements per iteration and changes the grouping of the multiplications. [Complete benchmark](examples/optimization/loop_unrolling.cpp).
 
 ---
 
-# Multiply vector entries (2/2)
-
-Using `<vector>` and `<cstddef>`:
+# Loop unrolling and regrouping (2/3)
 
 ```cpp
 double multiply_with_unrolling(const std::vector<double>& data) {
   double result = 1.0;
   std::size_t i = 0;
   for (; data.size() - i >= 4; i += 4) {
-    result *= data[i];
-    result *= data[i + 1];
-    result *= data[i + 2];
-    result *= data[i + 3];
+    const double a0 = data[i],     a1 = data[i + 1];
+    const double a2 = data[i + 2], a3 = data[i + 3];
+    result *= a0 * a1 * a2 * a3;
   }
   for (; i < data.size(); ++i) result *= data[i];
   return result;
 }
 ```
 
-The final loop handles fewer than four remaining elements. Measure both versions with the same data and compiler flags; no fixed speedup follows from this transformation.
+The intermediate products are independent of `result`. Update it **once per four elements**, while retaining the same total number of multiplications. This shortens its dependency chain and can expose overlapping work.
+
+The final loop handles the remainder. Floating-point grouping changes, so verify results with a tolerance.
 
 ---
 
-# Grouping products changes numerical behavior
+# Loop unrolling and regrouping (3/3)
 
-The file also supplies `multiply_grouped`, whose unrolled body uses:
+From `examples/optimization`, compile both functions with the same options:
 
-```cpp
-result *= data[i] * data[i + 1] * data[i + 2] * data[i + 3];
+```bash
+c++ -std=c++17 -O3 -Wall -Wextra -Wpedantic \
+    loop_unrolling.cpp -o loop_unrolling
+./loop_unrolling
 ```
 
-The four-value product is evaluated before multiplying the running result. This changes floating-point grouping.
+The benchmark uses **1,000,003 values near 1**, including a three-element remainder:
 
-With the program's finite, order-sensitive input, the sequential version produces approximately `1`, while the grouped version overflows to infinity on the tested IEEE-style platform.
+- Warm up both versions, then perform **nine repetitions** with alternating order.
+- Give both versions the same input; keep setup and numerical checks outside the timer.
+- Report median times and **speedup = sequential time / unrolled time**.
+- Check the products with relative tolerance **$10^{-10}$** for these data.
 
-Equal operation counts do not imply equal numerical results or equal execution time. The local optimized assembly uses scalar multiplies; SIMD execution cannot be inferred just from unrolling.
+Compare the printed times and speedup. Hardware and compiler optimizations affect the measured gain; use the same build and workload for both versions.
+
+---
+
+# Regrouping and cancellation
+
+Reordering floating-point additions can expose cancellation:
+
+```cpp
+double a = 1e16;
+double b = 1.0;
+double c = -1e16;
+
+std::cout << (a + b) + c << '\n';
+std::cout << (a + c) + b << '\n';
+```
+
+The exact mathematical result is **1** in both cases. On the tested IEEE-style platform:
+
+- `(a + b) + c` gives **0**: `b` is lost when added to `a`, before cancellation with `c`.
+- `(a + c) + b` gives **1**.
+
+The benchmark prints this example separately from the product timings. Regrouping can change rounding: check the numerical result after optimizing.
 
 ---
 
@@ -682,6 +842,30 @@ This answers a different question from Memcheck's search for invalid accesses an
 
 ---
 
+# Python memory growth and native faults
+
+Live references can retain data even with automatic memory management:
+
+```python
+import tracemalloc
+
+tracemalloc.start()
+before = tracemalloc.take_snapshot()
+kept_batches = [list(range(10_000)) for _ in range(3)]
+after = tracemalloc.take_snapshot()
+for change in after.compare_to(before, "lineno")[:3]:
+    print(change)
+```
+
+`kept_batches` still owns the lists. `tracemalloc` reports traced allocations, rather than all process memory or every native-library allocation.
+
+Enable fault tracebacks: `python3 -X faulthandler statistics_demo.py`.
+Investigate faults in native extensions with GDB or ASan; `pdb` follows Python execution.
+
+###### Sources: [tracemalloc](https://docs.python.org/3.14/library/tracemalloc.html), [faulthandler](https://docs.python.org/3.14/library/faulthandler.html).
+
+---
+
 # GNU gprof
 
 `gprof` combines time sampling with instrumented call information. From `examples/optimization`, compile and link the supplied product benchmark with `-pg`:
@@ -722,6 +906,21 @@ The historical `--line` option targets older GCC profiling formats. Use `gcov` f
 - [LIKWID](https://github.com/RRZE-HPC/likwid): command-line tools for performance measurements on supported architectures.
 
 Choose by the question, workload and available measurements. Callgrind's simulated events and a native profiler's sampled time are different quantities.
+
+---
+
+# Test-driven development
+
+TDD develops behavior through a short cycle:
+
+1. Write a test describing the required behavior.
+2. Start from a declared function with a minimal stub and observe the failed check.
+3. Implement the behavior and run the test again.
+4. Refactor while keeping the test passing.
+
+Thinking about how the function will be called can help design its interface. Test coverage still depends on the cases selected.
+
+The appendix shows a complete small dot-product implementation and a refactoring. A change of implementation still needs measurement before claiming a performance gain.
 
 ---
 
@@ -797,7 +996,7 @@ The CMake project passes `--coverage` during compilation and linking, with `-O0 
 - Execution produces `.gcda` files containing counters.
 - `gcov` reads them and writes annotated `.gcov` files.
 
-[Source: GCC coverage data files](https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html).
+###### Source: [GCC coverage data files](https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html).
 
 ---
 

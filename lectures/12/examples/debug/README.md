@@ -442,3 +442,63 @@ line 37 and `Name::get_name()` on line 15.
 Since we now narrowed down the problem to accessing the student's name,
 we have much better chances of finding the actual bug on line 26,
 where we accidentally set pointer to `Name` class to `nullptr` value.
+
+
+## Minimal memory errors and sanitizers
+
+The four small demonstrations each isolate one problem. From this directory:
+
+```bash
+cmake -S . -B build-asan -DCMAKE_CXX_COMPILER=c++ -DENABLE_SANITIZERS=ON
+cmake --build build-asan
+./build-asan/out_of_bounds
+./build-asan/out_of_bounds fixed
+```
+
+The first run reads index 3 from an array with valid indices 0–2. The second
+selects index 2 and prints `3`. Read the sanitizer's error category, failing
+source location and allocation stack. Diagnostic wording and addresses vary.
+
+| Target | Default run | Run with `fixed` |
+|---|---|---|
+| `out_of_bounds` | Reads past the array | Reads a valid element |
+| `use_after_free` | Reads after deletion | Reads before deletion |
+| `null_dereference` | Dereferences null | Reads a live object |
+| `memory_leak` | Loses three scratch allocations | Deletes each allocation |
+
+For leaks, run `ASAN_OPTIONS=detect_leaks=1 ./build-asan/memory_leak`, then
+repeat with `fixed`. Leak detection depends on platform support and requires
+a normally terminating demonstration. Run leak checks outside GDB: LeakSanitizer
+cannot operate under ptrace. A leak does not itself require a crash.
+A local `std::vector<double>` would provide automatic ownership for this scratch
+buffer in ordinary code.
+
+For signed overflow:
+
+```bash
+UBSAN_OPTIONS=halt_on_error=1 ./build-asan/undefined_behaviour overflow
+./build-asan/undefined_behaviour
+```
+
+The first command performs integer addition before conversion and triggers
+UBSan. The second converts before addition and uses floating-point arithmetic.
+Undefined behavior does not imply a particular output or a guaranteed crash.
+
+Sanitizer flags are passed at compilation and linking. ASan checks supported
+memory-access errors; UBSan checks selected undefined operations. They do not
+replace numerical tests. For Memcheck, create a separate ordinary build:
+
+```bash
+cmake -S . -B build -DCMAKE_CXX_COMPILER=c++
+cmake --build build
+valgrind --leak-check=full ./build/memory_leak
+valgrind --leak-check=full ./build/memory_leak fixed
+```
+
+Run Valgrind on the ordinary executable, separately from ASan. Keep performance
+measurements in an optimized, uninstrumented build. See the [ASan manual](https://clang.llvm.org/docs/AddressSanitizer.html)
+and [UBSan manual](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html).
+
+The [Python demonstration](../python/statistics_demo.py) accompanies the lecture's
+`pdb`, `cProfile` and `timeit` commands. Its [tests](../python/test_statistics_demo.py)
+check the correct means and the empty-input exception using pytest.

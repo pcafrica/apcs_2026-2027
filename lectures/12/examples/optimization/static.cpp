@@ -41,7 +41,6 @@ int main() {
   double ordinary_ms = 0.0, static_ms = 0.0;
   long long ordinary_total = 0, static_total = 0;
   for (int repeat = 0; repeat < repetitions; ++repeat) {
-    indices.front() = index(engine); // Input preparation is outside the timing.
     auto start = clock::now();
     for (const auto i : indices)
       ordinary_total += lookup(i);

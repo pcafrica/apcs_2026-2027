@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Qualitative processor and DRAM speed trends</title>
+<desc id="desc">A schematic historical memory-wall illustration: relative processor performance rises faster than DRAM access speed, the inverse of access latency. No measured values or annual rates are plotted.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#526174"/></marker></defs>
+<rect width="1200" height="420" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#172033">
+<text x="28" y="30" font-size="25">Relative improvement</text>
+<path d="M120,365 L120,55 M120,365 L1140,365" stroke="#526174" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M140,340 C380,330 650,245 910,65" stroke="#4949e7" stroke-width="6" fill="none"/>
+<path d="M140,340 C380,332 650,312 910,280" stroke="#208454" stroke-width="6" fill="none"/>
+<text x="945" y="82" font-size="28" font-weight="bold" fill="#4949e7">CPU</text>
+<text x="945" y="280" font-size="25" font-weight="bold" fill="#208454">DRAM access</text>
+<text x="945" y="314" font-size="24" fill="#208454">(1 / latency)</text>
+<text x="650" y="406" text-anchor="middle" font-size="26">Time (years)</text>
+</g></svg>
