@@ -40,16 +40,16 @@ _class: titlepage
 
 # Exercise 1: lists, dictionaries, tuples
 
-7. Given this nested list, use indexing to grab the word `"AdvProg"`:
+7. Given this nested list, use indexing to grab the word `"APCS"`:
    ```python
-   l = [10, [3, 4], [5, [100, 200, ["AdvProg"]], 23, 11], 1, 7]
+   l = [10, [3, 4], [5, [100, 200, ["APCS"]], 23, 11], 1, 7]
    ```
-8. Given this nested dictionary grab the word `"AdvProg"`:
+8. Given this nested dictionary grab the word `"APCS"`:
    ```python
    d = {
        "outer": [1, 2, 3, {
            "inner": ["this", "is", "inception", {
-               "inner_inner": [1, 2, 3, "AdvProg"]
+               "inner_inner": [1, 2, 3, "APCS"]
            }]
        }]
    }

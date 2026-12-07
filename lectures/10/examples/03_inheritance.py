@@ -1,8 +1,8 @@
 """Inheritance, overriding, polymorphism and method resolution order."""
 
 
-class AdvProgMember:
-    role = "AdvProg member"
+class APCSMember:
+    role = "APCS member"
 
     def __init__(self, first, last):
         self.first = first
@@ -15,16 +15,16 @@ class AdvProgMember:
         return f"{self.full_name()} ({self.role})"
 
 
-class AdvProgStudent(AdvProgMember):
-    role = "AdvProg student"
+class APCSStudent(APCSMember):
+    role = "APCS student"
 
     def __init__(self, first, last, grade):
         super().__init__(first, last)  # Initialize the base-class attributes.
         self.grade = grade
 
 
-class AdvProgInstructor(AdvProgMember):
-    role = "AdvProg instructor"
+class APCSInstructor(APCSMember):
+    role = "APCS instructor"
 
     def __init__(self, first, last, students=None):
         super().__init__(first, last)
@@ -57,16 +57,16 @@ class D(B, C):
 
 
 if __name__ == "__main__":
-    s1 = AdvProgStudent("Craig", "Smith", 28)
-    s2 = AdvProgStudent("Megan", "Scott", 30)
-    t = AdvProgInstructor("Grace", "Hopper")
+    s1 = APCSStudent("Craig", "Smith", 28)
+    s2 = APCSStudent("Megan", "Scott", 30)
+    t = APCSInstructor("Grace", "Hopper")
     t.add_student(s1)
     t.add_student(s2)
 
     for member in [s1, s2, t]:  # Dispatch to each object's describe method.
         print(member.describe())
 
-    print(isinstance(s1, AdvProgMember), issubclass(AdvProgInstructor, AdvProgStudent))
+    print(isinstance(s1, APCSMember), issubclass(APCSInstructor, APCSStudent))
 
     print(D().method())  # B: found before C in D.__mro__.
     print([k.__name__ for k in D.__mro__])  # ['D', 'B', 'C', 'A', 'object']

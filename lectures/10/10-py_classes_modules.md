@@ -58,7 +58,7 @@ print(type(dict))  # <class 'type'>
 Start by storing a course member in a dictionary:
 
 ```python
-advprog1 = {
+apcs1 = {
     'first': 'Ada',
     'last': 'Lovelace',
     'email': 'ada.lovelace@sissa.it',
@@ -70,7 +70,7 @@ To extract a member's full name, we define a function:
 def full_name(first, last):
     return f"{first} {last}"
 
-full_name(advprog1['first'], advprog1['last'])
+full_name(apcs1['first'], apcs1['last'])
 ```
 
 The data and `full_name` are separate. A class can group them behind an interface, instead of repeating dictionary keys such as `'first'`.
@@ -82,14 +82,14 @@ The data and `full_name` are separate. A class can group them behind an interfac
 A class defines a type for course members:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     pass
 ```
 
 Add `__init__` to initialize each instance:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     def __init__(self, first, last):
         self.first = first
         self.last = last
@@ -112,7 +112,7 @@ MyClass.method(myobject, arg1, arg2)  # Equivalent for this instance method.
 - **C++:** `self` ≈ `this`, but explicit. Use `self.first` to access an instance attribute.
 
 Forget it and the call fails:
-> TypeError: AdvProgMember.full_name() takes 0 positional arguments but 1 was given
+> TypeError: APCSMember.full_name() takes 0 positional arguments but 1 was given
 
 ---
 
@@ -120,14 +120,14 @@ Forget it and the call fails:
 
 - **When:** runs automatically right after a new object is created.
 - **What for:** *initialization*, i.e. giving the object its starting attributes.
-- **Normal use:** calling the class, `AdvProgMember(...)`, invokes it automatically.
+- **Normal use:** calling the class, `APCSMember(...)`, invokes it automatically.
 - **Name:** double underscores on both sides, like every special ("dunder") method.
 
 ```python
-advprog1 = AdvProgMember('Ada', 'Lovelace')
-print(advprog1.first)
-print(advprog1.last)
-print(advprog1.email)
+apcs1 = APCSMember('Ada', 'Lovelace')
+print(apcs1.first)
+print(apcs1.last)
+print(apcs1.email)
 ```
 
 ---
@@ -137,7 +137,7 @@ print(advprog1.email)
 Define `full_name` as an instance method:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     def __init__(self, first, last):
         self.first = first
         self.last = last
@@ -146,8 +146,8 @@ class AdvProgMember:
     def full_name(self):  # Notice 'self' as an input argument.
         return f"{self.first} {self.last}"
 
-advprog1 = AdvProgMember('Ada', 'Lovelace')
-print(advprog1.full_name())
+apcs1 = APCSMember('Ada', 'Lovelace')
+print(apcs1.full_name())
 ```
 
 ---
@@ -157,8 +157,8 @@ print(advprog1.full_name())
 Instance attributes belong to each object. Class attributes, such as `campus`, are defined in the class body and shared through the class.
 
 ```python
-class AdvProgMember:
-    role = "Advanced Programming member"
+class APCSMember:
+    role = "APCS member"
     campus = "SISSA"  # Shared by all instances!
 
     def __init__(self, first, last):
@@ -166,12 +166,12 @@ class AdvProgMember:
         self.last = last
         self.email = first.lower() + "." + last.lower() + "@sissa.it"
 
-AdvProgMember.campus = "UniTS"  # Update the class attribute.
-advprog1 = AdvProgMember('Ada', 'Lovelace')
-print(advprog1.campus, AdvProgMember.campus)  # UniTS UniTS
+APCSMember.campus = "UniTS"  # Update the class attribute.
+apcs1 = APCSMember('Ada', 'Lovelace')
+print(apcs1.campus, APCSMember.campus)  # UniTS UniTS
 ```
 
-Assigning `advprog1.campus = ...` creates an instance attribute that hides the class attribute.
+Assigning `apcs1.campus = ...` creates an instance attribute that hides the class attribute.
 
 ---
 
@@ -182,7 +182,7 @@ A **class method** receives the class as `cls`. It can provide an alternative co
 `@classmethod` is a *decorator*: its syntax is explained later.
 
 ```python
-class AdvProgMember:
+class APCSMember:
     # ... __init__ and full_name as before.
 
     @classmethod
@@ -190,8 +190,8 @@ class AdvProgMember:
         first, last = csv_name.split(',')
         return cls(first, last)  # Create a new instance of the class and return it.
 
-advprog1 = AdvProgMember.from_csv('Ada,Lovelace')
-advprog1.full_name()
+apcs1 = APCSMember.from_csv('Ada,Lovelace')
+apcs1.full_name()
 ```
 
 ---
@@ -201,13 +201,13 @@ advprog1.full_name()
 **Static methods**, marked with `@staticmethod` (another decorator), operate independently of instances and classes but are relevant to the class.
 
 ```python
-class AdvProgMember:
+class APCSMember:
     @staticmethod
     def is_exam_date(date):
         return date in ["2027-01-15", "2027-02-12"]
 
-print(AdvProgMember.is_exam_date("2026-12-02"))  # False
-print(AdvProgMember.is_exam_date("2027-02-12"))  # True
+print(APCSMember.is_exam_date("2026-12-02"))  # False
+print(APCSMember.is_exam_date("2027-02-12"))  # True
 ```
 
 ---
@@ -304,7 +304,7 @@ python3 02_point.py
 ```
 
 **Predict before running:**
-1. After `AdvProgMember.campus = "UniTS"` and then `a.campus = "ICTP"`, what are `a.campus` and `b.campus`?
+1. After `APCSMember.campus = "UniTS"` and then `a.campus = "ICTP"`, what are `a.campus` and `b.campus`?
 2. What does `a.__dict__` contain?
 3. What does `print([p, q])` show: `__str__` or `__repr__`?
 4. Is `p == Point(1, 2)` true? Is `p is Point(1, 2)`?
@@ -321,17 +321,17 @@ _class: titlepage
 
 # Inheritance and subclasses (1/4)
 
-A subclass inherits the interface of a base class. Start from `AdvProgMember` and specialize it for students and instructors.
+A subclass inherits the interface of a base class. Start from `APCSMember` and specialize it for students and instructors.
 
 ```python
-class AdvProgMember:
+class APCSMember:
     ...  # As before.
 ```
 
-Now, to create an `AdvProgStudent` class inheriting from `AdvProgMember`:
+Now, to create an `APCSStudent` class inheriting from `APCSMember`:
 
 ```python
-class AdvProgStudent(AdvProgMember):
+class APCSStudent(APCSMember):
     pass
 ```
 
@@ -339,22 +339,22 @@ class AdvProgStudent(AdvProgMember):
 
 # Inheritance and subclasses (2/4)
 
-Creating instances of `AdvProgStudent` and accessing inherited methods:
+Creating instances of `APCSStudent` and accessing inherited methods:
 
 ```python
-student1 = AdvProgStudent('Craig', 'Smith')
-student2 = AdvProgStudent('Megan', 'Scott')
+student1 = APCSStudent('Craig', 'Smith')
+student2 = APCSStudent('Megan', 'Scott')
 print(student1.full_name())
 print(student2.full_name())
 ```
 
-Here, `AdvProgStudent` **inherits** methods like `full_name()` from `AdvProgMember`.
+Here, `APCSStudent` **inherits** methods like `full_name()` from `APCSMember`.
 
-To fine-tune the `AdvProgStudent` class, we adjust attributes:
+To fine-tune the `APCSStudent` class, we adjust attributes:
 
 ```python
-class AdvProgStudent(AdvProgMember):
-    role = "AdvProg student"
+class APCSStudent(APCSMember):
+    role = "APCS student"
 ```
 
 ---
@@ -370,33 +370,33 @@ class AdvProgStudent(AdvProgMember):
 Now, creating a student instance reflects the updated role:
 
 ```python
-student1 = AdvProgStudent('John', 'Smith')
+student1 = APCSStudent('John', 'Smith')
 print(student1.role)
 ```
 
 **Adding** an *instance attribute* like `grade` using `super()`, or the base class name:
 
 ```python
-class AdvProgStudent(AdvProgMember):
-    role = "AdvProg student"
+class APCSStudent(APCSMember):
+    role = "APCS student"
 
     def __init__(self, first, last, grade):
         super().__init__(first, last)  # Preferred. Or the following:
-        # AdvProgMember.__init__(self, first, last)
+        # APCSMember.__init__(self, first, last)
         self.grade = grade
 
-student1 = AdvProgStudent('John', 'Smith', 28)
+student1 = APCSStudent('John', 'Smith', 28)
 ```
 
 ---
 
 # Inheritance and subclasses (4/4)
 
-Creating another subclass, `AdvProgInstructor`, with additional methods:
+Creating another subclass, `APCSInstructor`, with additional methods:
 
 ```python
-class AdvProgInstructor(AdvProgMember):
-    role = "AdvProg instructor"
+class APCSInstructor(APCSMember):
+    role = "APCS instructor"
 
     def __init__(self, first, last, students=None):
         super().__init__(first, last)
@@ -405,7 +405,7 @@ class AdvProgInstructor(AdvProgMember):
     def add_student(self, student):
         self.students.append(student)
 
-instructor1 = AdvProgInstructor('Grace', 'Hopper')
+instructor1 = APCSInstructor('Grace', 'Hopper')
 instructor1.add_student(student1)
 instructor1.add_student(student2)
 ```
@@ -416,7 +416,7 @@ instructor1.add_student(student2)
 
 # How inheritance works
 
-- **Syntax:** base classes go in parentheses: `class AdvProgStudent(AdvProgMember):`.
+- **Syntax:** base classes go in parentheses: `class APCSStudent(APCSMember):`.
 - **Subclass without `__init__`:** the base `__init__` is inherited and runs automatically.
 - **Subclass with its own `__init__`:** it *replaces* the base one, so the base part is **not** initialized unless you call it.
 
@@ -432,7 +432,7 @@ Define `__init__` in a subclass → call `super().__init__(...)`.
 
 |         | Inheritance: **is-a**                  | Composition: **has-a**                                |
 | ------- | -------------------------------------- | ----------------------------------------------------- |
-| Example | `AdvProgStudent(AdvProgMember)`        | `AdvProgInstructor` *has* a list of students          |
+| Example | `APCSStudent(APCSMember)`        | `APCSInstructor` *has* a list of students          |
 | Code    | `class B(A):`                          | store an object as an attribute: `self.part = A(...)` |
 | You get | all of `A`'s interface, like it or not | only what you choose to delegate                      |
 
@@ -455,12 +455,12 @@ Same rule as Lecture 04: inherit only for a true *is-a*; otherwise compose.
 A subclass can **override** a method; `super()` lets it **extend** the base version:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     # ...
     def describe(self):
         return f"{self.full_name()} ({self.role})"
 
-class AdvProgInstructor(AdvProgMember):
+class APCSInstructor(APCSMember):
     # ...
     def describe(self):  # Override.
         return super().describe() + f", {len(self.students)} student(s)"
@@ -470,8 +470,8 @@ for member in [student1, student2, instructor1]:
 ```
 
 ```python
-isinstance(student1, AdvProgMember)            # True: a student *is a* member.
-issubclass(AdvProgInstructor, AdvProgStudent)  # False.
+isinstance(student1, APCSMember)            # True: a student *is a* member.
+issubclass(APCSInstructor, APCSStudent)  # False.
 ```
 
 ---
@@ -613,10 +613,10 @@ python3 03_inheritance.py
 
 **Predict before running:**
 1. What does the `for member in [s1, s2, t]` loop print for the instructor?
-2. `isinstance(s1, AdvProgMember)`? `issubclass(AdvProgInstructor, AdvProgStudent)`?
+2. `isinstance(s1, APCSMember)`? `issubclass(APCSInstructor, APCSStudent)`?
 3. `D().method()` and the names in `D.__mro__`?
 
-**Then try:** comment out `super().__init__(first, last)` in `AdvProgStudent`. What fails, and where?
+**Then try:** comment out `super().__init__(first, last)` in `APCSStudent`. What fails, and where?
 
 ---
 
@@ -664,23 +664,23 @@ from_csv = classmethod(from_csv)
 
 # Getters and setters: the problem
 
-Recall `AdvProgMember`, where `email` is computed **once**, in `__init__`:
+Recall `APCSMember`, where `email` is computed **once**, in `__init__`:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     def __init__(self, first, last):
         # ...
         self.email = first.lower() + "." + last.lower() + "@sissa.it"
 ```
 
-Instances of `AdvProgMember` can be created and accessed:
+Instances of `APCSMember` can be created and accessed:
 
 ```python
-advprog1 = AdvProgMember('Grcae', 'Hopper')  # Typo!
-print(advprog1.first)
-print(advprog1.last)
-print(advprog1.email)
-print(advprog1.full_name())
+apcs1 = APCSMember('Grcae', 'Hopper')  # Typo!
+print(apcs1.first)
+print(apcs1.last)
+print(apcs1.email)
+print(apcs1.full_name())
 ```
 
 ---
@@ -690,17 +690,17 @@ print(advprog1.full_name())
 Correct the first name: the stored email still contains the original spelling.
 
 ```python
-advprog1.first = 'Grace'
-print(advprog1.first)
-print(advprog1.last)
-print(advprog1.email)  # Still prints grcae.hopper@sissa.it!
-print(advprog1.full_name())
+apcs1.first = 'Grace'
+print(apcs1.first)
+print(apcs1.last)
+print(apcs1.email)  # Still prints grcae.hopper@sissa.it!
+print(apcs1.full_name())
 ```
 
 Define `email` as a computed attribute with `@property`:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     def __init__(self, first, last):
         self.first = first
         self.last = last
@@ -717,18 +717,18 @@ class AdvProgMember:
 The property recomputes `email` from the current attributes:
 
 ```python
-advprog1 = AdvProgMember('Grcae', 'Hopper')
-advprog1.first = 'Grace'
-print(advprog1.first)
-print(advprog1.last)
-print(advprog1.email)  # grace.hopper@sissa.it; no parentheses.
-print(advprog1.full_name())
+apcs1 = APCSMember('Grcae', 'Hopper')
+apcs1.first = 'Grace'
+print(apcs1.first)
+print(apcs1.last)
+print(apcs1.email)  # grace.hopper@sissa.it; no parentheses.
+print(apcs1.full_name())
 ```
 
 We could do the same with the `full_name()` method:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     # ...
 
     @property
@@ -743,9 +743,9 @@ class AdvProgMember:
 But what happens if we instead want to make a change to the full name now?
 
 ```python
-advprog1.full_name = 'Ada Lovelace'
+apcs1.full_name = 'Ada Lovelace'
 ```
-> AttributeError: property 'full_name' of 'AdvProgMember' object has no setter
+> AttributeError: property 'full_name' of 'APCSMember' object has no setter
 
 We get an error: class instance doesn't know what to do with the value it was passed. Ideally, we'd like our class instance to use this full name information to update `self.first` and `self.last`.
 
@@ -756,7 +756,7 @@ We get an error: class instance doesn't know what to do with the value it was pa
 To handle this action, we need a `setter`, defined using the decorator `@<attribute>.setter`:
 
 ```python
-class AdvProgMember:
+class APCSMember:
     # ...
 
     @full_name.setter
@@ -770,8 +770,8 @@ class AdvProgMember:
 Setting the `full_name` now updates the attributes:
 
 ```python
-advprog1 = AdvProgMember('X', 'Y')
-advprog1.full_name = 'Ada Lovelace'
+apcs1 = APCSMember('X', 'Y')
+apcs1.full_name = 'Ada Lovelace'
 ```
 
 ---
@@ -1311,7 +1311,7 @@ with open("example.txt", "r") as file:  # file.__enter__()
 Use `@<attribute>.deleter` to define what happens when an attribute is deleted.
 
 ```python
-class AdvProgMember:
+class APCSMember:
     # ...
 
     @full_name.deleter
@@ -1324,8 +1324,8 @@ class AdvProgMember:
 Deleting the `full_name` attribute results in a cleanup:
 
 ```python
-advprog1 = AdvProgMember('Ada', 'Lovelace')
-del advprog1.full_name  # Equivalent to: delattr(advprog1, "full_name")
+apcs1 = APCSMember('Ada', 'Lovelace')
+del apcs1.full_name  # Equivalent to: delattr(apcs1, "full_name")
 ```
 
 ---

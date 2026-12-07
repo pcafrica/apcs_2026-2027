@@ -729,7 +729,7 @@ We can add operators between commands in order to chain them together.
 
 # Advanced commands (1/3)
 - `tr` stands for **translate**. It supports a range of transformations including uppercase to lowercase, squeezing repeating characters, deleting specific characters, and basic find and replace. For instance:
-     - `echo "Welcome to Advanced Programming!" | tr '[:lower:]' '[:upper:]'` converts all lowercase characters to uppercase.
+     - `echo "Welcome to APCS!" | tr '[:lower:]' '[:upper:]'` converts all lowercase characters to uppercase.
      - `echo -e "A;B;c\n1,2;1,4;1,8" | tr "," "." | tr ";" ","` replaces commas with dots and semi-colons with commas.
      - `echo "My ID is 73535" | tr -d '[:digit:]'` deletes all the digits from the string.
 

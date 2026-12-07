@@ -1,7 +1,7 @@
 """Computed properties, setters and deleters."""
 
 
-class AdvProgMember:
+class APCSMember:
     def __init__(self, first, last):
         self.first = first
         self.last = last
@@ -28,7 +28,7 @@ class AdvProgMember:
 
 
 if __name__ == "__main__":
-    m = AdvProgMember("Grcae", "Hopper")  # Start with a misspelled first name.
+    m = APCSMember("Grcae", "Hopper")  # Start with a misspelled first name.
     print(m.email)  # grcae.hopper@sissa.it
 
     m.first = "Grace"

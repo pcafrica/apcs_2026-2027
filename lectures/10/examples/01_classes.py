@@ -1,7 +1,7 @@
 """Classes, instance and class attributes, class methods and static methods."""
 
 
-class AdvProgMember:
+class APCSMember:
     campus = "SISSA"  # Class attribute.
 
     def __init__(self, first, last):
@@ -22,14 +22,14 @@ class AdvProgMember:
 
 
 if __name__ == "__main__":
-    a = AdvProgMember("Ada", "Lovelace")
-    b = AdvProgMember.from_csv("Alan,Turing")
+    a = APCSMember("Ada", "Lovelace")
+    b = APCSMember.from_csv("Alan,Turing")
 
     print(a.full_name())  # Ada Lovelace
-    print(AdvProgMember.full_name(a))  # The same method call, written explicitly.
-    print(b.full_name(), type(b).__name__)  # Alan Turing AdvProgMember
+    print(APCSMember.full_name(a))  # The same method call, written explicitly.
+    print(b.full_name(), type(b).__name__)  # Alan Turing APCSMember
 
-    AdvProgMember.campus = "UniTS"  # Change the class attribute.
+    APCSMember.campus = "UniTS"  # Change the class attribute.
     print(a.campus, b.campus)  # UniTS UniTS
 
     a.campus = "ICTP"  # Create an instance attribute on a.
@@ -37,4 +37,4 @@ if __name__ == "__main__":
     # {'first': 'Ada', 'last': 'Lovelace', 'campus': 'ICTP'}
     print(a.__dict__)
 
-    print(AdvProgMember.is_exam_date("2027-02-12"))  # True
+    print(APCSMember.is_exam_date("2027-02-12"))  # True

@@ -25,7 +25,7 @@ if __name__ == "__main__":
     print(f"The speed of {thing} is {speed:2e} m/s.")
 
     # 7.
-    l = [10,[3,4],[5,[100,200,['AdvProg']],23,11],1,7]
+    l = [10,[3,4],[5,[100,200,['APCS']],23,11],1,7]
 
     print(l[2][1][2][0])
 
@@ -35,7 +35,7 @@ if __name__ == "__main__":
             1,
             2,
             3,
-            {"inner": ["this", "is", "inception", {"inner_inner": [1, 2, 3, "AdvProg"]}]},
+            {"inner": ["this", "is", "inception", {"inner_inner": [1, 2, 3, "APCS"]}]},
         ]
     }
 
