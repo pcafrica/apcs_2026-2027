@@ -1,11 +1,11 @@
 <!--
-title: Exercise session 09
+title: Exercise session 11
 paginate: true
 
 _class: titlepage
 -->
 
-# Exercise session 09
+# Exercise session 11
 <br>
 
 ## Optimization, debugging, profiling, testing.
@@ -15,7 +15,7 @@ _class: titlepage
 
 ###### Pasquale Claudio Africa
 
-###### 15 Dec 2026
+###### 
 
 ---
 
@@ -45,7 +45,7 @@ gdb ./build/ex1
 
 Check empty input, one value, multiple values, mixed signs and a zero mean. Inspect the function to determine its behavior for empty input and select the appropriate assertion.
 
-From `exercises/09`:
+From `exercises/11`:
 
 ```bash
 cmake -S hints/ex2 -B build-tests -DCMAKE_CXX_COMPILER=c++

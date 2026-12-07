@@ -26,7 +26,7 @@ _class: titlepage
 3. Profiling: locate expensive parts of the computation
 4. Testing: check numerical results and detect regressions
 
-Apply the workflow in [Exercise session 09](../../exercises/09/09-c++_optimization_debugging_testing.md).
+Apply the workflow in [Exercise session 11](../../exercises/11/11-c++_optimization_debugging_testing.md).
 
 **Appendix:** detailed optimization examples, additional tools, TDD, CI and coverage commands.
 
@@ -306,7 +306,7 @@ Call graphs relate costs to functions and their callers. Choose the metric that 
 
 # A small Callgrind experiment
 
-From a completed `exercises/09/hints/ex3` project (or `solutions/ex3` on branch `sol`), build with optimization, symbols and a small dataset:
+From a completed `exercises/11/hints/ex3` project (or `solutions/ex3` on branch `sol`), build with optimization, symbols and a small dataset:
 
 ```bash
 cmake -S . -B build-profile -DCMAKE_CXX_COMPILER=c++ -DMATRIX_SIZE=20

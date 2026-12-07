@@ -89,10 +89,14 @@ Unless otherwise specified, all content here is licensed under a
 | Wed 18 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session. [[Markdown][exercise-06-md]] [[HTML][exercise-06-html]] [[PDF][exercise-06-pdf]] |
 | Tue 24 Nov 2026 | 14:00 - 16:00 | 005 | Libraries: principles, building, and use. [[Markdown][lecture-08-md]] [[HTML][lecture-08-html]] [[PDF][lecture-08-pdf]] [[Recording][lecture-08-rec]] |
 | Wed 25 Nov 2026 | 11:00 - 13:00 | 005 | Exercise session: Introduction to CMake. [[Markdown][exercise-07-md]] [[HTML][exercise-07-html]] [[PDF][exercise-07-pdf]] [[Recording][exercise-07-rec]] |
-| Tue 01 Dec 2026 | 14:00 - 16:00 | 005 | Introduction to Python. [[Markdown][lecture-09-md]] [[HTML][lecture-09-html]] [[PDF][lecture-09-pdf]]<br>Object-oriented programming in Python. Modules and packages. [[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]] [[Recording][lecture-10-rec]] |
-| Wed 02 Dec 2026 | 11:00 - 13:00 | 005 | Integrating C++ and Python codes. [[Markdown][lecture-11-md]] [[HTML][lecture-11-html]] [[PDF][lecture-11-pdf]] [[Recording][lecture-11-rec]]<br>Exercise session. [[Markdown][exercise-08-md]] [[HTML][exercise-08-html]] [[PDF][exercise-08-pdf]] |
+|  |  |  | Introduction to Python. [[Markdown][lecture-09-md]] [[HTML][lecture-09-html]] [[PDF][lecture-09-pdf]] |
+|  |  |  | Exercise session. [[Markdown][exercise-08-md]] [[HTML][exercise-08-html]] [[PDF][exercise-08-pdf]] |
+| Tue 01 Dec 2026 | 14:00 - 16:00 | 005 | Object-oriented programming in Python. Modules and packages. [[Markdown][lecture-10-md]] [[HTML][lecture-10-html]] [[PDF][lecture-10-pdf]] [[Recording][lecture-10-rec]] |
+|  |  |  | Exercise session. [[Markdown][exercise-09-md]] [[HTML][exercise-09-html]] [[PDF][exercise-09-pdf]] |
+| Wed 02 Dec 2026 | 11:00 - 13:00 | 005 | Integrating C++ and Python codes. [[Markdown][lecture-11-md]] [[HTML][lecture-11-html]] [[PDF][lecture-11-pdf]] [[Recording][lecture-11-rec]] |
+|  |  |  | Exercise session. [[Markdown][exercise-10-md]] [[HTML][exercise-10-html]] [[PDF][exercise-10-pdf]] |
 | Wed 09 Dec 2026 | 11:00 - 13:00 | 005 | Optimization, debugging, profiling, testing. [[Markdown][lecture-12-md]] [[HTML][lecture-12-html]] [[PDF][lecture-12-pdf]] [[Recording][lecture-12-rec]] |
-| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session. [[Markdown][exercise-09-md]] [[HTML][exercise-09-html]] [[PDF][exercise-09-pdf]] |
+| Tue 15 Dec 2026 | 14:00 - 16:00 | 005 | Exercise session. [[Markdown][exercise-11-md]] [[HTML][exercise-11-html]] [[PDF][exercise-11-pdf]] |
 | Wed 16 Dec 2026 | 11:00 - 13:00 | 004 | Project session. |
 | Tue 22 Dec 2026 | 14:00 - 16:00 | 005 | Project presentations (groups 1-6). |
 | Wed 23 Dec 2026 | 11:00 - 13:00 | 005 | Project presentations (groups 7-11). |
@@ -176,25 +180,34 @@ Unless otherwise specified, all content here is licensed under a
 [lecture-09-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/09/09-py_intro.html
 [lecture-09-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/09/09-py_intro.pdf
 
+[exercise-08-md]: exercises/08/08-py_intro.md
+[exercise-08-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/08/08-py_intro.html
+[exercise-08-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/08/08-py_intro.pdf
+
 [lecture-10-md]: lectures/10/10-py_classes_modules.md
 [lecture-10-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/10/10-py_classes_modules.html
 [lecture-10-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/10/10-py_classes_modules.pdf
+
 [lecture-10-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261201_141708-Meeting%20Recording.mp4&share=cQoIOnz-L4SRQJ91fWak34vUEgUDU-S_JQBdCvXqbmn5EkK-jw&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+
+[exercise-09-md]: exercises/09/09-py_classes_modules.md
+[exercise-09-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-py_classes_modules.html
+[exercise-09-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-py_classes_modules.pdf
 
 [lecture-11-md]: lectures/11/11-py_c++.md
 [lecture-11-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_c++.html
 [lecture-11-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/11/11-py_c++.pdf
 [lecture-11-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261202_111641-Meeting%20Recording.mp4&share=cQr5oSJED1hWQZ0mkkDlQuT9EgUDjGZp54wATQsMlBM103y5Gw&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
-[exercise-08-md]: exercises/08/08-py_c++.md
-[exercise-08-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/08/08-py_c++.html
-[exercise-08-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/08/08-py_c++.pdf
+[exercise-10-md]: exercises/10/10-py_c++.md
+[exercise-10-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/10/10-py_c++.html
+[exercise-10-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/10/10-py_c++.pdf
 
 [lecture-12-md]: lectures/12/12-c++_optimization_debugging_testing.md
 [lecture-12-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-c++_optimization_debugging_testing.html
 [lecture-12-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-c++_optimization_debugging_testing.pdf
 [lecture-12-rec]: ...
 
-[exercise-09-md]: exercises/09/09-c++_optimization_debugging_testing.md
-[exercise-09-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-c++_optimization_debugging_testing.html
-[exercise-09-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/09/09-c++_optimization_debugging_testing.pdf
+[exercise-11-md]: exercises/11/11-c++_optimization_debugging_testing.md
+[exercise-11-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/11/11-c++_optimization_debugging_testing.html
+[exercise-11-pdf]: https://pcafrica.github.io/apcs_2026-2027/exercises/11/11-c++_optimization_debugging_testing.pdf
