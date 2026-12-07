@@ -15,8 +15,6 @@ _class: titlepage
 
 ###### Pasquale Claudio Africa
 
-###### 
-
 ---
 
 # Exercise 1: decorators and generators for the solution of ODEs
@@ -27,10 +25,12 @@ $$
 u_{n+1} = u_n - h \sin\left(u_n\right).
 $$
 
-1. Implement a decorator `step_counter` that counts how many values are yielded from the generator, i.e., how many steps the method has performed.
+1. Write `step_counter`: print a step number for each yielded value, starting at 1 independently for each generator. Preserve metadata with `functools.wraps`.
 2. Apply the decorator to the `explicit_euler` function.
 3. Create a generator with $u_0 = 1$ and $h = 0.1$.
-4. Consume exactly 10 steps from the generator and print each value.
+4. Consume exactly 10 values: the first is $u_1$, not $u_0$. Expect steps 1–10 and $u_{10}\approx0.3811047009$.
+
+**Hint:** iterate over the wrapped generator with `for`; the decorator then also handles finite generators.
 
 ---
 
@@ -39,13 +39,13 @@ $$
 Starting from [hints/ex2.py](hints/ex2.py), implement a `Polynomial` class with the following features:
 
 1. **Constructor and string representation**:
-   - Accept variable coefficients: `Polynomial(1, 2, 3)` represents $1 + 2x + 3x^2$.
+   - Store coefficients in increasing degree order: `(1, 2, 3)` represents $1 + 2x + 3x^2$.
    - Implement `__repr__` to print: `"1 + 2x + 3x^2"`.
 2. **Operator overloading**:
    - Implement `__add__` for polynomial addition.
-   - Test: `Polynomial(1, 2) + Polynomial(3, 4)` → `"4 + 6x"`.
+   - Test two `StandardPolynomialEvaluator` objects with coefficients `(1, 2)` and `(3, 4)`: expect `"4 + 6x"`.
 3. **Inheritance and polymorphism**:
-   - Create abstract method `evaluate(self, x)` (`x` can be a single point or a list).
+   - Make `Polynomial` abstract: `evaluate(self, x)` evaluates one scalar point.
    - Subclass `StandardPolynomialEvaluator`: implements standard evaluation.
    - Subclass `HornerPolynomialEvaluator`: implements Horner's rule.
 
@@ -53,43 +53,50 @@ Starting from [hints/ex2.py](hints/ex2.py), implement a `Polynomial` class with 
 
 # Exercise 2: `Polynomial` class (2/2)
 
-4. **Decorator and performance**:
-   - Implement a `@measure_time` decorator.
-   - Compare performance on 10000 points between standard and Horner methods.
-   - Verify that results match.
+4. **Batch evaluation and timing**:
+   - Complete `evaluate_polynomial(poly, points)` from the hint: evaluate each point and return a list.
+   - Decorate this helper with `@measure_time`, using `functools.wraps`. Measure three calls with `perf_counter`, print the median, and return the last result.
+   - Prepare the same **10,000 points in $[0,10]$** outside the timer. Verify agreement at every point before measuring, using `math.isclose` with `rel_tol=1e-12` and `abs_tol=1e-12` for these data.
 
-**Hints**:
-- Use `time.time()` or `time.perf_counter()` in the decorator.
-- Standard evaluation: $P(x) = \sum_{i=0}^{n} a_i x^i$.
-- Horner's rule: $P(x) = a_0 + x \cdot (a_1 + x \cdot (a_2 + \ldots + x \cdot (a_{n-1} + x \cdot a_n) \ldots))$.
+**Checks:** instantiate the concrete evaluators; `(1,2,3)` at `x=2` gives **17**. A batch produces one result per point.
+
+- Standard: $P(x) = \sum_{i=0}^{n} a_i x^i$.
+- Horner: $P(x) = a_0 + x(a_1 + x(a_2 + \cdots + xa_n))$.
 
 ---
 
 # Exercise 3: modular data processing package (1/2)
 
-Refactor the existing data processing code provided in [hints/ex3.py](hints/ex3.py) into a modular package with multiple modules, functions, and classes.
+Refactor [hints/ex3.py](hints/ex3.py). With your virtual environment active:
 
-**1. Organize the code as a package:**
-
-```text
-dataprocessor/
-├── __init__.py      # Package entry point.
-├── operations.py    # Data processing functions.
-└── data_analysis.py # DataAnalyzer class.
+```bash
+python3 -m pip install pandas
 ```
 
-- **`__init__.py`**: Import and export necessary functions and classes. Define `__all__` to control what the package exports with `from dataprocessor import *`. In particular, it should export `process_data`, `additional_operation`, `DataAnalyzer`, `pd`.
+A pandas **DataFrame** is a table. `df["A"]` selects a column; column arithmetic is element by element. `.mean()` and `.max()` compute its mean and maximum.
+
+```text
+ex3/
+├── main.py
+└── dataprocessor/
+    ├── __init__.py
+    ├── operations.py
+    └── data_analysis.py
+```
+
+Export `process_data`, `additional_operation` and `DataAnalyzer` in `__init__.py` and `__all__`. In `main.py`, import these names explicitly and use `import pandas as pd`.
 
 ---
 
 # Exercise 3: modular data processing package (2/2)
 
-- **`operations.py`**: Contains functions for data processing:
-  - `process_data(df, column1, column2, result_column)`: Adds values from two columns.
-  - `additional_operation(df, column1, column2, additional_column1, other_column2)`: Performs multiplication and division operations.
+- **`operations.py`**: `process_data(df, column1, column2, result_column)` adds two columns; `additional_operation(df, column1, column2, additional_column1, additional_column2)` computes their product and quotient.
+- Both functions modify and return the **same DataFrame**.
+- **`data_analysis.py`**: `DataAnalyzer(result_column).analyze_data(df)` returns the selected column's mean and maximum.
 
-- **`data_analysis.py`**: Contains a class `DataAnalyzer`, replacing `DataProcessor`, that encapsulates data analysis functionality:
-  - Constructor accepts the name of the column to analyze.
-  - Method `analyze_data(df)` returns mean and max values.
+| Column | Expected values |
+|---|---|
+| `Result` | `6, 8, 10, 12` — mean **9**, maximum **12** |
+| `Additional1` | `5, 12, 21, 32` |
 
-**2. Demonstrate the package:** create `main_dataprocess.py` in a separate folder.
+From `ex3/`, run `python3 main.py`. Display the analysis and all columns, including `Additional2`.

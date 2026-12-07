@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+from functools import wraps
+from math import isclose
+from statistics import median
 from time import perf_counter
 from abc import ABC, abstractmethod
 
@@ -19,6 +22,7 @@ class Polynomial(ABC):
 
     @abstractmethod
     def evaluate(self, x):
+        """Evaluate at one scalar point x."""
         pass
 
 
@@ -36,7 +40,8 @@ class HornerPolynomialEvaluator(Polynomial):
         pass
 
 
-# TODO: Implement measure_time decorator.
+# TODO: Time three batch calls using perf_counter; print the median.
+# Preserve metadata with wraps and return the last result.
 def measure_time(func):
     pass
 
@@ -58,4 +63,7 @@ if __name__ == "__main__":
     print(f"poly1(2) = {poly1.evaluate(2)}")  # Should be 1 + 4 + 12 = 17
 
     # TODO: Test addition.
-    # TODO: Compare Standard vs Horner performance on 1000 points.
+    points = [10.0 * i / 9999 for i in range(10_000)]
+    # TODO: Check agreement at every point with isclose:
+    # rel_tol=1e-12, abs_tol=1e-12. Report any mismatch.
+    # TODO: Call evaluate_polynomial with both evaluators on these points.

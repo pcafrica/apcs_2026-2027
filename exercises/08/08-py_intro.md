@@ -17,8 +17,6 @@ _class: titlepage
 
 ###### Pasquale Claudio Africa
 
-###### 
-
 ---
 
 # Exercise 1: numerical types, strings
@@ -30,7 +28,7 @@ _class: titlepage
    ```python
    s = "apple#banana#cherry#orange"
    ```
-5. Use string methods to extract `"example"` from `"user@example.com"`.
+5. For an email of the form `<user>@<name>.com`, extract `<name>`; for example, `"example"` from `"user@example.com"`.
 6. Given the following variables:
    ```python
    thing = "light"
@@ -75,14 +73,14 @@ _class: titlepage
 
 # Exercise 2: functions, comprehension
 
-1. Create a function `website()` that grabs the website domain from a URL string. For example, if your function is passed `"www.google.com"`, it should return `"google"`.
+1. Write `website(address)` for addresses of the form `www.<name>.com`. Return `<name>`: `website("www.google.com")` returns `"google"`.
 
-2. Create a function `divisible(a, b)` that accepts two integers (`a` and `b`) and returns `True` if `a` is divisible by `b` without a remainder. For example, `divisible(10, 3)` should return `False`, while `divisible(6, 3)` should return `True`.
+2. Write `divisible(a, b)` for integers with **`b != 0`**. Return whether `a` is divisible by `b`: `divisible(10, 3)` is `False`; `divisible(6, 3)` is `True`.
 
 3. Use list comprehension to square every number in the following list of numbers:
    `l = [1, 2, 3, 4, 5, 6, 7, 8, 9]`.
 
-4. For the following list of names, write a list comprehension that creates a list of *only* words that start with a capital letter. **Hint**: `str.isupper()`.
+4. For the following list of names, write a list comprehension that creates a list of *only* words that start with a capital letter. **Hint**: apply `isupper()` to the first character. The supplied names are nonempty.
    ```python
    names = ['Steve Irwin', 'koala', 'kangaroo', 'Australia', 'Sydney', 'desert']
    ```
@@ -106,13 +104,15 @@ _class: titlepage
 
 # Exercise 2: generators, loops, comprehension
 
-7. This question is a little harder. Create a generator function called `listgen(n)` that yields numbers from 0 to n, in batches of lists of maximum 10 numbers at a time. For example, your function should behave as follows:
+7. Write `listgen(n)` for a nonnegative integer `n`. Yield **`0 <= value < n`** in nonempty lists of at most 10 numbers. Build one batch at a time:
    ```python
    g = listgen(100)
    print(next(g)) # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
    print(next(g)) # [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
    print(next(g)) # [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
    ```
+
+   Check `n=0,5,10,11`: expect no batches, one partial batch, one full batch, and a full batch followed by `[10]`.
 
 8. Given this 3x4 matrix implemented as a list of lists, write a list comprehension that creates its transpose:
    ```python

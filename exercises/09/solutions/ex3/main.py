@@ -1,4 +1,6 @@
-from dataprocessor import *
+import pandas as pd
+
+from dataprocessor import DataAnalyzer, additional_operation, process_data
 
 # Configuration settings.
 data_config = {

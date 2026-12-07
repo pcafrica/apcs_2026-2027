@@ -15,6 +15,8 @@ def process_data(df, column1, column2, result_column):
     - result_column: str
         Name of the column to store the result.
 
+    The input DataFrame is modified in place and returned.
+
     Returns:
     - pd.DataFrame
         DataFrame with the processed data.
@@ -39,6 +41,8 @@ def additional_operation(df, column1, column2, additional_column1, additional_co
         Name of the column to store the multiplication result.
     - additional_column2: str
         Name of the column to store the division result.
+
+    The input DataFrame is modified in place and returned.
 
     Returns:
     - pd.DataFrame

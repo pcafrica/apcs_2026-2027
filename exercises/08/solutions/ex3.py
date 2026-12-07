@@ -33,10 +33,11 @@ def symmetric_difference(set1, set2):
     
     return symmetric_diff
 
-# Example usage:
-set_a = {1, 2, 3, 4}
-set_b = {3, 4, 5, 6}
+if __name__ == "__main__":
+    # Example usage:
+    set_a = {1, 2, 3, 4}
+    set_b = {3, 4, 5, 6}
 
-result_manual = symmetric_difference(set_a, set_b)
-print("Symmetric difference (manual):", result_manual)
-print("Symmetric difference (built-in):", set_a.symmetric_difference(set_b))
+    result_manual = symmetric_difference(set_a, set_b)
+    print("Symmetric difference (manual):", result_manual)
+    print("Symmetric difference (built-in):", set_a.symmetric_difference(set_b))

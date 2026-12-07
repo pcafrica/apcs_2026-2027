@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 
-from time import perf_counter
 from abc import ABC, abstractmethod
-import numpy as np
+from functools import wraps
+from math import isclose
+from statistics import median
+from time import perf_counter
+
 
 class Polynomial(ABC):
     def __init__(self, *coefficients):
-        self.coefficients = coefficients
+        self.coefficients = list(coefficients)
 
     def __repr__(self):
         if not self.coefficients:
@@ -65,110 +68,67 @@ class Polynomial(ABC):
 
 
 def measure_time(func):
+    """Report the median elapsed time of three calls with the same inputs."""
+    @wraps(func)
     def wrapper(*args, **kwargs):
-        start_time = perf_counter()
-        result = func(*args, **kwargs)
-        end_time = perf_counter()
-        elapsed = end_time - start_time
+        durations = []
+        for _ in range(3):
+            start = perf_counter()
+            result = func(*args, **kwargs)
+            durations.append(perf_counter() - start)
 
-        print(f"   Function '{func.__name__}' took {elapsed:.6f} seconds.")
+        print(f"{func.__name__}: median of 3 runs = {median(durations):.6f} s")
         return result
+
     return wrapper
 
 
 class StandardPolynomialEvaluator(Polynomial):
-    @measure_time
     def evaluate(self, x):
-        try:
-            iter(x)
-            is_iterable = True
-        except TypeError:
-            is_iterable = False
-            x = [x]
-
-        results = []
-        for x_val in x:
-            result = 0
-            for degree, coeff in enumerate(self.coefficients):
-                result += coeff * (x_val ** degree)
-            results.append(result)
-
-        return results if is_iterable else results[0]
+        result = 0
+        for degree, coeff in enumerate(self.coefficients):
+            result += coeff * x ** degree
+        return result
 
 
 class HornerPolynomialEvaluator(Polynomial):
-    @measure_time
     def evaluate(self, x):
-        try:
-            iter(x)
-            is_iterable = True
-        except TypeError:
-            is_iterable = False
-            x = [x]
+        result = 0
+        for coeff in reversed(self.coefficients):
+            result = result * x + coeff
+        return result
 
-        results = []
-        for x_val in x:
-            result = 0
-            for coeff in reversed(self.coefficients):
-                result = result * x_val + coeff
-            results.append(result)
 
-        return results if is_iterable else results[0]
+@measure_time
+def evaluate_polynomial(poly_evaluator, x_list):
+    return [poly_evaluator.evaluate(x) for x in x_list]
 
 
 if __name__ == "__main__":
-    print("\n1. Testing __repr__:")
     poly1 = StandardPolynomialEvaluator(1, 2, 3)
-    print(f"   poly1 = {poly1}")
-    print(f"   Expected: 1 + 2x + 3x^2")
+    print(poly1)               # 1 + 2x + 3x^2
+    print(poly1.evaluate(2))   # 17
 
     poly2 = StandardPolynomialEvaluator(2, 3, -4)
-    print(f"\n   poly2 = {poly2}")
-    print(f"   Expected: 2 + 3x - 4x^2")
+    print(poly2)  # 2 + 3x - 4x^2
 
-    print("\n2. Testing evaluation:")
-    result = poly1.evaluate(2)
-    print(f"   poly1(2) = {result}")
-    print(f"   Expected: 17")
+    left = StandardPolynomialEvaluator(1, 2)
+    right = StandardPolynomialEvaluator(3, 4)
+    print(left + right)  # 4 + 6x
 
-    print("\n3. Testing polynomial addition:")
-    poly3 = StandardPolynomialEvaluator(1, 2)
-    poly4 = StandardPolynomialEvaluator(3, 4)
-    poly_sum = poly3 + poly4
-    print(f"   (1 + 2x) + (3 + 4x) = {poly_sum}")
-    print(f"   Expected: 4 + 6x")
+    coefficients = list(range(1, 21))
+    standard = StandardPolynomialEvaluator(*coefficients)
+    horner = HornerPolynomialEvaluator(*coefficients)
+    points = [10.0 * i / 9999 for i in range(10_000)]
 
-    print("\n4. Testing standard vs Horner equivalence:")
-    coeffs = [1, 2, 3, 4, 5]
-    poly_std = StandardPolynomialEvaluator(*coeffs)
-    poly_horner = HornerPolynomialEvaluator(*coeffs)
+    # Check every point before measuring the two batch evaluations.
+    for x in points:
+        if not isclose(standard.evaluate(x), horner.evaluate(x),
+                       rel_tol=1e-12, abs_tol=1e-12):
+            raise RuntimeError(f"Evaluation mismatch at x={x}")
 
-    test_point = 2.5
-    result_std = poly_std.evaluate(test_point)
-    result_horner = poly_horner.evaluate(test_point)
-
-    print(f"   Standard at x={test_point}: {result_std}")
-    print(f"   Horner   at x={test_point}: {result_horner}")
-
-    print("\n5. Performance comparison on 10000 points:")
-
-    coeffs = list(range(1, 21))
-    poly_standard = StandardPolynomialEvaluator(*coeffs)
-    poly_horner = HornerPolynomialEvaluator(*coeffs)
-
-    x_values = np.linspace(0, 10, 10000).tolist()
-
-    print(f"   Polynomial: {poly_standard}")
-    print(f"   Evaluating at {len(x_values)} points in [0, 10]...")
-
-    print("\n   Standard method:")
-    results_standard = poly_standard.evaluate(x_values)
-
-    print("   Horner's method:")
-    results_horner = poly_horner.evaluate(x_values)
-
-    max_abs_diff = max(abs(a - b) for a, b in zip(results_standard, results_horner))
-    max_val = max(max(abs(x) for x in results_standard), max(abs(x) for x in results_horner))
-    relative_error = max_abs_diff / max_val if max_val > 0 else max_abs_diff
-
-    print(f"   Relative error: {relative_error:.2e}")
+    print(f"Checked {len(points)} points with rel_tol=abs_tol=1e-12.")
+    print("Standard evaluation:")
+    evaluate_polynomial(standard, points)
+    print("Horner evaluation:")
+    evaluate_polynomial(horner, points)
