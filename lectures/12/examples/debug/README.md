@@ -459,12 +459,12 @@ The first run reads index 3 from an array with valid indices 0–2. The second
 selects index 2 and prints `3`. Read the sanitizer's error category, failing
 source location and allocation stack. Diagnostic wording and addresses vary.
 
-| Target | Default run | Run with `fixed` |
-|---|---|---|
-| `out_of_bounds` | Reads past the array | Reads a valid element |
-| `use_after_free` | Reads after deletion | Reads before deletion |
-| `null_dereference` | Dereferences null | Reads a live object |
-| `memory_leak` | Loses three scratch allocations | Deletes each allocation |
+| Target             | Default run                     | Run with `fixed`        |
+|--------------------|---------------------------------|-------------------------|
+| `out_of_bounds`    | Reads past the array            | Reads a valid element   |
+| `use_after_free`   | Reads after deletion            | Reads before deletion   |
+| `null_dereference` | Dereferences null               | Reads a live object     |
+| `memory_leak`      | Loses three scratch allocations | Deletes each allocation |
 
 For leaks, run `ASAN_OPTIONS=detect_leaks=1 ./build-asan/memory_leak`, then
 repeat with `fixed`. Leak detection depends on platform support and requires
