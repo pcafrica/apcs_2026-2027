@@ -26,7 +26,7 @@ _class: titlepage
 3. Profiling: locate expensive computation in C++ and Python
 4. Testing: numerical checks with GoogleTest and pytest
 
-**Appendix:** detailed optimization examples, additional tools, Python memory diagnostics, TDD, CI and coverage commands.
+**Appendix:** detailed optimization examples, additional tools, Python memory diagnostics, TDD, and CI.
 
 ---
 
