@@ -26,8 +26,6 @@ _class: titlepage
 3. Profiling: locate expensive computation in C++ and Python
 4. Testing: numerical checks with GoogleTest and pytest
 
-Apply the workflow in [Exercise session 11](../../exercises/11/11-c++_optimization_debugging_testing.md).
-
 **Appendix:** detailed optimization examples, additional tools, Python memory diagnostics, TDD, CI and coverage commands.
 
 ---
@@ -47,7 +45,7 @@ Apply the workflow in [Exercise session 11](../../exercises/11/11-c++_optimizati
    - Profile to find actual bottlenecks
    - Apply optimizations where needed, maintaining correctness through testing
 
-**Premature optimization wastes time on code that may be rewritten anyway!**
+:warning: **Premature optimization wastes time on code that may be rewritten anyway!**
 
 ---
 
@@ -72,7 +70,7 @@ Start from a correct, readable implementation. Profile it, change one relevant p
 
 ---
 
-# Optimization and debugging options
+# C++ optimization and debugging options
 
 | Option       | Purpose                                                            |
 |--------------|--------------------------------------------------------------------|
@@ -126,8 +124,6 @@ for (std::size_t i = 0; i < n_rows; ++i)
 
 The second traversal follows contiguous entries. Measure the difference for your matrix sizes; reordering floating-point additions can also change rounding.
 
-Exercise 11 uses **column-major** storage, so contiguous traversal follows the other index.
-
 ---
 
 # Loop interchange for row-major storage
@@ -160,9 +156,28 @@ Each row shows **4 consecutive bytes**; memory is linear. Grey cells are padding
 - **Measurement:** use the same inputs, repeat the experiment and report compiler options and hardware.
 - **Correctness:** compare results after each change, including relevant numerical tolerances.
 
-“Premature optimization is the root of all evil” — Donald Knuth.
+*“Premature optimization is the root of all evil” — Donald Knuth*.
 
 Detailed unrolling and persistent-data benchmarks are in the appendix.
+
+---
+
+# Optimization examples
+
+From `examples/optimization`, build the supplied programs with `-O3`:
+
+```bash
+cmake -S . -B build -DCMAKE_CXX_COMPILER=c++
+cmake --build build
+```
+
+Executables are placed in `build/`:
+
+- `data_alignment`: reports size, alignment and estimated element storage for two member orders.
+- `loop_unrolling`: compares sequential and regrouped products, reports timing and speedup, and includes a short cancellation example.
+- `static`: compares rebuilding a lookup dataset with reusing an initialized static dataset.
+
+The programs use their results and report measurements for the current build. Timings depend on workload, compiler options and hardware.
 
 ---
 
@@ -190,7 +205,7 @@ Use these techniques together: a warning can suggest a hypothesis, and a debugge
 
 # Undefined behavior, a crash, and a leak
 
-- **Undefined behavior (UB):** C++ imposes no requirements on the result of that execution. A crash is only one possible symptom.
+- **Undefined behavior ([UB](https://en.cppreference.com/cpp/language/ub)):** C++ imposes no requirements on the result of that execution. A crash is only one possible symptom.
 - A **segmentation fault** is an operating-system signal for certain invalid memory accesses. UB need not produce one.
 - A **memory leak** retains an allocation that the program can no longer release. A program can leak and still exit normally.
 
@@ -274,8 +289,7 @@ Memcheck also diagnoses uninitialized values. Checkers cover only supported erro
 Build the supplied targets with instrumentation:
 
 ```bash
-cmake -S . -B build-asan -DCMAKE_CXX_COMPILER=c++ \
-    -DENABLE_SANITIZERS=ON
+cmake -S . -B build-asan -DCMAKE_CXX_COMPILER=c++ -DENABLE_SANITIZERS=ON
 cmake --build build-asan
 ./build-asan/out_of_bounds
 ./build-asan/out_of_bounds fixed
@@ -341,7 +355,7 @@ The supplied program sets an owning `Name*` to `nullptr`, then uses it in `get_n
 - Use `frame N` to select a frame from your backtrace and inspect `this` and its members.
 - Set a breakpoint in `Student::Student`, restart, and follow how `name` changes.
 
-Frame numbers and addresses depend on the build. The tutorial explains the same process; Exercise 11 applies it to a linked list.
+Frame numbers and addresses depend on the build. The tutorial explains the same process.
 
 ---
 
@@ -359,6 +373,26 @@ Memcheck can report invalid accesses, uses of uninitialized values and memory th
 The `student2` example loses the pointer returned by `new Name(...)`. Follow the allocation and the assignment that loses it; adding a destructor alone cannot recover a lost pointer.
 
 Re-run the debugger and Memcheck after each fix. Heap-usage profiling with Massif is optional appendix material.
+
+---
+
+# Additional debugging examples
+
+From `examples/debug` ([tutorial](examples/debug/README.md), [source material](https://github.com/cme212/course/tree/master/notes/lecture-01)), build with `-O0 -g`:
+
+```bash
+cmake -S . -B build -DCMAKE_CXX_COMPILER=c++
+cmake --build build
+```
+
+- `defensive.cpp`: express an intention with const-correctness.
+- `print.cpp`, `debug_macro.cpp`: inspect values and macro expansion.
+- `assert1.cpp`, `assert2.cpp`: check assumptions and observe `NDEBUG`.
+- `pause.cpp`: pause an interactive run with `std::cin.get()`.
+- `student1.cpp`, `student2.cpp`: inspect objects, pointers and the call stack.
+- `undefined_behaviour.cpp`: compare conversion before addition with integer overflow.
+
+[GDB cheat sheet](https://users.ece.utexas.edu/~adnan/gdb-refcard.pdf), [GDB tutorial](https://gist.github.com/jakelevi1996/6d0add3452eb65bee9210967760a7d30), [LLDB](https://lldb.llvm.org/). Further reading: [defensive programming](https://gjbex.github.io/Defensive_programming_and_debugging/), [undefined behavior](https://mohitmv.github.io/blog/Cpp-Undefined-Behaviour-101/), [an optimization example](https://mohitmv.github.io/blog/Shocking-Undefined-Behaviour-In-Action/).
 
 ---
 
@@ -426,7 +460,7 @@ Call graphs relate costs to functions and their callers. Choose the metric that 
 
 # A small Callgrind experiment
 
-From a completed `exercises/11/hints/ex3` project (or `solutions/ex3` on branch `sol`), build with optimization, symbols and a small dataset:
+From a completed `exercises/11/hints/ex3` project (or `solutions/ex3`), build with optimization, symbols and a small dataset:
 
 ```bash
 cmake -S . -B build-profile -DCMAKE_CXX_COMPILER=c++ -DMATRIX_SIZE=20
@@ -511,7 +545,7 @@ Both activities can occur throughout development. Unit tests are one tool within
 - **Performance:** check workload-specific performance requirements.
 - **Stress:** exercise large workloads or resource pressure.
 
-Tests detect errors covered by their checks and document expected behavior. A passing suite is evidence about the cases tested; inspect what the tests actually verify.
+Tests detect errors covered by their checks and document expected behavior. A passing suite is evidence **only** about the cases tested; inspect what the tests actually verify.
 
 ---
 
@@ -598,16 +632,56 @@ The optional matrix exercise and appendix show how to generate `gcov` and HTML r
 
 ---
 
+# Coverage with gcov
+
+From the completed matrix project, configure a separate coverage build:
+
+```bash
+cmake -S . -B build-coverage -DCMAKE_CXX_COMPILER=c++ \
+    -DENABLE_COVERAGE=ON -DMATRIX_SIZE=20
+cmake --build build-coverage
+./build-coverage/ex3
+gcov --branch-probabilities --function-summaries \
+    build-coverage/CMakeFiles/ex3.dir/matrix.cpp.gcno
+```
+
+The CMake project passes `--coverage` during compilation and linking, with `-O0 -g` for a direct source mapping.
+
+- Compilation produces `.gcno` files describing the code structure.
+- Execution produces `.gcda` files containing counters.
+- `gcov` reads them and writes annotated `.gcov` files.
+
+###### Source: [GCC coverage data files](https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html).
+
+---
+
+# HTML coverage with lcov and genhtml
+
+Using the same `build-coverage` directory, this target runs the program, captures counters and generates HTML:
+
+```bash
+cmake --build build-coverage --target coverage
+```
+
+Its main commands are:
+
+```bash
+cd build-coverage
+lcov --capture --directory . --exclude "*/include/c++/*" \
+    --output-file test_coverage.info
+genhtml test_coverage.info --output-directory test_coverage
+```
+
+Open `build-coverage/test_coverage/index.html` from the project directory. Inspect which branches and behaviors were checked, not only the percentage. Keep performance measurements in a separate optimized build.
+
+---
+
 # Apply the workflow
 
 1. Build a clear baseline and check its results.
 2. Reproduce failures and inspect the state that causes them.
 3. Measure or profile the relevant workload.
 4. Change the code, then re-check correctness and performance.
-
-In **Exercise 11**, work first on debugging the list, then on tests for numerical statistics.
-
-The matrix optimization exercise is an optional extension. It compares two correct implementations and includes profiling and coverage instructions.
 
 ---
 
@@ -616,25 +690,6 @@ _class: titlepage
 -->
 
 # Appendix<br>Optional details
-
----
-
-# Optimization examples
-
-From `examples/optimization`, build the supplied programs with `-O3`:
-
-```bash
-cmake -S . -B build -DCMAKE_CXX_COMPILER=c++
-cmake --build build
-```
-
-Executables are placed in `build/`:
-
-- `data_alignment`: reports size, alignment and estimated element storage for two member orders.
-- `loop_unrolling`: compares sequential and regrouped products, reports timing and speedup, and includes a short cancellation example.
-- `static`: compares rebuilding a lookup dataset with reusing an initialized static dataset.
-
-The programs use their results and report measurements for the current build. Timings depend on workload, compiler options and hardware.
 
 ---
 
@@ -806,26 +861,6 @@ Optimized builds may omit variables, inline functions or rearrange statements. [
 
 ---
 
-# Additional debugging examples
-
-From `examples/debug` ([tutorial](examples/debug/README.md), [source material](https://github.com/cme212/course/tree/master/notes/lecture-01)), build with `-O0 -g`:
-
-```bash
-cmake -S . -B build -DCMAKE_CXX_COMPILER=c++
-cmake --build build
-```
-
-- `defensive.cpp`: express an intention with const-correctness.
-- `print.cpp`, `debug_macro.cpp`: inspect values and macro expansion.
-- `assert1.cpp`, `assert2.cpp`: check assumptions and observe `NDEBUG`.
-- `pause.cpp`: pause an interactive run with `std::cin.get()`.
-- `student1.cpp`, `student2.cpp`: inspect objects, pointers and the call stack.
-- `undefined_behaviour.cpp`: compare conversion before addition with integer overflow.
-
-[GDB cheat sheet](https://users.ece.utexas.edu/~adnan/gdb-refcard.pdf), [GDB tutorial](https://gist.github.com/jakelevi1996/6d0add3452eb65bee9210967760a7d30), [LLDB](https://lldb.llvm.org/). Further reading: [defensive programming](https://gjbex.github.io/Defensive_programming_and_debugging/), [undefined behavior](https://mohitmv.github.io/blog/Cpp-Undefined-Behaviour-101/), [an optimization example](https://mohitmv.github.io/blog/Shocking-Undefined-Behaviour-In-Action/).
-
----
-
 # Heap usage with Massif
 
 From the completed matrix project, after building the small example in `build-profile`:
@@ -839,30 +874,6 @@ ms_print massif.out > massif.txt
 Massif records a heap-usage profile. Read `massif.txt` to see how the reported memory usage changes during execution.
 
 This answers a different question from Memcheck's search for invalid accesses and leaks.
-
----
-
-# Python memory growth and native faults
-
-Live references can retain data even with automatic memory management:
-
-```python
-import tracemalloc
-
-tracemalloc.start()
-before = tracemalloc.take_snapshot()
-kept_batches = [list(range(10_000)) for _ in range(3)]
-after = tracemalloc.take_snapshot()
-for change in after.compare_to(before, "lineno")[:3]:
-    print(change)
-```
-
-`kept_batches` still owns the lists. `tracemalloc` reports traced allocations, rather than all process memory or every native-library allocation.
-
-Enable fault tracebacks: `python3 -X faulthandler statistics_demo.py`.
-Investigate faults in native extensions with GDB or ASan; `pdb` follows Python execution.
-
-###### Sources: [tracemalloc](https://docs.python.org/3.14/library/tracemalloc.html), [faulthandler](https://docs.python.org/3.14/library/faulthandler.html).
 
 ---
 
@@ -974,50 +985,6 @@ Continuous integration combines frequent code integration with automated builds 
 Tools include [GitHub Actions](https://github.com/features/actions), [GitLab CI/CD](https://docs.gitlab.com/ci/), [Jenkins](https://www.jenkins.io/) and [Travis CI](https://www.travis-ci.com/).
 
 A successful CI run reports the outcome of its configured checks. Maintain the tests as the software evolves.
-
----
-
-# Coverage with gcov
-
-From the completed matrix project, configure a separate coverage build:
-
-```bash
-cmake -S . -B build-coverage -DCMAKE_CXX_COMPILER=c++ \
-    -DENABLE_COVERAGE=ON -DMATRIX_SIZE=20
-cmake --build build-coverage
-./build-coverage/ex3
-gcov --branch-probabilities --function-summaries \
-    build-coverage/CMakeFiles/ex3.dir/matrix.cpp.gcno
-```
-
-The CMake project passes `--coverage` during compilation and linking, with `-O0 -g` for a direct source mapping.
-
-- Compilation produces `.gcno` files describing the code structure.
-- Execution produces `.gcda` files containing counters.
-- `gcov` reads them and writes annotated `.gcov` files.
-
-###### Source: [GCC coverage data files](https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html).
-
----
-
-# HTML coverage with lcov and genhtml
-
-Using the same `build-coverage` directory, this target runs the program, captures counters and generates HTML:
-
-```bash
-cmake --build build-coverage --target coverage
-```
-
-Its main commands are:
-
-```bash
-cd build-coverage
-lcov --capture --directory . --exclude "*/include/c++/*" \
-    --output-file test_coverage.info
-genhtml test_coverage.info --output-directory test_coverage
-```
-
-Open `build-coverage/test_coverage/index.html` from the project directory. Inspect which branches and behaviors were checked, not only the percentage. Keep performance measurements in a separate optimized build.
 
 ---
 

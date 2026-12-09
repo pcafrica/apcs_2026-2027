@@ -6,7 +6,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-foreach(example IN ITEMS static loop_unrolling data_alignment)
-  add_executable(${example} ${example}.cpp)
+file(GLOB example_sources CONFIGURE_DEPENDS
+     "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+
+foreach(source IN LISTS example_sources)
+  get_filename_component(example "${source}" NAME_WE)
+  add_executable(${example} "${source}")
   target_compile_options(${example} PRIVATE -O3 -Wall -Wextra -Wpedantic)
 endforeach()
