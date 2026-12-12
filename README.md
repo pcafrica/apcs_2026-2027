@@ -206,7 +206,7 @@ Unless otherwise specified, all content here is licensed under a
 [lecture-12-md]: lectures/12/12-c++_optimization_debugging_testing.md
 [lecture-12-html]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-c++_optimization_debugging_testing.html
 [lecture-12-pdf]: https://pcafrica.github.io/apcs_2026-2027/lectures/12/12-c++_optimization_debugging_testing.pdf
-[lecture-12-rec]: ...
+[lecture-12-rec]: https://sissa-my.sharepoint.com/:v:/r/personal/pafrica_sissa_it/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpafrica_sissa_it%2FDocuments%2FRecordings%2FAdvanced%20Programming%20for%20Computational%20Science-20261209_111558-Meeting%20Recording.mp4&share=cQr5AH_3vB_aTrYWyPdu3GqGEgUDJJr6G4AnNykX802m2uTiQQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 [exercise-11-md]: exercises/11/11-c++_optimization_debugging_testing.md
 [exercise-11-html]: https://pcafrica.github.io/apcs_2026-2027/exercises/11/11-c++_optimization_debugging_testing.html
